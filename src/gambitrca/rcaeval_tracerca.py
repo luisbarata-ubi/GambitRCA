@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Etapa L: TraceRCA (NetManAIOps/TraceRCA@b9087c7) no RCAEval, segundo frozen/PROTOCOL_L_RCAEval.md.
-Corre no venv third_party/.venv-tracerca. Uso: rcaeval_tracerca.py OUT SPLIT"""
+"""Stage L: TraceRCA (NetManAIOps/TraceRCA@b9087c7) on RCAEval, following frozen/PROTOCOL_L_RCAEval.md.
+Runs in the third_party/.venv-tracerca venv. Usage: rcaeval_tracerca.py OUT SPLIT"""
 import json, sys, time, subprocess
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -12,11 +12,11 @@ from run_anomaly_detection_invo import anomaly_detection_3sigma
 from run_localization_association_rule_mining_20210516 import TraceRCA
 from rcaeval_common import CONV, metrics, summarize, COLS
 out = Path(sys.argv[1]); split = sys.argv[2]; out.mkdir(parents=True, exist_ok=True); t00 = time.perf_counter()
-if subprocess.run(['git', '-C', str(ROOT), 'status', '--porcelain', 'src'], capture_output=True, text=True).stdout.strip(): sys.exit('commit primeiro')
+if subprocess.run(['git', '-C', str(ROOT), 'status', '--porcelain', 'src'], capture_output=True, text=True).stdout.strip(): sys.exit('commit first')
 commit = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
 FEATS = ['latency', 'http_status']; FORBID = frozenset({'gateway', '<entry>'})
 def invocations(d):
-    par = d.drop_duplicates('span_id').set_index('span_id').service  # há span_id repetidos em alguns casos
+    par = d.drop_duplicates('span_id').set_index('span_id').service  # some cases have repeated span_id values
     src = d.parent_id.map(par).fillna('<entry>')
     st = np.where((d.status == 0) | ((d.status >= 200) & (d.status < 300)), 2, 5)
     x = pd.DataFrame({'trace_id': d.trace_id.values, 'source': src.values, 'target': d.service.values, 'latency': d.dur_us.values / 1000.0, 'http_status': st})

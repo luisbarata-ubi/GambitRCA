@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Etapa O: tempos do GambitRCA (configuração K única e regra M) nos três datasets, nos mesmos casos da avaliação.
-Ingestão (ler dados do disco) separada de preparação (agregar spans em contagens/máximos por serviço e tick, latência própria,
-grafo e profundidade) e de diagnóstico (série + janelas + pontuação + penalização + ordenação).
-TraceRCA/ShapleyIQ: as séries já agregadas vêm da etapa de preparação (results/prep); o diagnóstico de uma série é calculado
-de uma vez e repartido por janela; tempo por caso = custo por janela × janelas do caso + pontuação do caso (medida).
-RCAEval: cada caso é uma série própria; tudo medido caso a caso. Uso: o_gambit_timing.py OUT"""
+"""Stage O: GambitRCA timings (single K configuration and rule M) on the three datasets, on the same evaluation cases.
+Ingestion (reading data from disk) is separated from preparation (aggregating spans into counts/maxima per service and tick,
+own latency, graph and depth) and from diagnosis (series + windows + scoring + penalty + sorting).
+TraceRCA/ShapleyIQ: the aggregated series come from the preparation stage (results/prep); the diagnosis of a series is computed
+once and split per window; time per case = cost per window × windows of the case + scoring of the case (measured).
+RCAEval: each case is its own series; everything is measured case by case. Usage: o_gambit_timing.py OUT"""
 import json, sys, time, resource
 from collections import namedtuple
 from pathlib import Path

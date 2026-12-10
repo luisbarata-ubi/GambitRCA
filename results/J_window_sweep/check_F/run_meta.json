@@ -1,5 +1,5 @@
 {
   "command": "src/gambitrca/gambit_lines_F.py results/J_window_sweep/check_F",
   "commit": "7b45f291a53381555f52561acdb15f22094c55a8",
-  "doc": "Etapa F: linhas GambitRCA no protocolo comum (caso = incidente/cenário dado; sem ADMXGB; localização).\n  base: Δ (Algoritmo 1), product, tau=50, janela de 5 ticks (5 min no TraceRCA, 5 s no ShapleyIQ);\n  final: configuração congelada da Etapa I (FROZEN_CONFIG_stage_I.json), sem a deteção própria (alarme = incidente).\nMétrica: média sobre as janelas do incidente (como na Etapa I), IC95 bootstrap sobre os casos retidos.\nShapleyIQ: usa a série semi-sintética da Etapa I (bloco normal de 120 s, seed 1) porque Δ e z precisam de histórico."
+  "doc": "Stage F: GambitRCA rows under the common protocol (case = given incident/scenario; no ADMXGB; localization).\n  base: Δ (Algorithm 1), product, tau=50, 5-tick window (5 min on TraceRCA, 5 s on ShapleyIQ);\n  final: frozen Stage I configuration (FROZEN_CONFIG_stage_I.json), without its own detection (alarm = incident).\nMetric: mean over the incident windows (as in Stage I), bootstrap 95% CI over the held-out cases.\nShapleyIQ: uses the Stage I semi-synthetic series (120 s normal block, seed 1) because Δ and z need history."
 }

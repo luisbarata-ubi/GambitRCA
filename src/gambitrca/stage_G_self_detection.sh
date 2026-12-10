@@ -1,5 +1,5 @@
 #!/bin/bash
-# Etapa G: GambitRCA como detetor (sem ADMXGB). Usa a divisão da Etapa C.
+# Stage G: GambitRCA as the detector (no ADMXGB). Uses the Stage C split.
 set -euo pipefail
 cd "$(dirname "$0")/../.."; source env.sh
 R=results/G_self_detection; mkdir -p $R

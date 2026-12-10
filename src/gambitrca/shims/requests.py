@@ -1,3 +1,3 @@
-"""Shim mínimo: rca4tracing/common/utils.py importa requests (pedidos HTTP) que não são usados aqui."""
-def _no(*a, **k): raise RuntimeError('requests não está disponível (shim da Etapa F)')
+"""Minimal shim: rca4tracing/common/utils.py imports requests (HTTP requests), which are not used here."""
+def _no(*a, **k): raise RuntimeError('requests is not available (Stage F shim)')
 get = post = put = delete = request = _no

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Congela a configuração final da Etapa I a partir SÓ dos resultados de calibração.
-Por conjunto: 'final' = variante com maior A@1 (média do incidente) na calibração, desempates A@3, AvgR, janela, tau;
-referências declaradas antes da avaliação: 'base' (Algoritmo 1 com autodeteção) e 'full' (+1+2+3+4+5), cada uma com a
-sua melhor (janela, tau) na calibração."""
+"""Freezes the final Stage I configuration from calibration results ONLY.
+Per dataset: 'final' = variant with the highest A@1 (incident mean) on calibration, ties broken by A@3, AvgR, window, tau;
+references declared before evaluation: 'base' (Algorithm 1 with self-detection) and 'full' (+1+2+3+4+5), each with
+its best (window, tau) on calibration."""
 import argparse, json
 from pathlib import Path
 import pandas as pd
-p = argparse.ArgumentParser(); p.add_argument('--calib', nargs='+', required=True, help='NOME=dir_calibração')
+p = argparse.ArgumentParser(); p.add_argument('--calib', nargs='+', required=True, help='NAME=calibration_dir')
 p.add_argument('--output', required=True); a = p.parse_args()
 F = dict(rule=__doc__, datasets={})
 for spec in a.calib:

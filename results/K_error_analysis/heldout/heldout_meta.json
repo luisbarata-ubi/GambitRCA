@@ -1,5 +1,5 @@
 {
   "command": "src/gambitrca/k_eval_heldout.py results/K_error_analysis/heldout",
   "commit": "91a43a36d9a6c41f3c00e2a228576530b7b9cd2d",
-  "doc": "Etapa K2: avaliação ÚNICA nos casos retidos das configurações congeladas em frozen/FROZEN_CONFIG_K.json\n(segunda utilização dos retidos). Também recalcula a calibração como verificação, e a versão congelada da Etapa I\n(com a janela de 3 escolhida na Etapa J e com a janela original) para comparação. IC95 bootstrap (1000, seed 20261208)."
+  "doc": "Stage K2: SINGLE evaluation on the held-out cases of the configurations frozen in frozen/FROZEN_CONFIG_K.json\n(second use of the held-out cases). Also recomputes calibration as a check, and the frozen Stage I version\n(with the window of 3 chosen in Stage J and with the original window) for comparison. Bootstrap 95% CI (1000, seed 20261208)."
 }

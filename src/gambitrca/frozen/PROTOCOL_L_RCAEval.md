@@ -1,39 +1,40 @@
-# Protocolo pré-registado — Etapa L, teste final no RCAEval
-Fixado e com commit ANTES de qualquer resultado no RCAEval (2026-12-09). Aprovado pelo Luís ("Vamos avançar com a tua proposta", 15:04).
+# Pre-registered protocol — Stage L, final test on RCAEval
+Fixed and committed BEFORE any result on RCAEval (2026-12-09). Approved by Luís ("Let's go ahead with your proposal", 15:04).
+(English translation made on 2026-12-10; the original Portuguese text, with its commit date, is in the git history.)
 
-Dados: Hugging Face phamquiluan/RCAEval, revisão 8b6c06a7a15bcecdbf70b611a13b789c5925dc17 (MIT), em ~/GambitRCA-dados/RCAEval (só leitura).
-Cada caso: traces.parquet (spans: traceID, spanID, parentSpanID, serviceName, operationName, startTime µs, duration µs, statusCode)
-e inject_time.txt (segundos Unix). Os traces cobrem ±12 min à volta da injeção.
+Data: Hugging Face phamquiluan/RCAEval, revision 8b6c06a7a15bcecdbf70b611a13b789c5925dc17 (MIT), in ~/GambitRCA-dados/RCAEval (read-only).
+Each case: traces.parquet (spans: traceID, spanID, parentSpanID, serviceName, operationName, startTime µs, duration µs, statusCode)
+and inject_time.txt (Unix seconds). The traces cover ±12 min around the injection.
 
-## Casos
-- Universo: os 240 casos com traces: RE2-OB (90), RE2-TT (90), RE3-OB (30), RE3-TT (30).
-- Raiz = serviço no nome do caso ({suite}_{serviço}_{falha}_{n}); uma raiz por caso.
-- Calibração: os 60 casos RE2 com repetição _1. Servem SÓ para escolher a unidade do tick do GambitRCA ∈ {1 s, 1 min}
-  (critério: maior A@1 médio; empate → 1 min). Nenhum outro parâmetro é afinado.
-- Teste: os restantes 180 (RE2 _2 e _3 = 120; RE3 todos = 60). Os resultados principais são só estes.
+## Cases
+- Universe: the 240 cases with traces: RE2-OB (90), RE2-TT (90), RE3-OB (30), RE3-TT (30).
+- Root = service in the case name ({suite}_{service}_{fault}_{n}); one root per case.
+- Calibration: the 60 RE2 cases with repetition _1. They are used ONLY to choose GambitRCA's tick unit ∈ {1 s, 1 min}
+  (criterion: highest mean A@1; tie → 1 min). No other parameter is tuned.
+- Test: the remaining 180 (RE2 _2 and _3 = 120; all RE3 = 60). The main results are these only.
 
-## Entrada comum (sem rótulos)
-- Incidente = spans de traces que começam em [inject_time, fim dos dados). Referência normal = traces que começam antes de inject_time.
-- Candidatos = serviços que aparecem nos traces do caso (serviceName). Se a raiz não aparecer nos traces, o caso conta
-  como falha (posição n+1) para todos os métodos; reporta-se quantos casos estão nessa situação e o resultado sem eles.
-- Grafo de chamadas (para a penalização do GambitRCA): pai→filho por parentSpanID, só com traces anteriores à injeção.
+## Common input (no labels)
+- Incident = spans of traces starting in [inject_time, end of data). Normal reference = traces starting before inject_time.
+- Candidates = services appearing in the case's traces (serviceName). If the root does not appear in the traces, the case counts
+  as a failure (rank n+1) for every method; the number of such cases and the result without them are reported.
+- Call graph (for GambitRCA's penalty): parent→child by parentSpanID, using only traces before the injection.
 
-## Métodos (todos com a mesma entrada; nenhum afinado no RCAEval exceto o tick do GambitRCA)
-- GambitRCA: configuração K única congelada (FROZEN_CONFIG_K.json, "single"): loc=static, acc=True (soma desde o início),
-  excl=False, τ=50 ms, janela = 5 ticks, γ=1 (s_i − max_{filho} max(s_c,0)); a_i = máx. duração × nº de spans com duração > τ;
-  localização dado o incidente (janelas que intersetam o incidente), métrica = média nas janelas do incidente.
+## Methods (all with the same input; none tuned on RCAEval except GambitRCA's tick)
+- GambitRCA: frozen single K configuration (FROZEN_CONFIG_K.json, "single"): loc=static, acc=True (sum since the onset),
+  excl=False, τ=50 ms, window = 5 ticks, γ=1 (s_i − max_{child} max(s_c,0)); a_i = max. duration × number of spans with duration > τ;
+  localization given the incident (windows intersecting the incident), metric = mean over the incident windows.
 - ShapleyIQ (lonyle/ShapleyIQ@8d964f6): ShapleyValueRCA(using_cache=False).analyze_traces(traces, 'ave_by_prob') +
-  contribution_to_prob; spans com spanId/parentSpanId/serviceName/rpc=operationName/timestamp/elapsed;
-  no máximo 2000 traces do incidente amostrados com seed 0 (custo); score de serviço = máximo sobre operações.
-- MicroRank (mesmo repositório, n_sigma=1): raiz = operação de entrada mais frequente no incidente; estatísticas e traces
-  normais = traces anteriores à injeção com essa raiz; traces do incidente com essa raiz + igual número de normais (seed 1),
-  no máximo 2000 de cada.
-- TraceRCA (NetManAIOps/TraceRCA@b9087c7, hiperparâmetros do Makefile: FISHER=3, SIGMA=1, suporte 0,1, K=100):
-  invocações (serviço do pai → serviço do span), latency = duração em ms, http_status = 2 se statusCode ∈ {0, 2xx} senão 5;
-  história = invocações anteriores à injeção.
+  contribution_to_prob; spans with spanId/parentSpanId/serviceName/rpc=operationName/timestamp/elapsed;
+  at most 2000 incident traces sampled with seed 0 (cost); service score = maximum over operations.
+- MicroRank (same repository, n_sigma=1): root = most frequent entry operation in the incident; statistics and normal
+  traces = traces before the injection with that root; incident traces with that root + an equal number of normal ones (seed 1),
+  at most 2000 of each.
+- TraceRCA (NetManAIOps/TraceRCA@b9087c7, Makefile hyperparameters: FISHER=3, SIGMA=1, support 0.1, K=100):
+  invocations (parent's service → span's service), latency = duration in ms, http_status = 2 if statusCode ∈ {0, 2xx} else 5;
+  history = invocations before the injection.
 
-## Métricas
-- Por caso: A@1..A@5 (esperança com empates), AvgR (posição média; fora dos candidatos = n+1).
-- Agregado: A@1, A@3, AvgR com IC95 bootstrap sobre casos (1000, seed 20261208); AC@k = A@k e Avg@5 = média de AC@1..AC@5
-  (definições do RCAEval).
-- Quebras: por sistema (OB/TT), por suite (RE2/RE3) e por tipo de falha.
+## Metrics
+- Per case: A@1..A@5 (expectation with ties), AvgR (mean rank; outside the candidates = n+1).
+- Aggregate: A@1, A@3, AvgR with bootstrap 95% CI over cases (1000, seed 20261208); AC@k = A@k and Avg@5 = mean of AC@1..AC@5
+  (RCAEval definitions).
+- Breakdowns: by system (OB/TT), by suite (RE2/RE3) and by fault type.

@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""Etapa I: cinco melhorias ao GambitRCA, sem ADMXGB, com escolhas só em calibração.
+"""Stage I: five improvements to GambitRCA, without ADMXGB, with choices made on calibration only.
 
-Variante = (loc, acc, slide, excl):
-  loc   'delta'  : Δ_i(t) = a_i(t) - a_i(t-w)                       (base, Algoritmo 1)
-        'static' : a_i(t)                                            (melhoria 1: localização estática na janela em alarme)
-        'zcount' : (n_i(t) - med_i)/(MAD_i + 1), n_i = nº chamadas com latência > tau, mediana/MAD do histórico normal
-                   (janelas anteriores sem alarme em H_ref, mínimo min_ref ticks)          (melhoria 2)
-        'dzcount': z_i(t) - z_i(t-w)                                 (melhoria 2 sozinha, mantendo a estrutura Δ)
-  acc   evidência ancorada no início do episódio de alarme (melhoria 3):
-        delta -> a_i(t) - a_i(janela antes do início); static -> Σ a_i desde o início; zcount -> Σ max(z_i,0) desde o início
-  slide K grelhas desfasadas = janela deslizante com passo max(1, w//5)  (melhoria 4)
-  excl  latência própria (exclusiva) em vez da latência da chamada (melhoria 5)
-a_i(t) = máx. latência × nº chamadas com latência > tau (product). Seleção = todas as chamadas.
-Deteção (TraceRCA): alarme na janela se max_i max(Δ_i,0) >= limiar (F1 máximo nas janelas de calibração;
-  negativas em blocos de 1 h alternados). Episódio = janelas consecutivas da grelha em alarme.
-Deteção (ShapleyIQ, --oracle-onset): só localização; todas as janelas que intersetam o cenário estão "em alarme",
-  episódio = o incidente; histórico normal = bloco normal semi-sintético antes do cenário.
-Métricas por caso: 'inc' = média sobre as janelas do incidente (sem alarme, incompleta ou sem score = falha, posição n+1);
-  'first' = primeira janela do incidente em alarme com score. IC95 por bootstrap sobre casos.
+Variant = (loc, acc, slide, excl):
+  loc   'delta'  : Δ_i(t) = a_i(t) - a_i(t-w)                       (base, Algorithm 1)
+        'static' : a_i(t)                                            (improvement 1: static localization in the alarmed window)
+        'zcount' : (n_i(t) - med_i)/(MAD_i + 1), n_i = number of calls with latency > tau, median/MAD of the normal history
+                   (earlier windows without alarm in H_ref, minimum min_ref ticks)          (improvement 2)
+        'dzcount': z_i(t) - z_i(t-w)                                 (improvement 2 alone, keeping the Δ structure)
+  acc   evidence anchored at the onset of the alarm episode (improvement 3):
+        delta -> a_i(t) - a_i(window before the onset); static -> Σ a_i since the onset; zcount -> Σ max(z_i,0) since the onset
+  slide K shifted grids = sliding window with step max(1, w//5)  (improvement 4)
+  excl  own (exclusive) latency instead of the call latency (improvement 5)
+a_i(t) = max. latency × number of calls with latency > tau (product). Selection = all calls.
+Detection (TraceRCA): alarm in the window if max_i max(Δ_i,0) >= threshold (maximum F1 over the calibration windows;
+  negatives in alternating 1 h blocks). Episode = consecutive alarmed windows of the grid.
+Detection (ShapleyIQ, --oracle-onset): localization only; every window intersecting the scenario is "alarmed",
+  episode = the incident; normal history = semi-synthetic normal block before the scenario.
+Per-case metrics: 'inc' = mean over the incident windows (no alarm, incomplete or no score = failure, rank n+1);
+  'first' = first alarmed incident window with a score. 95% CI by bootstrap over cases.
 """
 import argparse, itertools, json, subprocess, sys, time, resource
 from collections import deque
@@ -27,7 +27,7 @@ from numpy.lib.stride_tricks import sliding_window_view
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pipeline import rank_metrics, load_prep
 
-VARIANTS = {   # nome: (loc, acc, slide, excl)
+VARIANTS = {   # name: (loc, acc, slide, excl)
     'base':           ('delta', False, False, False),
     '+1':             ('static', False, False, False),
     '+1+2':           ('zcount', False, False, False),
@@ -80,7 +80,7 @@ def run_variant(S, cases_s, w, tau, var, thr, href, min_ref, oracle, offset=0):
     else:
         alarm = np.nan_to_num(det, nan=-np.inf) >= thr
         alarm &= full
-    # histórico normal (z por contagem)
+    # normal history (z on counts)
     z = np.full((W, n), np.nan)
     if loc in ('zcount', 'dzcount'):
         hist = deque(); order = np.argsort(st, kind='stable')
@@ -92,7 +92,7 @@ def run_variant(S, cases_s, w, tau, var, thr, href, min_ref, oracle, offset=0):
                 h = np.vstack(usable); b = np.median(h, 0); mad = np.median(np.abs(h - b), 0)
                 z[j] = (cnt[j] - b) / (mad + 1.0)
             if full[j] and not alarm[j]: hist.append((s, cnt[j].copy()))
-    # episódios
+    # episodes
     onset = np.full(W, -1)
     for j in range(W):
         if alarm[j]:
@@ -153,7 +153,7 @@ class Data:
         self.thr_cache = {}
 
     def threshold(self, w, tau, var, href, min_ref, offset=0):
-        """Limiar de deteção (só TraceRCA): depende só de (w, tau, slide, excl, offset). Calibração apenas."""
+        """Detection threshold (TraceRCA only): depends only on (w, tau, slide, excl, offset). Calibration only."""
         if self.oracle: return None, None
         key = (w, tau, var[2], var[3]) + ((offset,) if offset else ())
         if key in self.thr_cache: return self.thr_cache[key]
@@ -196,7 +196,7 @@ def git_commit(check_clean=True):
     root = Path(__file__).resolve().parents[2]
     c = subprocess.run(['git', '-C', str(root), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
     dirty = subprocess.run(['git', '-C', str(root), 'status', '--porcelain', 'src'], capture_output=True, text=True).stdout.strip()
-    if check_clean and dirty: sys.exit('Há alterações por gravar em src/: faz git commit antes de correr.')
+    if check_clean and dirty: sys.exit('There are uncommitted changes in src/: git commit before running.')
     return c
 
 def main():

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Etapa N (só calibração): penalização do chamador mais forte/recursiva sobre a K única, LOO. Dataset ShapleyIQ e TraceRCA.
-γ ∈ {1, 1.5, 2, 3}; modo 'max' (filho direto) ou 'rec' (máximo sobre todos os descendentes)."""
+"""Stage N (calibration only): stronger/recursive caller penalty on top of the single K, LOO. ShapleyIQ and TraceRCA datasets.
+γ ∈ {1, 1.5, 2, 3}; mode 'max' (direct child) or 'rec' (maximum over all descendants)."""
 import json, sys
 from pathlib import Path
 import numpy as np, pandas as pd

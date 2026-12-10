@@ -1,5 +1,5 @@
 {
-  "rule": "Congela a configuração final da Etapa I a partir SÓ dos resultados de calibração.\nPor conjunto: 'final' = variante com maior A@1 (média do incidente) na calibração, desempates A@3, AvgR, janela, tau;\nreferências declaradas antes da avaliação: 'base' (Algoritmo 1 com autodeteção) e 'full' (+1+2+3+4+5), cada uma com a\nsua melhor (janela, tau) na calibração.",
+  "rule": "Freezes the final Stage I configuration from calibration results ONLY.\nPer dataset: 'final' = variant with the highest A@1 (incident mean) on calibration, ties broken by A@3, AvgR, window, tau;\nreferences declared before evaluation: 'base' (Algorithm 1 with self-detection) and 'full' (+1+2+3+4+5), each with\nits best (window, tau) on calibration.",
   "datasets": {
     "tracerca": {
       "prep": "results/prep/tracerca_excl",

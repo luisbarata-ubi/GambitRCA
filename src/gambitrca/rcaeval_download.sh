@@ -1,7 +1,7 @@
 #!/bin/bash
-# Descarrega do Hugging Face (phamquiluan/RCAEval, revisão fixa 8b6c06a, licença MIT) SÓ os ficheiros de dados
-# necessários: traces.parquet + inject_time.txt dos casos RE2-OB, RE2-TT, RE3-OB, RE3-TT (240 casos), cases.parquet e README.
-# Lista em src/gambitrca/rcaeval_files.txt (≈2,6 GB). Não executa código de terceiros. Retoma se for interrompido.
+# Downloads from Hugging Face (phamquiluan/RCAEval, pinned revision 8b6c06a, MIT licence) ONLY the data files
+# needed: traces.parquet + inject_time.txt of the RE2-OB, RE2-TT, RE3-OB, RE3-TT cases (240 cases), cases.parquet and README.
+# File list in src/gambitrca/rcaeval_files.txt (≈2.6 GB). Runs no third-party code. Resumes if interrupted.
 set -euo pipefail
 REV=8b6c06a7a15bcecdbf70b611a13b789c5925dc17
 DEST="$HOME/GambitRCA-dados/RCAEval"; LIST="$(dirname "$0")/rcaeval_files.txt"

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Etapa H: autodeteção (sem ADMXGB) no ShapleyIQ com linha temporal semi-sintética; TraceRCA com o mesmo avaliador.
+# Stage H: self-detection (no ADMXGB) on ShapleyIQ with a semi-synthetic timeline; TraceRCA with the same evaluator.
 set -euo pipefail
 cd "$(dirname "$0")/../.."; source env.sh
 R=results/H_shapleyiq_selfdet; mkdir -p $R/prep

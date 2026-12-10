@@ -39,6 +39,6 @@
   },
   "scenario_traces_touching_injected_service": 12771,
   "scenario_traces": 12771,
-  "normal_assumption": "traces s\u00f3 em traces/ tratados como normais (hip\u00f3tese)",
+  "normal_assumption": "traces only in traces/ treated as normal (assumption)",
   "elapsed_seconds": 23.849577291
 }

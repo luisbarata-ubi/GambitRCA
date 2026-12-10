@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Etapa L: GambitRCA (configuração K única congelada) no RCAEval, segundo frozen/PROTOCOL_L_RCAEval.md.
-Uso: rcaeval_gambit.py calibrate OUT  |  rcaeval_gambit.py test OUT UNIT_S"""
+"""Stage L: GambitRCA (frozen single K configuration) on RCAEval, following frozen/PROTOCOL_L_RCAEval.md.
+Usage: rcaeval_gambit.py calibrate OUT  |  rcaeval_gambit.py test OUT UNIT_S"""
 import json, sys, time
 from collections import namedtuple
 from pathlib import Path
@@ -8,7 +8,7 @@ import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 import improvements as I
 from rcaeval_common import CONV, metrics, summarize, COLS
-K = json.loads((HERE / 'frozen/FROZEN_CONFIG_K.json').read_text())['configs']['single']['tracerca']  # igual nos dois
+K = json.loads((HERE / 'frozen/FROZEN_CONFIG_K.json').read_text())['configs']['single']['tracerca']  # identical for both datasets
 VAR = (K['loc'], K['acc'], K['slide'], K['excl']); TAU = K['tau']; W = K['window']; GAM = K['gamma']
 Case = namedtuple('Case', 'case_id series root start_tick end_tick split')
 

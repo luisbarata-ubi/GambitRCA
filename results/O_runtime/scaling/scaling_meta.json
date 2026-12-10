@@ -1,5 +1,5 @@
 {
   "command": "src/gambitrca/o_scaling.py results/O_runtime/scaling",
   "commit": "6890c64c7f396c38fbdacf99a7309f09e2ce4652",
-  "doc": "Etapa O: escalabilidade do GambitRCA com dados sintéticos.\n(a) preparação (agregar M spans em contagens e máximos por serviço e tick) para M = 1e4..1e7, n = 100 serviços;\n(b) diagnóstico (série + janelas + pontuação estática/delta + penalização γ=1 sobre um grafo aleatório em árvore + ordenação)\n    para n ∈ {10, 100, 1000} serviços e W ∈ {100, 1000, 10000} janelas de 5 ticks. 3 repetições, mediana. Uso: o_scaling.py OUT"
+  "doc": "Stage O: GambitRCA scalability on synthetic data.\n(a) preparation (aggregating M spans into counts and maxima per service and tick) for M = 1e4..1e7, n = 100 services;\n(b) diagnosis (series + windows + static/delta scoring + γ=1 penalty over a random tree graph + sorting)\n    for n ∈ {10, 100, 1000} services and W ∈ {100, 1000, 10000} windows of 5 ticks. 3 repetitions, median. Usage: o_scaling.py OUT"
 }

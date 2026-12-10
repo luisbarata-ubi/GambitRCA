@@ -1,19 +1,63 @@
 {
   "stage": "K",
   "frozen_at": "2026-12-09",
-  "chosen_on": "casos de calibração apenas (TraceRCA 16, ShapleyIQ 143); seleção em results/K_error_analysis/loo_matrix_*.csv",
-  "protocol": "localização dado o incidente (alarme = janelas que intersetam o incidente), A@1 média nas janelas do incidente, offset 0; penalização do chamador s_i' = s_i - gamma*max_{filho c} max(s_c,0) com o grafo results/K_error_analysis/graph_<ds>.csv",
-  "note": "segunda utilização dos casos retidos (a primeira foi a Etapa I/F)",
+  "chosen_on": "calibration cases only (TraceRCA 16, ShapleyIQ 143); selection in results/K_error_analysis/loo_matrix_*.csv",
+  "protocol": "localization given the incident (alarm = windows intersecting the incident), A@1 averaged over the incident windows, offset 0; caller penalty s_i' = s_i - gamma*max_{child c} max(s_c,0) with the graph results/K_error_analysis/graph_<ds>.csv",
+  "note": "second use of the held-out cases (the first was Stage I/F)",
   "configs": {
     "per_dataset": {
-      "tracerca":  {"loc": "delta",  "acc": true, "slide": false, "excl": true,  "tau": 20.0, "window": 5, "gamma": 0.0, "family": "A (ancorar ao início)"},
-      "shapleyiq": {"loc": "static", "acc": true, "slide": false, "excl": false, "tau": 20.0, "window": 3, "gamma": 1.0, "family": "A+B+C"}
+      "tracerca": {
+        "loc": "delta",
+        "acc": true,
+        "slide": false,
+        "excl": true,
+        "tau": 20.0,
+        "window": 5,
+        "gamma": 0.0,
+        "family": "A (anchor to onset)"
+      },
+      "shapleyiq": {
+        "loc": "static",
+        "acc": true,
+        "slide": false,
+        "excl": false,
+        "tau": 20.0,
+        "window": 3,
+        "gamma": 1.0,
+        "family": "A+B+C"
+      }
     },
     "single": {
-      "tracerca":  {"loc": "static", "acc": true, "slide": false, "excl": false, "tau": 50.0, "window": 5, "gamma": 1.0},
-      "shapleyiq": {"loc": "static", "acc": true, "slide": false, "excl": false, "tau": 50.0, "window": 5, "gamma": 1.0},
-      "rule": "maior média (igual peso) do A@1 de calibração dos dois datasets, mesma configuração e mesma janela em ticks (3 ou 5)"
+      "tracerca": {
+        "loc": "static",
+        "acc": true,
+        "slide": false,
+        "excl": false,
+        "tau": 50.0,
+        "window": 5,
+        "gamma": 1.0
+      },
+      "shapleyiq": {
+        "loc": "static",
+        "acc": true,
+        "slide": false,
+        "excl": false,
+        "tau": 50.0,
+        "window": 5,
+        "gamma": 1.0
+      },
+      "rule": "highest mean (equal weight) of the calibration A@1 of the two datasets, same configuration and same window in ticks (3 or 5)"
     }
   },
-  "calibration_A1": {"per_dataset": {"tracerca": 0.500, "shapleyiq": 0.881}, "single": {"tracerca": 0.500, "shapleyiq": 0.853}}
+  "calibration_A1": {
+    "per_dataset": {
+      "tracerca": 0.5,
+      "shapleyiq": 0.881
+    },
+    "single": {
+      "tracerca": 0.5,
+      "shapleyiq": 0.853
+    }
+  },
+  "translation_note": "Text fields translated to English on 2026-12-10; values unchanged. The original (Portuguese) file is in the git history."
 }

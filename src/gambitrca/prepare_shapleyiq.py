@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Leitura do dataset ShapleyIQ (TrainTicket, spans Jaeger) -> tabelas planas.
+"""Reads the ShapleyIQ dataset (TrainTicket, Jaeger spans) -> flat tables.
 
-Fonte: data/data/*.json e data/data/20220415/*.json (um ficheiro por cenário de injeção:
-<serviço><atraso_ms>[_<serviço2><atraso>]_users<U>_spawn_rate<R>.json) e data/data/traces/*.json.
-Os traces são deduplicados por traceID. Um trace pertence a um cenário se aparece no ficheiro
-desse cenário; traces só em traces/ ficam com scenario vazio.
+Source: data/data/*.json and data/data/20220415/*.json (one file per injection scenario:
+<service><delay_ms>[_<service2><delay>]_users<U>_spawn_rate<R>.json) and data/data/traces/*.json.
+Traces are deduplicated by traceID. A trace belongs to a scenario if it appears in that scenario's
+file; traces found only in traces/ get an empty scenario.
 
-Saídas (--output):
+Outputs (--output):
   scenarios.csv : scenario, file, roots ('|'), delay_ms, users, spawn_rate, n_traces, start_us, end_us
   spans.csv.gz  : trace_id, span_id, parent_id, service, start_us, duration_us, error
-  calls.csv.gz  : trace_id, ts_us, source, target, latency_ms, error   (pai -> filho, serviços diferentes,
-                  latência = duração do span filho; como no script de 2025)
+  calls.csv.gz  : trace_id, ts_us, source, target, latency_ms, error   (parent -> child, different services,
+                  latency = duration of the child span; as in the 2025 script)
   traces.csv.gz : trace_id, scenario, start_us, n_spans
-Nenhum rótulo é usado aqui para filtrar ou pontuar.
+No label is used here to filter or to score.
 """
 import argparse, glob, json, os, re
 from pathlib import Path
@@ -20,7 +20,7 @@ import pandas as pd
 
 NAME = re.compile(r'^(?P<inj>.+?)_users(?P<u>\d+)_spawn_rate(?P<r>\d+)\.json$')
 PART = re.compile(r'(ts-[a-z0-9-]+?)(\d+)(?=_ts-|$)')
-FIX = {'ts-order-servic': 'ts-order-service'}   # nome truncado em alguns ficheiros do dataset
+FIX = {'ts-order-servic': 'ts-order-service'}   # name truncated in some dataset files
 
 def parse_name(base):
     m = NAME.match(base)
@@ -47,7 +47,7 @@ def main():
     files = sorted(glob.glob(str(D / '*.json'))) + sorted(glob.glob(str(D / '20220415' / '*.json')))
     for f in files:
         meta = parse_name(os.path.basename(f))
-        if meta is None: print('nome não reconhecido:', f); continue
+        if meta is None: print('unrecognised name:', f); continue
         sid = os.path.relpath(f, D)[:-5]; data = json.load(open(f)); n = 0; t0 = t1 = None
         for it in data:
             tid = it['traceID']
@@ -76,8 +76,8 @@ def main():
     C = C.rename(columns={'service': 'target', 'start_us': 'ts_us'})
     C['latency_ms'] = C.duration_us / 1000.0
     C[['trace_id', 'ts_us', 'source', 'target', 'latency_ms', 'error']].to_csv(out / 'calls.csv.gz', index=False)
-    print(f'{len(scen)} cenários ({sum(s["n_traces"] > 0 for s in scen)} com traces); {len(T)} traces '
-          f'({extra} só em traces/); {len(S)} spans; {len(C)} chamadas entre serviços')
+    print(f'{len(scen)} scenarios ({sum(s["n_traces"] > 0 for s in scen)} with traces); {len(T)} traces '
+          f'({extra} only in traces/); {len(S)} spans; {len(C)} calls between services')
 
 if __name__ == '__main__':
     main()

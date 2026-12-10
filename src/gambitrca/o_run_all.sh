@@ -1,5 +1,5 @@
 #!/bin/bash
-# Etapa O: (retoma: salta passos já medidos) corre todas as medições de tempo, 3 repetições, em série (um processo de cada vez), com /usr/bin/time -l.
+# Stage O (resumable: skips steps already measured): runs all timing measurements, 3 repetitions, serially (one process at a time), with /usr/bin/time -l.
 set -u; cd "$(dirname "$0")/../.."; source env.sh; TR=third_party/.venv-tracerca/bin/python; O=results/O_runtime
 run() { local name=$1; shift; grep -q " real " $O/$name.time 2>/dev/null && return; echo "$(date +%T) $name" >> $O/progress.log; /usr/bin/time -l "$@" > $O/$name.log 2> $O/$name.time; }
 [ -f $O/scaling/scaling_summary.csv ] || python src/gambitrca/o_scaling.py $O/scaling > $O/scaling.log 2>&1

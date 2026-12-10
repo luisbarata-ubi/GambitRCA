@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Etapa F2 (diagnóstico): porque é que o TraceRCA (NetManAIOps/TraceRCA@b9087c7) fica abaixo do valor publicado
-(A@1 0,88 no sujeito B da Tabela II do artigo IWQoS'21, que o GambitRCA cita) no dataset TraceRCA.
-Corre no venv third_party/.venv-tracerca. Variantes (todas com o código dos autores; só muda a entrada/os limiares):
-  F      : protocolo da Etapa F (história [início-60, início-5) min; FISHER=3 do Makefile; deteção própria).
-  delta01: F com delta_fs = 0,1 (valor por omissão do artigo, Sec. III-B) em vez de FISHER=3 do Makefile.
-  slot   : história como no artigo: último slot de igual duração [início-5, início) min + mesmo slot do dia anterior,
-           excluindo as janelas de todos os incidentes conhecidos (o artigo exclui "known previous faulty durations").
-  slot01 : slot + delta_fs = 0,1 (o mais próximo do protocolo do artigo).
-  oracle_trace : predict = rótulo do trace (máximo da coluna anomaly no trace) em todas as invocações do trace.
-  oracle : deteção perfeita ao nível da invocação: predict = coluna anomaly da linha (rótulo dos autores).
-  oracle_test80: oracle, só nos 80% de traces de teste (o artigo usa 20% para treino dos supervisionados), seed 0.
-Casos: os 33 incidentes (e o subconjunto dos 17 retidos). Métricas como na Etapa F.
-O TraceRCA não usa span_id nem a árvore de chamadas (só os pares source->target e os conjuntos de serviços por trace),
-por isso a reconstrução da árvore da Etapa F não o afeta."""
+"""Stage F2 (diagnostic): why TraceRCA (NetManAIOps/TraceRCA@b9087c7) scores below its published value
+(A@1 0.88 on subject B of Table II of the IWQoS'21 paper, which GambitRCA cites) on the TraceRCA dataset.
+Runs in the third_party/.venv-tracerca venv. Variants (all with the authors' code; only the input/thresholds change):
+  F      : Stage F protocol (history [onset-60, onset-5) min; FISHER=3 from the Makefile; own detection).
+  delta01: F with delta_fs = 0.1 (the paper's default, Sec. III-B) instead of FISHER=3 from the Makefile.
+  slot   : history as in the paper: last slot of equal length [onset-5, onset) min + the same slot of the previous day,
+           excluding the windows of all known incidents (the paper excludes "known previous faulty durations").
+  slot01 : slot + delta_fs = 0.1 (closest to the paper's protocol).
+  oracle_trace : predict = trace label (maximum of the anomaly column in the trace) on every invocation of the trace.
+  oracle : perfect invocation-level detection: predict = the row's anomaly column (the authors' label).
+  oracle_test80: oracle, only on the 80% test traces (the paper uses 20% to train the supervised methods), seed 0.
+Cases: the 33 incidents (and the subset of the 17 held-out ones). Metrics as in Stage F.
+TraceRCA does not use span_id or the call tree (only source->target pairs and the sets of services per trace),
+so the Stage F tree reconstruction does not affect it."""
 import json, sys, time, subprocess
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -26,7 +26,7 @@ from baselines_common import case_row, summarize
 FEATS = ['latency', 'http_status']; FORBID = frozenset({'gateway', '<entry>'})
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True); t00 = time.perf_counter()
 if subprocess.run(['git', '-C', str(ROOT), 'status', '--porcelain', 'src'], capture_output=True, text=True).stdout.strip():
-    sys.exit('commit primeiro')
+    sys.exit('commit first')
 commit = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
 
 def localize(df, players):

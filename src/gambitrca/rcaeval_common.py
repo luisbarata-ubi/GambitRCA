@@ -1,4 +1,4 @@
-"""Etapa L: utilitários comuns do RCAEval (sem dependências além de numpy/pandas)."""
+"""Stage L: shared RCAEval utilities (no dependencies beyond numpy/pandas)."""
 import re
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -18,7 +18,7 @@ def case_table():
     return T
 
 def rank_k(v, i, ks=(1, 2, 3, 4, 5)):
-    """A@k esperado com empates e posição média; v = scores (maior = mais suspeito)."""
+    """Expected A@k with ties, and mean rank; v = scores (higher = more suspicious)."""
     z = v[i]; tol = 1e-10 * max(1., abs(z))
     above = int((v > z + tol).sum()); ties = int((np.abs(v - z) <= tol).sum())
     return [max(0, min(ties, k - above)) / ties for k in ks] + [above + (ties + 1) / 2]

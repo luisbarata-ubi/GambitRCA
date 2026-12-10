@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Etapa K: grafos de chamadas serviço→serviço (sem rótulos), com nº de chamadas por aresta.
-TraceRCA: pares source→target do ficheiro (linhas extraídas na Etapa F2), sem autochamadas nem entrada.
-ShapleyIQ: span pai → span filho de todos os traces (cenários + pool) do dataset publicado."""
+"""Stage K: service→service call graphs (no labels), with the number of calls per edge.
+TraceRCA: source→target pairs of the file (rows extracted in Stage F2), without self-calls or entry calls.
+ShapleyIQ: parent span → child span over all traces (scenarios + pool) of the published dataset."""
 import os
 import json, sys
 from collections import Counter

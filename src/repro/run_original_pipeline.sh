@@ -1,6 +1,6 @@
 #!/bin/bash
-# Pipeline final original (prepare_tracerca.py + evaluate_gambitrca.py), sem alterações aos scripts.
-# Mede cada etapa com /usr/bin/time -l (tempo real e RSS máximo).
+# Original final pipeline (prepare_tracerca.py + evaluate_gambitrca.py), scripts unchanged.
+# Times each step with /usr/bin/time -l (wall time and peak RSS).
 set -euo pipefail
 source "$HOME/GambitRCA/env.sh"
 SRC="$HOME/GambitRCA/src/original"

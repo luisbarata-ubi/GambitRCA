@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Etapa L: junta os resultados do teste (180 casos) e quebra por sistema, suite e tipo de falha."""
+"""Stage L: merges the test results (180 cases) and breaks them down by system, suite and fault type."""
 import sys
 from pathlib import Path
 import pandas as pd

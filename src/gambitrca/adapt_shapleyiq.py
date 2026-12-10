@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""ShapleyIQ -> formato do pipeline. tick = segundo Unix.
+"""ShapleyIQ -> pipeline format. tick = Unix second.
 
-  ticks observados: todos os segundos entre o primeiro e o último span de cada cenário não vazio,
-                    mais os segundos com spans de traces sem cenário
-  detected (por tick): algum trace previsto anómalo pelo ADMXGB com início nesse segundo
-  target_ticks: chamadas pai->filho entre serviços diferentes e pedidos de entrada (span sem pai);
-                latência = duração do span filho (ms), por segundo do início do span filho;
-                seleções 'all' e 'admxgb_trace' (chamadas de traces previstos anómalos)
-  cases: um caso por cenário não vazio; causa = serviço(s) injetado(s); [início, fim] do cenário;
-         coluna split (calibration/evaluation) da separação do ADMXGB
+  observed ticks: every second between the first and the last span of each non-empty scenario,
+                  plus the seconds with spans of traces without a scenario
+  detected (per tick): some trace predicted anomalous by ADMXGB starts in that second
+  target_ticks: parent->child calls between different services and entry requests (span without a parent);
+                latency = duration of the child span (ms), per second of the child span start;
+                selections 'all' and 'admxgb_trace' (calls of traces predicted anomalous)
+  cases: one case per non-empty scenario; cause = injected service(s); [start, end] of the scenario;
+         split column (calibration/evaluation) from the ADMXGB split
 """
 import argparse, json
 from pathlib import Path
@@ -19,13 +19,13 @@ p = argparse.ArgumentParser()
 p.add_argument('--raw', required=True); p.add_argument('--detector', required=True); p.add_argument('--output', required=True)
 p.add_argument('--taus', type=float, nargs='+', default=[0, 20, 50, 100, 200])
 p.add_argument('--no-entry-calls', action='store_true',
-               help='excluir spans sem pai no trace (pedidos de entrada). Por omissão entram como <entry> -> serviço')
+               help='exclude spans without a parent in the trace (entry requests). By default they enter as <entry> -> service')
 a = p.parse_args(); raw = Path(a.raw); out = Path(a.output); out.mkdir(parents=True, exist_ok=True)
 sc = pd.read_csv(raw / 'scenarios.csv'); sc = sc[sc.n_traces > 0]
 pred = pd.read_csv(Path(a.detector) / 'trace_predictions.csv.gz', dtype={'scenario': str}).fillna({'scenario': ''})
 tr = pd.read_csv(raw / 'traces.csv.gz', dtype={'scenario': str}).fillna({'scenario': ''})
-# chamadas = spans cujo pai é de outro serviço (pai -> filho) e, por omissão, spans sem pai no trace
-# (pedido de entrada, '<entry>' -> serviço). Latência = duração do span de destino (ms).
+# calls = spans whose parent belongs to another service (parent -> child) and, by default, spans without a parent
+# in the trace (entry request, '<entry>' -> service). Latency = duration of the target span (ms).
 sp = pd.read_csv(raw / 'spans.csv.gz', dtype={'parent_id': str, 'span_id': str})
 par = sp[['trace_id', 'span_id', 'service']].rename(columns={'span_id': 'parent_id', 'service': 'source'})
 calls = sp.merge(par, on=['trace_id', 'parent_id'], how='left')
@@ -61,5 +61,5 @@ cases['evaluation'] = cases.split.eq('evaluation'); cases['calibration'] = cases
 cases.to_csv(out / 'cases.csv', index=False)
 players = sorted(tt[(tt.selection == 'all') & (tt.tau == 0)].service.unique())
 (out / 'players.json').write_text(json.dumps({'shapleyiq': players}, indent=1))
-print(len(cases), 'casos', cases.split.value_counts().to_dict(), len(players), 'candidatos;', len(ticks), 'segundos observados;',
-      int(ticks.detected.sum()), 'detetados')
+print(len(cases), 'cases', cases.split.value_counts().to_dict(), len(players), 'candidates;', len(ticks), 'observed seconds;',
+      int(ticks.detected.sum()), 'detected')

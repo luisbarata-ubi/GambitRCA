@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Etapa K: análise de erros do GambitRCA SÓ nos casos de calibração (TraceRCA 16, ShapleyIQ 143).
-Configurações (janela escolhida na calibração na Etapa J, offset 0, localização dado o incidente):
-  base Δ: TraceRCA w=3 min, ShapleyIQ w=20 s, τ=50;  congelada: TraceRCA only5 τ=100 w=3; ShapleyIQ +1+2+3 τ=20 w=3.
-Por caso: A@1 incident-mean; falha = A@1 < 1. Para cada janela do incidente regista o 1.º classificado;
-o 1.º "típico" do caso = o mais frequente nas janelas falhadas. Relação com a raiz no grafo de chamadas (k_graphs.py):
-  chamador direto (aresta 1.º→raiz), antepassado (caminho 1.º→…→raiz), chamado direto, descendente, irmão (chamador comum),
-  sem relação. Abstenção = janela sem score (Δ indefinido / histórico insuficiente).
-Volume da raiz: chamadas lentas (>τ) da raiz no incidente relativamente à mediana dos outros serviços."""
+"""Stage K: GambitRCA error analysis ONLY on the calibration cases (TraceRCA 16, ShapleyIQ 143).
+Configurations (window chosen on calibration in Stage J, offset 0, localization given the incident):
+  base Δ: TraceRCA w=3 min, ShapleyIQ w=20 s, τ=50;  frozen: TraceRCA only5 τ=100 w=3; ShapleyIQ +1+2+3 τ=20 w=3.
+Per case: incident-mean A@1; failure = A@1 < 1. For each incident window records the top-ranked service;
+the "typical" top service of the case = the most frequent one in the failed windows. Relation to the root in the call graph (k_graphs.py):
+  direct caller (edge top→root), ancestor (path top→…→root), direct callee, descendant, sibling (common caller),
+  unrelated. Abstention = window without a score (undefined Δ / insufficient history).
+Root volume: slow calls (>τ) of the root during the incident relative to the median of the other services."""
 import json, sys
 from collections import Counter
 from pathlib import Path
@@ -28,13 +28,13 @@ def relations(G):
                 if y not in seen: seen.add(y); st.append(y)
         return seen
     def rel(x, r):
-        if x == r: return 'raiz'
-        if r in ch.get(x, ()): return 'chamador direto'
-        if x in ch.get(r, ()): return 'chamado direto'
-        if r in reach(x, ch): return 'antepassado'
-        if x in reach(r, ch): return 'descendente'
-        if pa.get(x, set()) & pa.get(r, set()): return 'irmão'
-        return 'sem relação'
+        if x == r: return 'root'
+        if r in ch.get(x, ()): return 'direct caller'
+        if x in ch.get(r, ()): return 'direct callee'
+        if r in reach(x, ch): return 'ancestor'
+        if x in reach(r, ch): return 'descendant'
+        if pa.get(x, set()) & pa.get(r, set()): return 'sibling'
+        return 'unrelated'
     return rel
 
 def analyse(ds, role, D, rel):
@@ -56,21 +56,21 @@ def analyse(ds, role, D, rel):
             top = Counter(tops).most_common(1)[0][0] if tops else None
             rows.append(dict(dataset=ds, config=role, case_id=c.case_id, root=c.root, multi_root=len(roots) > 1, windows=len(js),
                              A1=a1, rank_mean=per[:, 3].mean() if len(per) else np.nan, abstained_windows=absn,
-                             top1_when_wrong=top, relation=(rel(top, roots[0]) if top else ('abstenção' if absn else '')),
+                             top1_when_wrong=top, relation=(rel(top, roots[0]) if top else ('abstention' if absn else '')),
                              top1_share=(Counter(tops)[top] / len(tops) if tops else np.nan),
                              root_slow_calls=float(a[ri].sum()), median_other_slow_calls=float(np.median(np.delete(a, ri))),
                              top_slow_calls=(float(a[D.idx[top]]) if top else np.nan)))
     return rows
 
 def categorize(r):
-    if r.A1 >= 1: return 'acerto'
-    if r.multi_root and r.A1 >= 0.5: return 'várias raízes (só uma no topo)'
-    if r.abstained_windows == r.windows: return 'abstenção / sem score'
-    if r.relation in ('chamador direto', 'antepassado'): return 'montante (chamador)'
-    if r.relation in ('chamado direto', 'descendente'): return 'jusante (chamado)'
-    if r.relation == 'irmão': return 'irmão'
-    if r.root_slow_calls == 0: return 'raiz sem chamadas lentas (falha sem latência)'
-    return 'sem relação'
+    if r.A1 >= 1: return 'correct'
+    if r.multi_root and r.A1 >= 0.5: return 'multiple roots (only one on top)'
+    if r.abstained_windows == r.windows: return 'abstention / no score'
+    if r.relation in ('direct caller', 'ancestor'): return 'upstream (caller)'
+    if r.relation in ('direct callee', 'descendant'): return 'downstream (callee)'
+    if r.relation == 'sibling': return 'sibling'
+    if r.root_slow_calls == 0: return 'root without slow calls (fault without latency)'
+    return 'unrelated'
 
 if __name__ == '__main__':
     rows = []

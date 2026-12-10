@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Etapa J: varrimento do tamanho da janela do GambitRCA (base Δ e versão congelada da Etapa I), tudo o resto fixo.
-Protocolo da Etapa F: localização dado o incidente (alarme = janelas que intersetam o incidente, sem ADMXGB),
-métrica = média sobre as janelas do incidente; IC95 bootstrap sobre casos (1000, seed 20261208), calculado no offset 0.
-Offsets da grelha de janelas: 0, 0,2, 0,4, 0,6, 0,8 de w (arredondados ao tick; duplicados removidos para w pequenos).
-Escolha da janela: maior A@1 médio sobre offsets na calibração (desempate: menor AvgR, depois menor janela).
-Configurações fixas: base = Δ, product, τ=50 (como na Etapa F); congelada = FROZEN_CONFIG_stage_I.json (variante e τ),
-só a janela varia. ShapleyIQ: série semi-sintética da Etapa I (120 s de tráfego normal antes de cada cenário)."""
+"""Stage J: window-size sweep of GambitRCA (base Δ and the frozen Stage I version), everything else fixed.
+Stage F protocol: localization given the incident (alarm = windows intersecting the incident, no ADMXGB),
+metric = mean over the incident windows; bootstrap 95% CI over cases (1000, seed 20261208), computed at offset 0.
+Offsets of the window grid: 0, 0.2, 0.4, 0.6, 0.8 of w (rounded to the tick; duplicates removed for small w).
+Window choice: highest mean A@1 over offsets on calibration (ties: lower AvgR, then smaller window).
+Fixed configurations: base = Δ, product, τ=50 (as in Stage F); frozen = FROZEN_CONFIG_stage_I.json (variant and τ),
+only the window varies. ShapleyIQ: Stage I semi-synthetic series (120 s of normal traffic before each scenario)."""
 import json, sys, time
 from pathlib import Path
 import numpy as np, pandas as pd

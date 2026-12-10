@@ -1,5 +1,5 @@
 #!/bin/bash
-# Etapa A: Tabela 2 TraceRCA (Δ, P e baselines), configuração do artigo, ADMXGB como detetor.
+# Stage A: Table 2 on TraceRCA (Δ, P and baselines), paper configuration, ADMXGB as the detector.
 set -euo pipefail
 cd "$(dirname "$0")/../.."; source env.sh
 W="1 2 3 5 7 9 11 13 15 30 60 600 6000 10000"

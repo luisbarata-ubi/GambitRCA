@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Etapa G: GambitRCA como detetor e localizador, sem ADMXGB.
-- seleção = todas as chamadas, tau fixo, construção product; o detetor externo é desligado (det = False em todas as janelas),
-  por isso a referência de P/RobustZ usa todas as janelas anteriores em H_ref (mediana/MAD robustas).
-- pontuação de deteção por janela:
+"""Stage G: GambitRCA as detector and localizer, without ADMXGB.
+- selection = all calls, fixed tau, product construction; the external detector is switched off (det = False on every window),
+  so the P/RobustZ reference uses all earlier windows in H_ref (robust median/MAD).
+- detection score per window:
     Delta      : max_i max(Delta_i, 0)
-    P          : max_i [alpha * max(Delta_i,0)/(MAD_i+eps) + (1-alpha) * L_i]   (max_i R_P,i é sempre 1 por normalização unit, por isso não serve)
+    P          : max_i [alpha * max(Delta_i,0)/(MAD_i+eps) + (1-alpha) * L_i]   (max_i R_P,i is always 1 because of the unit normalisation, so it cannot be used)
     RobustZ    : max_i L_i,  L_i = max(0, (a_i - med_i)/(MAD_i+eps))
-    Static-norm: (sum_i a_i - med)/(MAD+eps) do total, referência igual; ordenação pelo a_i bruto
-  sem pontuação (abstenção) = sem alarme.
-- rótulos só na avaliação: janela positiva se intersetar uma injeção; negativa se não intersetar nenhuma.
-  calibração/avaliação: positivas pela divisão dos casos (Etapa C); negativas por blocos de 1 h alternados.
-- limiar = F1 máximo nas janelas de calibração; ponta a ponta nos casos de avaliação: acerto em A@k só se alguma janela
-  do caso passar o limiar e a raiz estiver no top-k na primeira janela que passa; senão A@k=0 e posição n+1.
-  _incmean: média sobre todas as janelas do incidente (janela sem alarme ou sem pontuação = falha).
-  atraso = fim da primeira janela em alarme - início da injeção (segundos). Falsos alarmes por hora nas negativas de avaliação.
+    Static-norm: (sum_i a_i - med)/(MAD+eps) of the total, same reference; ranking by the raw a_i
+  no score (abstention) = no alarm.
+- labels in the evaluation only: a window is positive if it intersects an injection; negative if it intersects none.
+  calibration/evaluation: positives by the case split (Stage C); negatives by alternating 1 h blocks.
+- threshold = maximum F1 over the calibration windows; end to end on the evaluation cases: an A@k hit only if some window
+  of the case passes the threshold and the root is in the top-k at the first window that passes; otherwise A@k=0 and rank n+1.
+  _incmean: mean over all incident windows (window without alarm or without score = failure).
+  delay = end of the first alarmed window - injection start (seconds). False alarms per hour on the evaluation negatives.
 """
 import argparse, json, subprocess, sys, time, resource
 from collections import deque
@@ -69,13 +69,13 @@ def main():
     ap.add_argument('--coverage', default='complete'); ap.add_argument('--eps', type=float, default=1e-6)
     ap.add_argument('--ticks-per-hour', type=int, required=True); ap.add_argument('--construction', default='product')
     ap.add_argument('--neg-split', default='hour', choices=['hour', 'case'],
-                    help="hour: negativas em blocos de 1 h alternados; case: negativas herdam a divisão do caso da série")
+                    help="hour: negatives in alternating 1 h blocks; case: negatives inherit the split of the series' case")
     ap.add_argument('--seed', type=int, default=20261208); ap.add_argument('--n-boot', type=int, default=1000)
     a = ap.parse_args()
     root = Path(__file__).resolve().parents[2]
     commit = subprocess.run(['git', '-C', str(root), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
     if subprocess.run(['git', '-C', str(root), 'status', '--porcelain', 'src'], capture_output=True, text=True).stdout.strip():
-        sys.exit('Há alterações por gravar em src/: faz git commit antes de correr.')
+        sys.exit('There are uncommitted changes in src/: git commit before running.')
     out = Path(a.output); out.mkdir(parents=True, exist_ok=True); t0 = time.perf_counter()
     prep = load_prep(a.prep); split = pd.read_csv(a.split, dtype={'case_id': str}).set_index('case_id').split
     cases = prep['cases'][prep['cases'].case_id.isin(split.index)].copy(); cases['split'] = cases.case_id.map(split)
@@ -84,7 +84,7 @@ def main():
     summ, win_rows = [], []
     for w in a.windows:
         t1 = time.perf_counter(); rng = np.random.default_rng(a.seed)
-        T = []; R = {m: [] for m in METH}; D = {m: [] for m in METH}; inc = {}   # inc: case_id -> índices globais
+        T = []; R = {m: [] for m in METH}; D = {m: [] for m in METH}; inc = {}   # inc: case_id -> global indices
         off = 0
         for series, cs in cases.groupby('series'):
             pl = prep['players'][series]

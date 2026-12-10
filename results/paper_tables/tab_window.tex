@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Sensitivity of GambitRCA to the window size (A@1, offset 0). Windows are in minutes (TraceRCA, 1-min ticks) and seconds (ShapleyIQ, 1-s ticks). \emph{Base}: $\Delta$ score of the original method; \emph{Frozen}: configuration frozen after calibration (Stage I). Cal.: calibration cases (16 / 143); Held.: held-out cases (17 / 148). The last columns give the window chosen on calibration and the Spearman correlation between the calibration and held-out window rankings.}
+\label{tab:window}
+\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lllccccccccccc}
+\toprule
+Dataset & Variant & Split & 1 & 2 & 3 & 5 & 7 & 10 & 20 & 30 & 60 & Chosen & $\rho$ \\
+\midrule
+TraceRCA & Base & Cal. & 0.33 & 0.34 & 0.33 & 0.38 & 0.41 & 0.28 & 0.19 & 0.19 & 0.06 & 3 & 0.73 \\
+ &  & Held. & 0.42 & 0.47 & 0.51 & 0.62 & 0.56 & 0.59 & 0.56 & 0.53 & 0.41 &  &  \\
+ & Frozen & Cal. & 0.34 & 0.40 & 0.33 & 0.41 & 0.34 & 0.34 & 0.22 & 0.19 & 0.06 & 3 & 0.60 \\
+ &  & Held. & 0.47 & 0.51 & 0.51 & 0.62 & 0.56 & 0.65 & 0.65 & 0.53 & 0.41 &  &  \\
+\midrule
+ShapleyIQ & Base & Cal. & 0.23 & 0.28 & 0.30 & 0.34 & 0.37 & 0.43 & 0.55 & 0.48 & 0.21 & 20 & 1.00 \\
+ &  & Held. & 0.23 & 0.29 & 0.31 & 0.34 & 0.36 & 0.42 & 0.57 & 0.53 & 0.22 &  &  \\
+ & Frozen & Cal. & 0.77 & 0.79 & 0.79 & 0.79 & 0.76 & 0.77 & 0.70 & 0.69 & 0.44 & 3 & 0.98 \\
+ &  & Held. & 0.76 & 0.76 & 0.79 & 0.78 & 0.74 & 0.74 & 0.70 & 0.66 & 0.42 &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}

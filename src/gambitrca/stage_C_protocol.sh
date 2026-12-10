@@ -1,5 +1,5 @@
 #!/bin/bash
-# Etapa C: escolha de janela, construção, tau, alpha e H_ref só em casos de calibração; avaliação nos casos retidos.
+# Stage C: choice of window, construction, tau, alpha and H_ref on calibration cases only; evaluation on the held-out cases.
 set -euo pipefail
 cd "$(dirname "$0")/../.."; source env.sh
 R=results/C_protocol; mkdir -p $R/calib
@@ -7,7 +7,7 @@ python src/gambitrca/split_cases.py --prep results/prep/tracerca --output $R/spl
 python src/gambitrca/split_cases.py --prep results/prep/shapleyiq --output $R/split_shapleyiq
 W="1 2 3 5 7 9 11 13 15 20 30 60"
 G="--windows $W --taus 0 20 50 100 200 --constructions product max count sum --alphas 0 0.25 0.5 0.75 1 --seed 20261208 --n-boot 1"
-run() { [ -f "${@: -1}/summary.csv" ] && { echo "já existe: ${@: -1}"; return; }; /usr/bin/time -l python src/gambitrca/run_grid.py "$@" > "${@: -1}.log" 2> "${@: -1}.time"; }
+run() { [ -f "${@: -1}/summary.csv" ] && { echo "already exists: ${@: -1}"; return; }; /usr/bin/time -l python src/gambitrca/run_grid.py "$@" > "${@: -1}.log" 2> "${@: -1}.time"; }
 for sel in admxgb admxgb_trace; do for h in "60 30" "120 60"; do set -- $h
   run --prep results/prep/tracerca --case-ids $R/split_tracerca/calibration_ids.txt $G --selections $sel --coverage complete --href $1 --min-ref $2 --output $R/calib/tracerca_${sel}_href$1_min$2
 done; done

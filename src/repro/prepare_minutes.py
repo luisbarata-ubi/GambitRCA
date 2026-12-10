@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Uma única leitura em blocos de art3_rca_all_datase.csv -> agregados por minuto UTC.
+"""A single chunked read of art3_rca_all_datase.csv -> aggregates per UTC minute.
 
-Saídas (pasta --output):
+Outputs (folder --output):
   target_minutes.csv : tau, minute, selection, service, calls, lat_max, lat_sum
-                       selection = all    (todas as chamadas com latency > tau)
-                                   admxgb (chamadas com anomaly ADMXGB == 1 e latency > tau)
-                                   admxgb_trace (todas as chamadas de traces com alguma chamada ADMXGB == 1)
-                       para cada tau em --taus
+                       selection = all    (every call with latency > tau)
+                                   admxgb (calls with ADMXGB anomaly == 1 and latency > tau)
+                                   admxgb_trace (every call of traces with some ADMXGB == 1 call)
+                       for each tau in --taus
   minutes.csv        : minute, rows, anomalous_rows (ADMXGB), detected (anomalous_rows>0)
-  trace_consistency.json : nº de traces com flag anomaly misto (por trace)
+  trace_consistency.json : number of traces with a mixed anomaly flag (per trace)
   audit.json
 
-Não usa anomaly_injected nem injected_microservice: os rótulos vêm de ret_info.csv
-e só entram na avaliação (evaluate_algorithm1.py).
-Agregados exatos (contagem, soma, máximo): reagregáveis para qualquer janela de m minutos.
+Does not use anomaly_injected or injected_microservice: labels come from ret_info.csv
+and are used only in the evaluation (evaluate_algorithm1.py).
+Exact aggregates (count, sum, maximum): can be re-aggregated for any window of m minutes.
 """
 import argparse, json, time
 from pathlib import Path
@@ -30,7 +30,7 @@ def main():
     t0 = time.perf_counter(); out = Path(a.output); out.mkdir(parents=True, exist_ok=True)
     cols = ['trace_id', 'timestamp', 'latency', 'source', 'target', 'anomaly']
     parts, minutes, traces = [], [], []
-    # 1.ª passagem: traces com pelo menos uma chamada ADMXGB-anómala (para a seleção por trace inteiro)
+    # 1st pass: traces with at least one ADMXGB-anomalous call (for the whole-trace selection)
     anom = set()
     for d in pd.read_csv(a.input, usecols=['trace_id', 'anomaly'], chunksize=a.chunksize, dtype={'trace_id': str}):
         anom.update(d.trace_id[pd.to_numeric(d.anomaly, errors='coerce') == 1].unique())
@@ -51,7 +51,7 @@ def main():
             for sel, q in [('all', v), ('admxgb', v[v.anomaly == 1]), ('admxgb_trace', v[v.trace_id.isin(anom)])]:
                 g = q.groupby(['minute', 'target']).latency.agg(calls='size', lat_max='max', lat_sum='sum').reset_index()
                 g['selection'] = sel; g['tau'] = tau; parts.append(g)
-        print(f"{audit['rows']:,} linhas", flush=True)
+        print(f"{audit['rows']:,} rows", flush=True)
     m = pd.concat(minutes).groupby(level=0).sum()
     m['detected'] = m.anomalous_rows > 0
     m.reset_index().to_csv(out / 'minutes.csv', index=False)
@@ -65,7 +65,7 @@ def main():
     tm.to_csv(out / 'target_minutes.csv', index=False)
     audit.update(taus=a.taus, input=a.input, observed_minutes=len(m), detected_minutes=int(m.detected.sum()),
                  elapsed_seconds=time.perf_counter() - t0,
-                 note='latency > tau estrito; tau=0 significa sem limiar (latency >= 0); negativas sempre excluídas')
+                 note='strict latency > tau; tau=0 means no threshold (latency >= 0); negative latencies always excluded')
     (out / 'audit.json').write_text(json.dumps(audit, indent=2))
     print(json.dumps(audit, indent=2))
 

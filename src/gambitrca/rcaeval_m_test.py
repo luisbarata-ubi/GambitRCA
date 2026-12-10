@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Etapa M: aplicação ÚNICA da regra congelada (frozen/FROZEN_CONFIG_M.json) aos 180 casos de teste do RCAEval (análise posterior; casos já usados na Etapa L) e da K única para comparação. Baseado em L2b:
-Etapa L2b (profundidade = mediana da profundidade dos spans do serviço nas traces; análise posterior, SÓ nos 60 casos de calibração do RCAEval; os 180 de teste não são usados):
-correções para o serviço de entrada dominante, avaliadas com leave-one-out (LOO).
-  pre : referência pré-falha — loc=delta com acc=True (a_i agora − a_i na janela anterior ao início do incidente)
-        em vez de static acumulado;
-  excl: latência própria do span = duração − soma das durações dos filhos diretos (mínimo 0);
-  gam : penalização do chamador pelo filho (γ ∈ {0, 1}), como na Etapa K;
-  dep : peso da profundidade d_i (distância mínima à entrada no grafo pré-falha, normalizada por max d):
-        s' = s·(1+β·d) se s>0, s/(1+β·d) se s≤0, β ∈ {0, 0.5, 1, 2}.
-Fixos: tick 60 s (escolhido na Etapa L), janela 5, τ=50 ms. Métrica: A@1 média nas janelas do incidente.
-LOO: em cada caso, configuração escolhida nos outros 59 (desempate: ordem da grelha, a congelada primeiro)."""
+"""Stage M: SINGLE application of the frozen rule (frozen/FROZEN_CONFIG_M.json) to the 180 RCAEval test cases (post-hoc analysis; cases already used in Stage L), and of the single K for comparison. Based on L2b:
+Stage L2b (depth = median depth of the service's spans in the traces; post-hoc analysis, ONLY on the 60 RCAEval calibration cases; the 180 test cases are not used):
+fixes for the dominant entry service, evaluated with leave-one-out (LOO).
+  pre : pre-fault reference — loc=delta with acc=True (a_i now − a_i in the window before the incident onset)
+        instead of accumulated static;
+  excl: own latency of the span = duration − sum of the durations of its direct children (minimum 0);
+  gam : caller penalty by the child (γ ∈ {0, 1}), as in Stage K;
+  dep : depth weight d_i (depth in the pre-fault traffic, normalised by max d):
+        s' = s·(1+β·d) if s>0, s/(1+β·d) if s≤0, β ∈ {0, 0.5, 1, 2}.
+Fixed: 60 s tick (chosen in Stage L), window 5, τ=50 ms. Metric: mean A@1 over the incident windows.
+LOO: in each case, configuration chosen on the other 59 (ties: grid order, the frozen one first)."""
 import itertools, json, sys
 from collections import namedtuple, deque
 from pathlib import Path
@@ -22,7 +22,7 @@ UNIT, W, TAU = 60, 5, 50.0
 Case = namedtuple('Case', 'case_id series root start_tick end_tick split')
 T = pd.read_csv(CONV.parent / 'cases.csv'); T = T[T.split == 'test']
 MC = json.loads((HERE / 'frozen/FROZEN_CONFIG_M.json').read_text())['configs']['rcaeval']
-CN = {('static', False, 1.0, 0.0): 'K única', (MC['loc'], MC['excl'], MC['gamma'], MC['beta']): 'M (regra)'}; CF = list(CN)
+CN = {('static', False, 1.0, 0.0): 'single K', (MC['loc'], MC['excl'], MC['gamma'], MC['beta']): 'M (rule)'}; CF = list(CN)
 rows = []
 for c in T.itertuples():
     d = pd.read_pickle(CONV / f'{c.case}.pkl'); inj = c.inject_s * 1_000_000
@@ -33,7 +33,7 @@ for c in T.itertuples():
     e = pre[pre.parent_id.isin(par.index)]; edges = set(zip(e.parent_id.map(par), e.service)) - {(a, a) for a in players}
     kids = {idx[p]: [idx[q] for (a, q) in edges if a == p] for p in players}
     entry = set(pre[pre.parent_id == ''].service)
-    # profundidade de cada span na sua trace (0 = raiz da trace), só tráfego pré-falha; profundidade do serviço = mediana
+    # depth of each span in its trace (0 = trace root), pre-fault traffic only; service depth = median
     pp = pre.drop_duplicates('span_id').set_index('span_id').parent_id; dep = pd.Series(np.where(pp.values == '', 0, -1), index=pp.index)
     for _ in range(30):
         m = dep.values < 0

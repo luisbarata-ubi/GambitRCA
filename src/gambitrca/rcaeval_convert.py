@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Etapa L: converte traces.parquet do RCAEval (só leitura) para pickles de pandas com tipos simples, legíveis nos
-três venvs. Corre no venv third_party/.venv-rcaeval (pyarrow). Colunas: trace_id, span_id, parent_id, service, op,
-start_us, dur_us, status, trace_start_us; mais o índice de casos results/L_rcaeval/cases.csv."""
+"""Stage L: converts RCAEval traces.parquet (read-only) into pandas pickles with simple types, readable in all
+three venvs. Runs in the third_party/.venv-rcaeval venv (pyarrow). Columns: trace_id, span_id, parent_id, service, op,
+start_us, dur_us, status, trace_start_us; plus the case index results/L_rcaeval/cases.csv."""
 import sys
 from pathlib import Path
 import numpy as np, pandas as pd

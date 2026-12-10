@@ -1,0 +1,33 @@
+\begin{table}[t]
+\centering
+\caption{Ablation of the scoring rule and of the per-service construction (A@1, end-to-end with the ADMXGB detector, $\tau=50$\,ms, $\alpha=0.5$; TraceRCA: all 33 incidents, trace-level ADMXGB selection, 5-min window; ShapleyIQ: 148 held-out cases, 5-s window). $\Delta$: change of the game score between windows (original GambitRCA); P: level/change variant weighted by $\alpha$ (GambitRCA-P); Change$^{+}$: $\max(\Delta,0)$; RobustZ: robust $z$-score of the level against the service history; Static: indicator $\phi$ of the current window, without temporal reference.}
+\label{tab:ablation}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccc}
+\toprule
+Dataset & Construction & $\Delta$ & P & Change$^{+}$ & RobustZ & Static \\
+\midrule
+TraceRCA & product ($\max \times |C|$) & 0.56 & 0.50 & 0.57 & 0.61 & 0.76 \\
+ & count ($|C|$) & 0.53 & 0.58 & 0.55 & 0.62 & 0.77 \\
+\midrule
+ShapleyIQ & product ($\max \times |C|$) & 0.25 & 0.04 & 0.26 & 0.04 & 0.56 \\
+ & count ($|C|$) & 0.22 & 0.04 & 0.23 & 0.05 & 0.72 \\
+\bottomrule
+\end{tabular}
+\par\vspace{6pt}
+\begin{tabular}{llcccc}
+\toprule
+Dataset & Score & Config.\ chosen on calibration & A@1 [95\% CI] & A@3 & AvgR \\
+\midrule
+TraceRCA (17) & $\Delta$ & 15 min, count, $\tau$=50 & 0.65 [0.44, 0.85] & 0.88 & 2.50 \\
+ & P & 15 min, count, $\tau$=20, $\alpha$=0 & 0.68 [0.47, 0.88] & 0.85 & 3.24 \\
+ & Static & 20 min, count, $\tau$=50 & 0.71 [0.47, 0.94] & 1.00 & 1.41 \\
+\midrule
+ShapleyIQ (148) & $\Delta$ & 5 s, product, $\tau$=100 & 0.25 [0.23, 0.28] & 0.39 & 10.73 \\
+ & P & 1 s, count, $\tau$=50, $\alpha$=0 & 0.15 [0.13, 0.18] & 0.20 & 14.46 \\
+ & Static & 60 s, count, $\tau$=50 & 0.77 [0.72, 0.82] & 0.97 & 1.48 \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\footnotesize Bottom: configuration selected on the calibration cases only (16 / 143) and evaluated once on the held-out cases (end-to-end, trace-level ADMXGB selection).
+\end{table}

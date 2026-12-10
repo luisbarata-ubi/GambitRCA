@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Sensitivity to the caller penalty $\gamma$ and the depth weight $\beta$ on the calibration cases only (A@1; $\tau=50$\,ms, 5-tick windows). Frozen values: $\gamma=1$ (both), $\beta=1$ (GambitRCA-$\Delta$).}
+\label{tab:gamma_beta}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+Dataset & Setting & $\gamma=0$ & $0.5$ & $1$ & $2$ \\
+\midrule
+TraceRCA (16) & GambitRCA-P & 0.38 & 0.50 & 0.50 & 0.50 \\
+ & GambitRCA-$\Delta$, $\beta=0$ & 0.44 & 0.50 & 0.50 & 0.50 \\
+ & GambitRCA-$\Delta$, $\beta=0.5$ & 0.47 & 0.50 & 0.50 & 0.50 \\
+ & GambitRCA-$\Delta$, $\beta=1$ & 0.50 & 0.50 & 0.50 & 0.50 \\
+ & GambitRCA-$\Delta$, $\beta=2$ & 0.50 & 0.50 & 0.50 & 0.50 \\
+\midrule
+ShapleyIQ (143) & GambitRCA-P & 0.57 & 0.82 & 0.85 & 0.86 \\
+\midrule
+RCAEval (60) & GambitRCA-P & 0.19 & 0.23 & 0.28 & 0.34 \\
+ & GambitRCA-$\Delta$, $\beta=0$ & 0.51 & 0.52 & 0.57 & 0.61 \\
+ & GambitRCA-$\Delta$, $\beta=0.5$ & 0.53 & 0.54 & 0.59 & 0.61 \\
+ & GambitRCA-$\Delta$, $\beta=1$ & 0.53 & 0.56 & 0.59 & 0.61 \\
+ & GambitRCA-$\Delta$, $\beta=2$ & 0.54 & 0.58 & 0.59 & 0.61 \\
+\bottomrule
+\end{tabular}
+\end{table}

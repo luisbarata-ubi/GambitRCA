@@ -1,11 +1,11 @@
-"""Etapa F: utilitários comuns (ranking por serviço, métricas, bootstrap)."""
+"""Stage F: shared utilities (per-service ranking, metrics, bootstrap)."""
 import numpy as np, pandas as pd, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pipeline import rank_metrics
 
 def service_scores(op_scores, players):
-    """op_scores: {'servico:operacao[,n]': score}. Score de serviço = máximo sobre as suas operações; sem score = 0."""
+    """op_scores: {'service:operation[,n]': score}. Service score = maximum over its operations; no score = 0."""
     s = {p: 0.0 for p in players}
     for k, v in (op_scores or {}).items():
         svc = str(k).split(':')[0]

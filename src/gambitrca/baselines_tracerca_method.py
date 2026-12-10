@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""Etapa F: método TraceRCA (código oficial github.com/NetManAIOps/TraceRCA @ b9087c7, em third_party/TraceRCA)
-nos dois datasets, no protocolo comum. Corre no venv separado third_party/.venv-tracerca.
+"""Stage F: the TraceRCA method (official code github.com/NetManAIOps/TraceRCA @ b9087c7, in third_party/TraceRCA)
+on both datasets, under the common protocol. Runs in the separate venv third_party/.venv-tracerca.
 
-Pipeline dos autores (Makefile, hiperparâmetros por omissão: FISHER=3, SIGMA=1, SUPPORT=0.1, K=100):
-  1. seleção de atributos por invocação (source,target): run_selecting_features.stderr_criteria(emp, ref, 3);
-  2. deteção 3-sigma por invocação: run_anomaly_detection_invo.anomaly_detection_3sigma com threshold=1 e
-     média/desvio de referência (desvio >= 0,1) calculados na história normal, como em run_anomaly_detection_prepare_model;
-  3. localização: run_localization_association_rule_mining_20210516.TraceRCA()(df, min_support_rate=0.1, k=100,
-     forbidden_names={'gateway','<entry>'}) -> lista ordenada de serviços.
-  Atributos: latency (ms) e http_status (classe: 2xx->2, 5xx->5; 0->9 como no encoder).
-  Não aplico inject_noise (com ruído 0 vira 1% das invocações anómalas para normais, é parte da experiência de ruído).
-Entradas (sem rótulos):
-  TraceRCA: incidente = traces que começam em [início, fim); história normal = [início-60, início-5) min
-    (as mesmas janelas do MicroRank). http_status a partir de succ (True->2, False->5). Chamada de entrada: source='<entry>'.
-  ShapleyIQ: incidente = traces do ficheiro do cenário; história normal = traces sem cenário (pool da Etapa B).
-    source = serviço do span pai (ou '<entry>'), target = serviço do span; http_status de tags http.status_code.
-  Chamadas com source == target são descartadas (como em run_invo_encoding).
-Score: posição na lista do TraceRCA (n - posição); serviços fora da lista = 0. Sem padrões frequentes -> falha (n+1).
+The authors' pipeline (Makefile, default hyperparameters: FISHER=3, SIGMA=1, SUPPORT=0.1, K=100):
+  1. feature selection per invocation (source,target): run_selecting_features.stderr_criteria(emp, ref, 3);
+  2. 3-sigma detection per invocation: run_anomaly_detection_invo.anomaly_detection_3sigma with threshold=1 and
+     reference mean/std (std >= 0.1) computed on the normal history, as in run_anomaly_detection_prepare_model;
+  3. localization: run_localization_association_rule_mining_20210516.TraceRCA()(df, min_support_rate=0.1, k=100,
+     forbidden_names={'gateway','<entry>'}) -> ranked list of services.
+  Features: latency (ms) and http_status (class: 2xx->2, 5xx->5; 0->9 as in the encoder).
+  inject_noise is not applied (with noise 0 it flips 1% of abnormal invocations to normal; it belongs to the noise experiment).
+Inputs (no labels):
+  TraceRCA: incident = traces starting in [onset, end); normal history = [onset-60, onset-5) min
+    (the same windows as MicroRank). http_status from succ (True->2, False->5). Entry call: source='<entry>'.
+  ShapleyIQ: incident = traces of the scenario file; normal history = traces without a scenario (Stage B pool).
+    source = service of the parent span (or '<entry>'), target = service of the span; http_status from the http.status_code tag.
+  Calls with source == target are discarded (as in run_invo_encoding).
+Score: position in the TraceRCA list (n - position); services outside the list = 0. No frequent patterns -> failure (n+1).
 """
 import os
 import argparse, json, sys, time, resource, subprocess, contextlib, io
@@ -62,7 +62,7 @@ p.add_argument('--ref-before', type=int, default=60); p.add_argument('--ref-gap'
 a = p.parse_args(); out = Path(a.output); out.mkdir(parents=True, exist_ok=True); t00 = time.perf_counter()
 commit = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
 if subprocess.run(['git', '-C', str(ROOT), 'status', '--porcelain', 'src'], capture_output=True, text=True).stdout.strip():
-    sys.exit('Há alterações por gravar em src/: faz git commit antes de correr.')
+    sys.exit('There are uncommitted changes in src/: git commit before running.')
 up = subprocess.run(['git', '-C', str(ROOT / 'third_party/TraceRCA'), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
 rows, detail, t_alg = [], [], 0.0
 if a.dataset == 'tracerca':
@@ -72,8 +72,8 @@ if a.dataset == 'tracerca':
     X = pd.read_pickle(a.extract)
     X = X[X.latency >= 0].copy(); X['tstart'] = X.trace_id.map(X.groupby('trace_id').timestamp.min())
     X['source'] = X.source.fillna('<entry>'); X = X[X.source != X.target]
-    # succ não está no extract: ler só as linhas necessárias
-    print('a ler succ...', flush=True)
+    # succ is not in the extract: read only the rows needed
+    print('reading succ...', flush=True)
     need = set(X.trace_id.unique()); parts = []
     for d in pd.read_csv(str(Path.home() / 'GambitRCA-dados/art3_rca_all_datase.csv'), usecols=['trace_id', 'timestamp', 'source', 'target', 'succ'],
                          dtype={'trace_id': str, 'source': str, 'target': str}, chunksize=5_000_000):

@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""ADMXGB (XGBoost com balanceamento de dados e afinação de hiperparâmetros) no ShapleyIQ,
-com separação por cenário e sem fugas de rótulos.
+"""ADMXGB (XGBoost with data balancing and hyperparameter tuning) on ShapleyIQ,
+split by scenario and without label leakage.
 
-Unidade: trace. No ShapleyIQ todos os 12 771 traces guardados nos ficheiros de cenário passam pelo
-serviço injetado (o dataset só guarda traces afetados). Rótulo de treino: trace de cenário = 1.
-Os 3 584 traces só presentes em traces/ (26-03 a 14-04-2022, quase todos antes da campanha de
-injeções) são tratados como normais = 0. É uma HIPÓTESE (o README do ShapleyIQ diz que traces/
-contém traces normais e anómalos) e fica registada nos resultados.
+Unit: trace. In ShapleyIQ all 12,771 traces stored in the scenario files go through the
+injected service (the dataset only stores affected traces). Training label: scenario trace = 1.
+The 3,584 traces present only in traces/ (26-03 to 14-04-2022, almost all before the injection
+campaign) are treated as normal = 0. This is an ASSUMPTION (the ShapleyIQ README says traces/
+contains normal and abnormal traces) and it is recorded in the results.
 
-Features por trace (sem tempo absoluto, sem nome do cenário, sem users/spawn_rate, sem atraso):
-  n_spans, n_services, duração do trace, máx./média da duração dos spans, nº de erros e, para cada
-  serviço, nº de spans e duração máxima e total dos seus spans.
+Features per trace (no absolute time, no scenario name, no users/spawn_rate, no delay):
+  n_spans, n_services, trace duration, max./mean span duration, number of errors and, for each
+  service, number of spans and maximum and total duration of its spans.
 
-Separação: cenários divididos 50/50 em calibração/avaliação, estratificados pelo(s) serviço(s)
-injetado(s); traces normais divididos 50/50 por blocos de uma hora (seed fixa). Só a metade de calibração é usada para treinar, afinar e escolher o
-limiar de decisão. Afinação: RandomizedSearchCV com GroupKFold por cenário (sem cenários partidos).
-Balanceamento: scale_pos_weight = negativos/positivos no treino de cada fold.
-Previsões: calibração = out-of-fold (GroupKFold); avaliação e sem cenário = modelo final.
+Split: scenarios divided 50/50 into calibration/evaluation, stratified by the injected service(s);
+normal traces divided 50/50 by one-hour blocks (fixed seed). Only the calibration half is used to train, tune and choose the
+decision threshold. Tuning: RandomizedSearchCV with GroupKFold by scenario (no scenario is split).
+Balancing: scale_pos_weight = negatives/positives in the training part of each fold.
+Predictions: calibration = out-of-fold (GroupKFold); evaluation and no-scenario traces = final model.
 """
 import argparse, json, time
 from pathlib import Path
@@ -80,7 +80,7 @@ def main():
                                 n_jobs=1, refit=True)
     search.fit(Xc, yc, groups=gc)
     best = search.best_estimator_
-    # previsões out-of-fold na calibração, para escolher o limiar sem tocar na avaliação
+    # out-of-fold predictions on calibration, to choose the threshold without touching the evaluation half
     oof = np.zeros(len(yc))
     for trn, tst in cv.split(Xc, yc, gc):
         m = XGBClassifier(**best.get_params()); m.set_params(scale_pos_weight=(yc[trn] == 0).sum() / max(1, (yc[trn] == 1).sum()))
@@ -102,7 +102,7 @@ def main():
                               evaluation=sum(v == 'evaluation' for v in split.values())),
                calibration_out_of_fold=mets(cal), evaluation=mets(ev),
                scenario_traces_touching_injected_service=int(touches.sum()), scenario_traces=int(y.sum()),
-               normal_assumption='traces só em traces/ tratados como normais (hipótese)',
+               normal_assumption='traces only in traces/ treated as normal (assumption)',
                elapsed_seconds=time.perf_counter() - t0)
     imp = pd.Series(best.feature_importances_, index=X.columns).sort_values(ascending=False)
     imp.head(30).to_csv(out / 'feature_importance_top30.csv')

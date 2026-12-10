@@ -1,4 +1,4 @@
-| Dataset | Método | Mediana/caso | p95/caso | Total [mín–máx] | Casos/s | × GambitRCA K | Memória (processo) |
+| Dataset | Method | Median/case | p95/case | Total [min–max] | Cases/s | × GambitRCA K | Memory (process) |
 |---|---|---|---|---|---|---|---|
 | TraceRCA (17) | GambitRCA K | 41 µs | 56 µs | 695 µs [646 µs–749 µs] | 24,459.6 | 1× | 2.1 GB |
 | TraceRCA (17) | GambitRCA M | 48 µs | 58 µs | 766 µs [740 µs–824 µs] | 22,191.9 | 1× | 2.1 GB |

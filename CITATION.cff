@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "Se usar este código ou estes resultados, cite o artigo."
-title: "GambitRCA: código e resultados"
+message: "If you use this code or these results, please cite the paper."
+title: "GambitRCA-∆/P: An Approach with Two Variants to Anomaly Root-Cause Identification in Microservices Using Cooperative Game Theory with Tumbling Windows and Shapley Values over Latency"
 type: software
 authors:
   - family-names: Barata
@@ -19,4 +19,4 @@ authors:
 version: "0.1.0"
 date-released: "2026-12-10"
 license: MIT
-repository-code: "https://github.com/<utilizador>/GambitRCA"
+repository-code: "https://github.com/luisbarata-ubi/GambitRCA"

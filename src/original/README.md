@@ -1,123 +1,125 @@
-# Comparação temporal GambitRCA
+# GambitRCA temporal comparison
 
-Este pacote avalia GambitRCA-Delta (delta ASSINADO), GambitRCA-P,
-change-positive e level-only a partir dos mesmos valores de Shapley.
-Não calcula Shapley a partir de traces: é necessário reutilizar o cálculo
-original, para não confundir uma alteração do jogo com a extensão temporal.
-Os scripts game-gambit1.py e game-gambit2.py disponíveis são exemplos de Nash
-com dados simulados, não uma implementação desse cálculo.
+*(English translation, 2026-12-10, of the original Portuguese text; the original is in the git history. The final section was already in English.)*
 
-## Executar no Mac
+This package evaluates GambitRCA-Delta (SIGNED delta), GambitRCA-P,
+change-positive and level-only from the same Shapley values.
+It does not compute Shapley values from traces: the original computation must be reused,
+so as not to confuse a change of the game with the temporal extension.
+The available scripts game-gambit1.py and game-gambit2.py are Nash examples
+with simulated data, not an implementation of that computation.
+
+## Running on the Mac
 
 ```bash
 python3 -m pip install -r requirements.txt
 python3 evaluate_gambitrca.py --input "$HOME/GambitRCA-dados/art3_rca_all_datase.csv" --inspect
 ```
 
-O nome/caminho acima é o texto fornecido pelo utilizador. Confirmar se
-“Código” é uma pasta ou faz parte do nome do ficheiro. Se for uma pasta,
-usar .../Código/art3_rca_all_datase.csv.
+The name/path above is the text provided by the user. Check whether
+"Código" is a folder or part of the file name. If it is a folder,
+use .../Código/art3_rca_all_datase.csv.
 
-Após confirmar o esquema e exportar as atribuições:
+After confirming the schema and exporting the attributions:
 
 ```bash
 python3 evaluate_gambitrca.py --input shapley_windows.csv --output resultados --frequency 5min --alpha 0.5 --horizon 20 --min-normal 10
 ```
 
-Para CSV separado por ponto e vírgula: acrescentar `--sep ';'`.
-Para renomear colunas, criar mapping.json com, por exemplo,
-{"nome_original_servico": "service", "nome_original_shapley": "phi"}
-e acrescentar `--rename mapping.json`. Não inventar correspondências.
+For a semicolon-separated CSV: add `--sep ';'`.
+To rename columns, create mapping.json with, for example,
+{"original_service_name": "service", "original_shapley_name": "phi"}
+and add `--rename mapping.json`. Do not invent correspondences.
 
-## Contrato de entrada
+## Input contract
 
-Uma linha por serviço/janela, em TODAS as janelas, incluindo normais.
+One row per service/window, in ALL windows, including normal ones.
 
-| Coluna | Conteúdo |
+| Column | Content |
 |---|---|
-| series | sequência temporal independente, dataset/execução; reinicia estado |
-| window | índice inteiro consecutivo OU timestamp, espaçamento --frequency |
-| service | identificador do microserviço |
-| phi | Shapley calculado pela implementação original |
-| detected | 0/1, decisão do detector upstream, disponível nesse instante |
-| incident | ID verdadeiro do incidente; vazio fora de incidentes |
-| root_cause | serviço verdadeiro responsável; vazio fora de incidentes |
+| series | independent time sequence, dataset/run; resets the state |
+| window | consecutive integer index OR timestamp, spacing --frequency |
+| service | microservice identifier |
+| phi | Shapley value computed by the original implementation |
+| detected | 0/1, decision of the upstream detector, available at that instant |
+| incident | true incident ID; empty outside incidents |
+| root_cause | true responsible service; empty outside incidents |
 
-Os metadados são iguais para todos os serviços da janela. Esta versão assume
-uma única causa por incidente. Cada série deve ter o mesmo conjunto de
-jogadores em todas as janelas. Contribuições realmente nulas podem ser zero;
-observações ausentes não devem ser preenchidas com zero automaticamente.
-Incidentes consecutivos diferentes precisam de IDs diferentes.
+The metadata are the same for all services of a window. This version assumes
+a single cause per incident. Each series must have the same set of
+players in all windows. Truly null contributions may be zero;
+missing observations must not be filled with zero automatically.
+Different consecutive incidents need different IDs.
 
-Sem phi: falta a etapa original de construção do jogo/atribuição.
-Sem root_cause/incident: é possível obter rankings, mas não A@k supervisionado.
-Sem janelas normais: não é possível calibrar uma referência saudável.
-Não usar root_cause ou incident para calcular scores ou atualizar referências.
+Without phi: the original game construction/attribution step is missing.
+Without root_cause/incident: rankings can be obtained, but not supervised A@k.
+Without normal windows: a healthy reference cannot be calibrated.
+Do not use root_cause or incident to compute scores or update references.
 
-## Definições implementadas
+## Implemented definitions
 
-Delta = phi(t)-phi(t-1), preservando valores negativos.
+Delta = phi(t)-phi(t-1), keeping negative values.
 C = max(Delta,0).
-B = mediana das últimas H janelas classificadas normais pelo detector.
-MAD = mediana de |phi-B| nesse histórico.
+B = median of the last H windows classified as normal by the detector.
+MAD = median of |phi-B| over that history.
 L = max((phi-B)/max(MAD,scale_floor),0).
-Normalização separada C e L: dividir pelo máximo entre serviços da janela;
-quando todos os valores são zero, o vetor normalizado é zero.
-R = alpha*C_normalizado + (1-alpha)*L_normalizado.
-P = fração das últimas K janelas disponíveis em que L > threshold;
-P é contexto e não entra no ranking.
+Separate normalisation of C and L: divide by the maximum over the services of the window;
+when all values are zero, the normalised vector is zero.
+R = alpha*C_normalised + (1-alpha)*L_normalised.
+P = fraction of the last K available windows in which L > threshold;
+P is context and does not enter the ranking.
 
-O horizonte H conta observações normais elegíveis, não H janelas cronológicas.
-O piso scale_floor tem a mesma unidade de phi e deve ser escolhido na
-calibração. Evita divisões por zero; valores muito pequenos podem produzir
-níveis muito grandes. MAD não é multiplicada por 1.4826 nesta implementação.
-As configurações iniciais são exemplos, não parâmetros já validados.
+The horizon H counts eligible normal observations, not H chronological windows.
+The scale_floor has the same unit as phi and must be chosen during
+calibration. It avoids divisions by zero; very small values may produce
+very large levels. MAD is not multiplied by 1.4826 in this implementation.
+The initial configurations are examples, not validated parameters.
 
-A primeira janela de cada sequência de um ID de incidente é onset; as
-seguintes são persistent. Isto é uma definição operacional por ground truth,
-não uma confirmação de nível elevado em todas essas janelas.
-Janelas sem histórico mínimo são excluídas DE TODOS os métodos para uma
-comparação emparelhada. coverage torna essas exclusões visíveis.
-Por defeito só se avaliam janelas de incidentes sinalizadas pelo detector.
---all-incident-windows faz uma análise diagnóstica da atribuição independente
-do detector. Reportar essa opção explicitamente. Falhas do detector não devem
-ser apresentadas como sucesso end-to-end; a cobertura acompanha a precisão.
+The first window of each sequence of an incident ID is onset; the
+following ones are persistent. This is an operational definition from ground truth,
+not a confirmation of a high level in all those windows.
+Windows without the minimum history are excluded FROM ALL methods for a
+paired comparison. coverage makes those exclusions visible.
+By default only incident windows flagged by the detector are evaluated.
+--all-incident-windows runs a diagnostic analysis of the attribution independent
+of the detector. Report that option explicitly. Detector failures must not
+be presented as end-to-end success; coverage accompanies accuracy.
 
-Empates: A@k e AvgR esperados sob desempate aleatório uniforme. Evita favorecer
-uma causa pelo seu nome quando Delta fica zero. Por isso A@k pode ser fracionário.
-Causa fora dos candidatos: A@k=0 e rank=n+1 (penalização declarada).
+Ties: A@k and AvgR are expected values under uniform random tie-breaking. This avoids favouring
+a cause by its name when Delta is zero. Hence A@k may be fractional.
+Cause outside the candidates: A@k=0 and rank=n+1 (declared penalty).
 
-Alpha=1 recupera change-positive, NÃO necessariamente o delta assinado.
-GambitRCA-Delta aqui implementa a definição do delta no manuscrito. A equivalência
-com resultados publicados exige conferir o código original, agregações,
-thresholds, política de empates e tratamento de janelas.
+Alpha=1 recovers change-positive, NOT necessarily the signed delta.
+GambitRCA-Delta here implements the manuscript's definition of delta. Equivalence
+with published results requires checking the original code, aggregations,
+thresholds, tie policy and window handling.
 
-## Saídas
+## Outputs
 
-- comparison.csv e comparison.tex: A@1, A@2, A@3, AvgR por método e fase,
-  número total/elegível de janelas e cobertura. Persistent A@k corresponde
-  ao PRR@k proposto, com o denominador elegível indicado.
-- window_metrics.csv: métricas e exclusões por janela, fase e método.
-- temporal_scores.csv: phi, delta, referência, MAD, L, P e score combinado.
-- incident_macro.csv: média por incidente, depois média entre incidentes;
-  evita que incidentes longos dominem a média global por janela.
-- config.json: parâmetros, política de empates e hash SHA256 da entrada.
+- comparison.csv and comparison.tex: A@1, A@2, A@3, AvgR per method and phase,
+  total/eligible number of windows and coverage. Persistent A@k corresponds
+  to the proposed PRR@k, with the eligible denominator shown.
+- window_metrics.csv: metrics and exclusions per window, phase and method.
+- temporal_scores.csv: phi, delta, reference, MAD, L, P and combined score.
+- incident_macro.csv: mean per incident, then mean across incidents;
+  prevents long incidents from dominating the global per-window mean.
+- config.json: parameters, tie policy and SHA256 hash of the input.
 
-Não otimizar alpha/H/K/piso com os incidentes de teste. Escolher parâmetros
-num conjunto cronologicamente anterior de calibração, congelar e executar no
-teste. Permitir aquecimento anterior normal; reportar as exclusões. Para
-intervalos de confiança, reamostrar incidentes completos, não janelas.
-Esta versão não implementa significância estatística ou seleção automática.
+Do not optimise alpha/H/K/floor on the test incidents. Choose parameters
+on a chronologically earlier calibration set, freeze them and run on the
+test set. Allow a normal warm-up beforehand; report the exclusions. For
+confidence intervals, resample whole incidents, not windows.
+This version does not implement statistical significance or automatic selection.
 
-## Verificação controlada (não resultados do dataset real)
+## Controlled check (not results on the real dataset)
 
 ```bash
 python3 evaluate_gambitrca.py --demo synthetic.csv
 python3 evaluate_gambitrca.py --input synthetic.csv --output synthetic_results
 ```
 
-O cenário sintético tem 30 janelas normais e um patamar anómalo de 20 janelas.
-Serve apenas para verificar que o sinal de nível permanece após o delta inicial.
+The synthetic scenario has 30 normal windows and an anomalous plateau of 20 windows.
+It only serves to check that the level signal remains after the initial delta.
 
 Multi-root windows (updated benchmark)
 ------------------------------------

@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""Pipeline GambitRCA fixo (Algoritmo 1 do artigo) + baselines, sobre agregados por tick.
+"""Fixed GambitRCA pipeline (Algorithm 1 of the paper) + baselines, over per-tick aggregates.
 
-Entradas (pasta de preparação, produzida por prepare_*.py):
+Inputs (preparation folder, produced by prepare_*.py):
   target_ticks.csv : series, tau, tick, selection, service, calls, lat_max, lat_sum
-  ticks.csv        : series, tick, detected     (ticks observados; detected = ADMXGB)
-  cases.csv        : case_id, series, root, start_tick, end_tick (fim exclusivo)  [só avaliação]
-  players.json     : {series: [serviços candidatos]}
+  ticks.csv        : series, tick, detected     (observed ticks; detected = ADMXGB)
+  cases.csv        : case_id, series, root, start_tick, end_tick (exclusive end)  [evaluation only]
+  players.json     : {series: [candidate services]}
 
-Regras (iguais para todos os métodos):
-  * janela tumbling de w ticks, início alinhado a (tick - offset) // w; cobertura 'complete'
-    (todos os ticks observados) ou 'any' (pelo menos um tick observado); janela sem cobertura
-    -> abstenção; lacuna -> reinicia histórico e janela anterior
-  * seleção q = chamadas ADMXGB-anómalas ('admxgb') ou todas ('all'); latência > tau
-  * a_i(t): product = máx. latência retida x nº chamadas retidas (artigo); max; count; sum
-  * detetor por janela = algum tick com ADMXGB positivo; referência de P/RobustZ só com janelas
-    anteriores detetor-negativas em [s_t - H_ref, s_t), exige >= min_ref ticks normais
-  * rótulos (cases.csv) só definem os casos e calculam as métricas
+Rules (identical for all methods):
+  * tumbling window of w ticks, start aligned to (tick - offset) // w; coverage 'complete'
+    (every tick observed) or 'any' (at least one tick observed); window without coverage
+    -> abstention; gap -> resets the history and the previous window
+  * selection q = ADMXGB-anomalous calls ('admxgb') or all calls ('all'); latency > tau
+  * a_i(t): product = max. retained latency x number of retained calls (paper); max; count; sum
+  * detector per window = some tick with a positive ADMXGB flag; P/RobustZ reference only from earlier
+    detector-negative windows in [s_t - H_ref, s_t), requires >= min_ref normal ticks
+  * labels (cases.csv) only define the cases and compute the metrics
 
-Métodos: GambitRCA-Delta, GambitRCA-P, Change-positive, Static-phi, RobustZ (= nível L).
+Methods: GambitRCA-Delta, GambitRCA-P, Change-positive, Static-phi, RobustZ (= level L).
 """
 from collections import deque
 import numpy as np
@@ -36,7 +36,7 @@ def rank_metrics(v, root_idx):
     return out + [above + (ties + 1) / 2]
 
 def window_phi(tt, ticks, series, w, offset, construction, coverage='complete'):
-    """Matriz phi (janelas completas x serviços) e flags do detetor para uma série."""
+    """phi matrix (complete windows x services) and detector flags for one series."""
     tk = ticks[ticks.series == series]
     win = (tk.tick - offset) // w * w + offset
     cnt = win.value_counts()
@@ -50,7 +50,7 @@ def window_phi(tt, ticks, series, w, offset, construction, coverage='complete'):
     return a, full, det
 
 def temporal_scores(phi, full, det, w, href, min_ref, eps, alpha):
-    """phi: array (W x n) alinhado com full. Devolve dict método -> (scores W x n, ok W bool), ref_ticks."""
+    """phi: array (W x n) aligned with full. Returns dict method -> (scores W x n, ok W bool), ref_ticks."""
     W, n = phi.shape
     S = {m: np.full((W, n), np.nan) for m in METHODS}; OK = {m: np.zeros(W, bool) for m in METHODS}
     reason = {m: np.array(['ok'] * W, dtype=object) for m in METHODS}
@@ -92,7 +92,7 @@ def temporal_scores(phi, full, det, w, href, min_ref, eps, alpha):
 
 def evaluate(prep, w, *, offset=0, selection='admxgb', tau=50, construction='product', href, min_ref,
              eps=1e-6, alpha=0.5, methods=METHODS, require_detection=True, coverage='complete'):
-    """Devolve DataFrame (caso, janela, método) com estado e métricas."""
+    """Returns a DataFrame (case, window, method) with status and metrics."""
     tt_all, ticks, cases, players = prep['tt'], prep['ticks'], prep['cases'], prep['players']
     tt = tt_all[(tt_all.selection == selection) & (tt_all.tau == tau)]
     rows = []
@@ -115,7 +115,7 @@ def evaluate(prep, w, *, offset=0, selection='admxgb', tau=50, construction='pro
                     else:
                         r.update(complete=True, detected=bool(det[j]), ref_ticks=int(ref[j]), status=reason[m][j])
                         if OK[m][j]:
-                            # várias causas ('a|b'): média por causa (recall@k esperado); causa fora dos candidatos = posição n+1
+                            # several causes ('a|b'): mean per cause (expected recall@k); cause outside the candidates = rank n+1
                             ms = [rank_metrics(S[m][j], idx[x]) if x in idx else [0., 0., 0., len(pl) + 1.]
                                   for x in str(c.root).split('|')]
                             r.update(zip(['A@1', 'A@2', 'A@3', 'AvgR'], np.mean(ms, axis=0)))
@@ -131,8 +131,8 @@ def evaluate(prep, w, *, offset=0, selection='admxgb', tau=50, construction='pro
     return d
 
 def case_table(d):
-    """Uma linha por (método, caso). Abstenção/não deteção/janela incompleta = falha:
-    A@k = 0 e posição = n+1. Também guarda a versão condicional (só janelas avaliadas)."""
+    """One row per (method, case). Abstention/no detection/incomplete window = failure:
+    A@k = 0 and rank = n+1. Also keeps the conditional version (evaluated windows only)."""
     e = d.copy(); ok = e.status.eq('ok')
     for k in ['A@1', 'A@2', 'A@3']: e[k + '_e2e'] = np.where(ok, e[k], 0.0)
     e['AvgR_e2e'] = np.where(ok, e['AvgR'], e.n_candidates + 1)

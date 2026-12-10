@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Etapa K: correções sugeridas pela análise de erros, avaliadas SÓ na calibração com leave-one-out (LOO).
-Erros observados (k_error_analysis.py): (A) a raiz tem mais chamadas lentas no incidente mas perde no Δ (a janela anterior
-já está contaminada pelo incidente); (B) serviços de muito tráfego ganham à raiz em contagem bruta; (C) chamadores a montante
-herdam a latência do filho.
-Correções:
-  A  ancorar ao início do incidente (acc=True: Δ face à janela antes do início / soma desde o início);
-  B  normalizar pelo próprio histórico do serviço (loc = zcount, z robusto da contagem de chamadas lentas);
-  C  penalizar chamadores explicados pelo filho: s_i' = s_i − γ·max_{c filho de i} max(s_c, 0), γ ∈ {0; 0,25; 0,5; 1}
-     (grafo de chamadas sem rótulos, k_graphs.py).
-Grelha: loc ∈ {delta, static, zcount}, acc, excl, τ ∈ {20, 50, 100}, janela ∈ {3, 5, 10} (TraceRCA, min) ou {3, 5, 20} (ShapleyIQ, s), γ.
-LOO: para cada caso de calibração k, escolhe a configuração com maior A@1 médio nos outros casos (desempate: ordem da
-grelha, a atual primeiro) e regista o A@1 de k com ela. Famílias: só A, só B, só C, A+B, A+B+C (grelha toda).
-Métrica: A@1 incident-mean (offset 0). Nada é calculado nos casos retidos."""
+"""Stage K: fixes suggested by the error analysis, evaluated ONLY on calibration with leave-one-out (LOO).
+Observed errors (k_error_analysis.py): (A) the root has more slow calls during the incident but loses on Δ (the previous
+window is already contaminated by the incident); (B) high-traffic services beat the root on raw counts; (C) upstream callers
+inherit the child's latency.
+Fixes:
+  A  anchor to the incident onset (acc=True: Δ relative to the window before the onset / sum since the onset);
+  B  normalise by the service's own history (loc = zcount, robust z of the slow-call count);
+  C  penalise callers explained by their child: s_i' = s_i − γ·max_{c child of i} max(s_c, 0), γ ∈ {0; 0.25; 0.5; 1}
+     (label-free call graph, k_graphs.py).
+Grid: loc ∈ {delta, static, zcount}, acc, excl, τ ∈ {20, 50, 100}, window ∈ {3, 5, 10} (TraceRCA, min) or {3, 5, 20} (ShapleyIQ, s), γ.
+LOO: for each calibration case k, picks the configuration with the highest mean A@1 on the other cases (ties: grid
+order, the current one first) and records k's A@1 with it. Families: A only, B only, C only, A+B, A+B+C (whole grid).
+Metric: incident-mean A@1 (offset 0). Nothing is computed on the held-out cases."""
 import itertools, json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -54,7 +54,7 @@ for ds in ['tracerca', 'shapleyiq']:
     keys = list(M)
     def fam(name, cur):
         lc, ac, _, ex, ta, ww = cur
-        if name == 'atual': return [cur + (0,)]
+        if name == 'current': return [cur + (0,)]
         allowed = {'A': lambda k: k[0] == lc and k[3] == ex and k[6] == 0,
                    'B': lambda k: k[0] in (lc, 'zcount') and k[1] == ac and k[3] == ex and k[6] == 0,
                    'C': lambda k: k[:6] == cur,
@@ -63,7 +63,7 @@ for ds in ['tracerca', 'shapleyiq']:
         ks = [k for k in keys if allowed(k)]
         return [cur + (0,)] + [k for k in ks if k != cur + (0,)]
     for role, cur in CUR[ds].items():
-        for name in ['atual', 'A', 'B', 'C', 'A+B', 'A+B+C']:
+        for name in ['current', 'A', 'B', 'C', 'A+B', 'A+B+C']:
             ks = fam(name, cur); X = np.vstack([M[k] for k in ks]); n = X.shape[1]; loo = []; picks = []
             for i in range(n):
                 m = (X.sum(1) - X[:, i]) / (n - 1); b = int(np.argmax(m)); loo.append(X[b, i]); picks.append(ks[b])
