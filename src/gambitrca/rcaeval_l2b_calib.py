@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Etapa L2b (profundidade = mediana da profundidade dos spans do serviço nas traces; análise posterior, SÓ nos 60 casos de calibração do RCAEval; os 180 de teste não são usados):
-correções para o serviço de entrada dominante, avaliadas com leave-one-out (LOO).
-  pre : referência pré-falha — loc=delta com acc=True (a_i agora − a_i na janela anterior ao início do incidente)
-        em vez de static acumulado;
-  excl: latência própria do span = duração − soma das durações dos filhos diretos (mínimo 0);
-  gam : penalização do chamador pelo filho (γ ∈ {0, 1}), como na Etapa K;
-  dep : peso da profundidade d_i (distância mínima à entrada no grafo pré-falha, normalizada por max d):
-        s' = s·(1+β·d) se s>0, s/(1+β·d) se s≤0, β ∈ {0, 0.5, 1, 2}.
-Fixos: tick 60 s (escolhido na Etapa L), janela 5, τ=50 ms. Métrica: A@1 média nas janelas do incidente.
-LOO: em cada caso, configuração escolhida nos outros 59 (desempate: ordem da grelha, a congelada primeiro)."""
+"""Stage L2b (depth = median depth of the service's spans in the traces; post-hoc analysis, ONLY on the 60 RCAEval calibration cases; the 180 test cases are not used):
+fixes for the dominant entry service, evaluated with leave-one-out (LOO).
+  pre : pre-fault reference — loc=delta with acc=True (a_i now − a_i in the window before the incident onset)
+        instead of accumulated static;
+  excl: own latency of the span = duration − sum of the durations of its direct children (minimum 0);
+  gam : caller penalty by the child (γ ∈ {0, 1}), as in Stage K;
+  dep : depth weight d_i (shortest distance from the entry in the pre-fault graph, normalised by max d):
+        s' = s·(1+β·d) if s>0, s/(1+β·d) if s≤0, β ∈ {0, 0.5, 1, 2}.
+Fixed: 60 s tick (chosen in Stage L), window 5, τ=50 ms. Metric: mean A@1 over the incident windows.
+LOO: in each case, configuration chosen on the other 59 (ties: grid order, the frozen one first)."""
 import itertools, json, sys
 from collections import namedtuple, deque
 from pathlib import Path
@@ -20,7 +20,7 @@ OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True); commit = I.git_
 UNIT, W, TAU = 60, 5, 50.0
 Case = namedtuple('Case', 'case_id series root start_tick end_tick split')
 T = pd.read_csv(CONV.parent / 'cases.csv'); T = T[T.split == 'calibration']
-GRID = list(itertools.product(['static', 'delta'], [False, True], [0.0, 1.0], [0.0, 0.5, 1.0, 2.0]))  # (loc, excl, gam, beta); acc=True sempre
+GRID = list(itertools.product(['static', 'delta'], [False, True], [0.0, 1.0], [0.0, 0.5, 1.0, 2.0]))  # (loc, excl, gam, beta); acc=True always
 res = {g: [] for g in GRID}; info = []
 for c in T.itertuples():
     d = pd.read_pickle(CONV / f'{c.case}.pkl'); inj = c.inject_s * 1_000_000
@@ -31,7 +31,7 @@ for c in T.itertuples():
     e = pre[pre.parent_id.isin(par.index)]; edges = set(zip(e.parent_id.map(par), e.service)) - {(a, a) for a in players}
     kids = {idx[p]: [idx[q] for (a, q) in edges if a == p] for p in players}
     entry = set(pre[pre.parent_id == ''].service)
-    # profundidade de cada span na sua trace (0 = raiz da trace), só tráfego pré-falha; profundidade do serviço = mediana
+    # depth of each span in its trace (0 = trace root), pre-fault traffic only; service depth = median
     pp = pre.drop_duplicates('span_id').set_index('span_id').parent_id; dep = pd.Series(np.where(pp.values == '', 0, -1), index=pp.index)
     for _ in range(30):
         m = dep.values < 0
@@ -71,13 +71,13 @@ for c in T.itertuples():
 M = pd.DataFrame({str(k): v for k, v in res.items()}, index=T.case.values); M.to_csv(OUT / 'l2_calib_matrix.csv')
 pd.DataFrame(info).to_csv(OUT / 'l2_calib_cases.csv', index=False)
 frozen = ('static', False, 1.0, 0.0)
-fams = {'congelada (K única)': lambda k: k == frozen,
-        '+ referência pré-falha': lambda k: k[1] == frozen[1] and k[2] == frozen[2] and k[3] == 0,
-        '+ latência própria': lambda k: k[0] == frozen[0] and k[2] == frozen[2] and k[3] == 0,
-        '+ profundidade': lambda k: k[:3] == frozen[:3],
-        'pré-falha + latência própria': lambda k: k[2] == frozen[2] and k[3] == 0,
-        'pré-falha + latência própria + profundidade': lambda k: k[2] == frozen[2],
-        'tudo (com γ livre)': lambda k: True}
+fams = {'frozen (single K)': lambda k: k == frozen,
+        '+ pre-fault reference': lambda k: k[1] == frozen[1] and k[2] == frozen[2] and k[3] == 0,
+        '+ own latency': lambda k: k[0] == frozen[0] and k[2] == frozen[2] and k[3] == 0,
+        '+ depth': lambda k: k[:3] == frozen[:3],
+        'pre-fault + own latency': lambda k: k[2] == frozen[2] and k[3] == 0,
+        'pre-fault + own latency + depth': lambda k: k[2] == frozen[2],
+        'everything (free γ)': lambda k: True}
 sysv = pd.Series([i['system'] for i in info], index=T.case.values); rows = []
 rng = np.random.default_rng(20261208)
 for name, f in fams.items():

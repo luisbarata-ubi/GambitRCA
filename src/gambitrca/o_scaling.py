@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Etapa O: escalabilidade do GambitRCA com dados sintéticos.
-(a) preparação (agregar M spans em contagens e máximos por serviço e tick) para M = 1e4..1e7, n = 100 serviços;
-(b) diagnóstico (série + janelas + pontuação estática/delta + penalização γ=1 sobre um grafo aleatório em árvore + ordenação)
-    para n ∈ {10, 100, 1000} serviços e W ∈ {100, 1000, 10000} janelas de 5 ticks. 3 repetições, mediana. Uso: o_scaling.py OUT"""
+"""Stage O: GambitRCA scalability on synthetic data.
+(a) preparation (aggregating M spans into counts and maxima per service and tick) for M = 1e4..1e7, n = 100 services;
+(b) diagnosis (series + windows + static/delta scoring + γ=1 penalty over a random tree graph + sorting)
+    for n ∈ {10, 100, 1000} services and W ∈ {100, 1000, 10000} windows of 5 ticks. 3 repetitions, median. Usage: o_scaling.py OUT"""
 import json, sys, time
 from collections import namedtuple
 from pathlib import Path

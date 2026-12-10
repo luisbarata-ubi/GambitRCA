@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Etapa L: ShapleyIQ e MicroRank (lonyle/ShapleyIQ@8d964f6) no RCAEval, segundo frozen/PROTOCOL_L_RCAEval.md.
-Uso: rcaeval_baselines.py OUT SPLIT (calibration|test)"""
+"""Stage L: ShapleyIQ and MicroRank (lonyle/ShapleyIQ@8d964f6) on RCAEval, following frozen/PROTOCOL_L_RCAEval.md.
+Usage: rcaeval_baselines.py OUT SPLIT (calibration|test)"""
 import json, sys, time
 from collections import Counter
 from pathlib import Path

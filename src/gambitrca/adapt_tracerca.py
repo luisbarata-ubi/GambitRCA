@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Converte a saída de src/repro/prepare_minutes.py (TraceRCA) para o formato do pipeline.
-tick = minuto UTC (Unix minutos). Casos = ret_info.csv (33 injeções, 5 min, +08:00 -> UTC).
-Candidatos = 13 destinos com chamadas no dataset (seleção 'all', tau 0)."""
+"""Converts the output of src/repro/prepare_minutes.py (TraceRCA) to the pipeline format.
+tick = UTC minute (Unix minutes). Cases = ret_info.csv (33 injections, 5 min, +08:00 -> UTC).
+Candidates = the 13 call targets in the dataset (selection 'all', tau 0)."""
 import argparse, json
 from pathlib import Path
 import pandas as pd
@@ -23,4 +23,4 @@ cases = pd.DataFrame(dict(case_id=f.fault_id, series='tracerca', root=f.ground_t
 cases.to_csv(out / 'cases.csv', index=False)
 players = sorted(tm[(tm.selection == 'all') & (tm.tau == 0)].service.unique())
 (out / 'players.json').write_text(json.dumps({'tracerca': players}, indent=1))
-print(len(cases), 'casos;', len(players), 'candidatos:', players)
+print(len(cases), 'cases;', len(players), 'candidates:', players)

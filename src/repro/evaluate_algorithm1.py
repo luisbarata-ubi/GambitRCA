@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Implementação direta do Algoritmo 1 do artigo (GambitRCA-Δ e GambitRCA-P) sobre os
-agregados por minuto de prepare_minutes.py.
+"""Direct implementation of Algorithm 1 of the paper (GambitRCA-Δ and GambitRCA-P) on the
+per-minute aggregates of prepare_minutes.py.
 
-  - janelas tumbling alinhadas a UTC de m minutos; janela sem cobertura completa -> abstenção
-  - seleção q: 'admxgb_tau' (chamadas com anomaly ADMXGB = 1) ou 'all_tau'; latency > tau
-  - a_i(t) = (latência máxima retida) x (nº de chamadas retidas) para o destino i  [construção do artigo]
-    ou 'sum' (soma das latências retidas)
-  - phi(t) = a(t)  (jogo aditivo)
-  - Δ: phi(t)-phi(t-1), janela anterior adjacente obrigatória, senão abstém
-  - P: alpha*C~ + (1-alpha)*L~, referência = janelas anteriores classificadas normais pelo detetor
-       (ADMXGB) dentro de H_ref minutos; exige >= min_ref minutos normais; L com MAD + eps;
-       abstém se a referência for insuficiente ou se max R_P == 0
-  - detetor por janela = algum minuto com anomaly ADMXGB = 1
-Rótulos (ret_info.csv) só na avaliação. Lógica temporal igual a temporal_selected.temporal_fixed
-(pasta TraceRCA/B), com H_ref, cobertura mínima, eps e alpha expostos e a abstenção de P por
-evidência nula acrescentada, como no Algoritmo 1.
+  - tumbling windows of m minutes aligned to UTC; window without complete coverage -> abstention
+  - selection q: 'admxgb_tau' (calls with ADMXGB anomaly = 1) or 'all_tau'; latency > tau
+  - a_i(t) = (max. retained latency) x (number of retained calls) for target i  [paper construction]
+    or 'sum' (sum of the retained latencies)
+  - phi(t) = a(t)  (additive game)
+  - Δ: phi(t)-phi(t-1), the adjacent previous window is required, otherwise abstains
+  - P: alpha*C~ + (1-alpha)*L~, reference = earlier windows classified normal by the detector
+       (ADMXGB) within H_ref minutes; requires >= min_ref normal minutes; L with MAD + eps;
+       abstains if the reference is insufficient or if max R_P == 0
+  - detector per window = some minute with ADMXGB anomaly = 1
+Labels (ret_info.csv) in the evaluation only. Temporal logic identical to temporal_selected.temporal_fixed
+(folder TraceRCA/B), with H_ref, minimum coverage, eps and alpha exposed, and P's abstention on
+null evidence added, as in Algorithm 1.
 """
 import argparse, json, time
 from collections import deque
@@ -34,7 +34,7 @@ def build_phi(prep, m, selection, construction, players):
     tm = pd.read_csv(prep / 'target_minutes.csv'); mins = pd.read_csv(prep / 'minutes.csv')
     mins['window'] = mins.minute // m * m
     cnt = mins.groupby('window').size()
-    full = cnt[cnt == m].index                     # janelas com todos os minutos observados
+    full = cnt[cnt == m].index                     # windows with every minute observed
     det = mins.groupby('window').detected.any().reindex(full)
     q = tm[tm.selection == selection].copy(); q['window'] = q.minute // m * m
     g = q.groupby(['window', 'service']).agg(calls=('calls', 'sum'), lat_max=('lat_max', 'max'), lat_sum=('lat_sum', 'sum'))
@@ -45,7 +45,7 @@ def build_phi(prep, m, selection, construction, players):
 def temporal(phi, det, m, href, min_ref, eps, alpha):
     hist = deque(); prev = None; last = None; rows = []
     for t, row in phi.iterrows():
-        if last is not None and t - last != m:     # lacuna: reinicia estado, sem imputação
+        if last is not None and t - last != m:     # gap: resets the state, no imputation
             hist.clear(); prev = None
         while hist and hist[0][0] < t - href:      # s_u >= s_t - H_ref
             hist.popleft()
@@ -86,8 +86,8 @@ def main():
     p.add_argument('--minutes', type=int, required=True)
     p.add_argument('--selection', default='admxgb_tau', choices=['admxgb_tau', 'all_tau'])
     p.add_argument('--construction', default='product', choices=['product', 'sum'])
-    p.add_argument('--href', type=int, default=120, help='H_ref em minutos')
-    p.add_argument('--min-ref', type=int, default=60, help='cobertura mínima de referência normal, minutos')
+    p.add_argument('--href', type=int, default=120, help='H_ref in minutes')
+    p.add_argument('--min-ref', type=int, default=60, help='minimum normal reference coverage, minutes')
     p.add_argument('--eps', type=float, default=1e-6); p.add_argument('--alpha', type=float, default=0.5)
     a = p.parse_args(); t0 = time.perf_counter()
     prep = Path(a.prep); out = Path(a.output); out.mkdir(parents=True, exist_ok=True); m = a.minutes
@@ -123,7 +123,7 @@ def main():
                 summ.append(dict(incident_set=iset, method=method, view=view, incidents=len(ids),
                                  incident_window_pairs=len(g), evaluated_pairs=len(h), evaluated_incidents=h.fault_id.nunique(),
                                  coverage=len(h) / len(g), **{k: h[k].mean() for k in ['A@1', 'A@2', 'A@3', 'AvgR']}))
-            # extremo-a-extremo: média por incidente; não detetada / abstenção / incompleta = 0 em A@k
+            # end to end: mean per incident; not detected / abstention / incomplete = 0 in A@k
             e = g.copy(); okd = ranked & g.detected.eq(True)
             for k in ['A@1', 'A@2', 'A@3']: e[k] = np.where(okd, e[k], 0.0)
             e['AvgR'] = np.where(okd, e['AvgR'], np.nan)

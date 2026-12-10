@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Escolhe configurações só com resultados de calibração (summary.csv, fase 'all').
-Critério: maior A@1 fim-a-fim; desempate por maior A@3, menor AvgR, menor janela, depois ordem lexicográfica.
-- por conjunto de dados e método: --summaries NOME=dir[,dir...] (vários dirs = vários H_ref, cada um com run_meta.json)
-- comum: configuração (janela em ticks, construção, tau, alpha) com maior média de A@1 entre conjuntos de dados,
-  usando para cada conjunto o H_ref escolhido por esse conjunto para esse método."""
+"""Chooses configurations from calibration results only (summary.csv, phase 'all').
+Criterion: highest end-to-end A@1; ties broken by higher A@3, lower AvgR, smaller window, then lexicographic order.
+- per dataset and method: --summaries NAME=dir[,dir...] (several dirs = several H_ref, each with run_meta.json)
+- common: configuration (window in ticks, construction, tau, alpha) with the highest mean A@1 across datasets,
+  using for each dataset the H_ref chosen by that dataset for that method."""
 import argparse, json
 from pathlib import Path
 import pandas as pd
@@ -24,7 +24,7 @@ def best(g):
 per = S.groupby(['dataset', 'method'], group_keys=False).apply(best).reset_index(drop=True)
 rows = []
 for m, g in S.groupby('method'):
-    # H_ref por conjunto: o escolhido na seleção específica desse conjunto
+    # H_ref per dataset: the one chosen in that dataset's specific selection
     hsel = per[per.method == m].set_index('dataset')[['href', 'min_ref']]
     gg = g.merge(hsel, left_on='dataset', right_index=True, suffixes=('', '_sel'))
     gg = gg[(gg.href == gg.href_sel) & (gg.min_ref == gg.min_ref_sel)]

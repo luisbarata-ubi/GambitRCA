@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\caption{A@1 on the 180 RCAEval test cases by system, suite and fault type ($N$ = cases per group). K: pre-registered GambitRCA configuration; M: data-availability rule (post-hoc). F1--F5 are the RE3 code-level faults. Best per row in bold.}
+\label{tab:rcaeval_breakdown}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrccccc}
+\toprule
+Group & $N$ & K & M & ShapleyIQ & TraceRCA & MicroRank \\
+\midrule
+Online Boutique & 90 & 0.01 & 0.20 & 0.01 & \textbf{0.29} & 0.16 \\
+Train Ticket & 90 & 0.45 & \textbf{0.80} & 0.38 & 0.50 & 0.30 \\
+\midrule
+RE2 (resource/network) & 120 & 0.23 & 0.56 & 0.17 & \textbf{0.58} & 0.21 \\
+RE3 (code-level) & 60 & 0.23 & \textbf{0.39} & 0.25 & 0.02 & 0.27 \\
+\midrule
+cpu & 20 & 0.20 & 0.53 & 0.10 & \textbf{0.65} & 0.20 \\
+mem & 20 & 0.23 & \textbf{0.70} & 0.10 & \textbf{0.70} & 0.20 \\
+disk & 20 & 0.10 & \textbf{0.53} & 0.10 & 0.50 & 0.15 \\
+delay & 20 & 0.33 & \textbf{0.63} & 0.45 & 0.60 & 0.25 \\
+loss & 20 & 0.32 & 0.50 & 0.15 & \textbf{0.60} & 0.20 \\
+socket & 20 & 0.23 & \textbf{0.45} & 0.10 & \textbf{0.45} & 0.25 \\
+F1 & 16 & 0.23 & \textbf{0.37} & 0.25 & 0.06 & 0.25 \\
+F2 & 10 & 0.35 & \textbf{0.63} & 0.40 & 0.00 & 0.40 \\
+F3 & 16 & 0.22 & \textbf{0.40} & 0.25 & 0.00 & 0.25 \\
+F4 & 12 & 0.25 & \textbf{0.39} & 0.25 & 0.00 & 0.33 \\
+F5 & 6 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+\midrule
+All & 180 & 0.23 & \textbf{0.50} & 0.19 & 0.39 & 0.23 \\
+\bottomrule
+\end{tabular}
+\end{table}

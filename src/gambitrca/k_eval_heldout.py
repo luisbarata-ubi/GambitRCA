@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Etapa K2: avaliação ÚNICA nos casos retidos das configurações congeladas em frozen/FROZEN_CONFIG_K.json
-(segunda utilização dos retidos). Também recalcula a calibração como verificação, e a versão congelada da Etapa I
-(com a janela de 3 escolhida na Etapa J e com a janela original) para comparação. IC95 bootstrap (1000, seed 20261208)."""
+"""Stage K2: SINGLE evaluation on the held-out cases of the configurations frozen in frozen/FROZEN_CONFIG_K.json
+(second use of the held-out cases). Also recomputes calibration as a check, and the frozen Stage I version
+(with the window of 3 chosen in Stage J and with the original window) for comparison. Bootstrap 95% CI (1000, seed 20261208)."""
 import json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -16,9 +16,9 @@ for ds in ['tracerca', 'shapleyiq']:
     spec = F['datasets'][ds]; D = I.Data(spec['prep'], spec['split'], True, spec['ticks_per_hour'])
     G = pd.read_csv(f'results/K_error_analysis/graph_{ds}.csv'); kids = {i: [D.idx[t] for t in G[G.source == p].target if t in D.idx] for p, i in D.idx.items()}
     fin = spec['configs']['final']; vI = I.VARIANTS[fin['variant']]
-    cfgs = {'K por dataset': K['configs']['per_dataset'][ds], 'K única': K['configs']['single'][ds],
-            'Etapa I congelada (janela J=3)': dict(loc=vI[0], acc=vI[1], slide=vI[2], excl=vI[3], tau=float(fin['tau']), window=3, gamma=0.0),
-            'Etapa I congelada (janela original)': dict(loc=vI[0], acc=vI[1], slide=vI[2], excl=vI[3], tau=float(fin['tau']), window=fin['window'], gamma=0.0)}
+    cfgs = {'K per dataset': K['configs']['per_dataset'][ds], 'single K': K['configs']['single'][ds],
+            'frozen Stage I (window J=3)': dict(loc=vI[0], acc=vI[1], slide=vI[2], excl=vI[3], tau=float(fin['tau']), window=3, gamma=0.0),
+            'frozen Stage I (original window)': dict(loc=vI[0], acc=vI[1], slide=vI[2], excl=vI[3], tau=float(fin['tau']), window=fin['window'], gamma=0.0)}
     for name, c in cfgs.items():
         res = {'calibration': [], 'evaluation': []}; w = c['window']; g = c['gamma']
         for s, S in D.S.items():

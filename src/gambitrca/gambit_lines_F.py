@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Etapa F: linhas GambitRCA no protocolo comum (caso = incidente/cenário dado; sem ADMXGB; localização).
-  base: Δ (Algoritmo 1), product, tau=50, janela de 5 ticks (5 min no TraceRCA, 5 s no ShapleyIQ);
-  final: configuração congelada da Etapa I (FROZEN_CONFIG_stage_I.json), sem a deteção própria (alarme = incidente).
-Métrica: média sobre as janelas do incidente (como na Etapa I), IC95 bootstrap sobre os casos retidos.
-ShapleyIQ: usa a série semi-sintética da Etapa I (bloco normal de 120 s, seed 1) porque Δ e z precisam de histórico."""
+"""Stage F: GambitRCA rows under the common protocol (case = given incident/scenario; no ADMXGB; localization).
+  base: Δ (Algorithm 1), product, tau=50, 5-tick window (5 min on TraceRCA, 5 s on ShapleyIQ);
+  final: frozen Stage I configuration (FROZEN_CONFIG_stage_I.json), without its own detection (alarm = incident).
+Metric: mean over the incident windows (as in Stage I), bootstrap 95% CI over the held-out cases.
+ShapleyIQ: uses the Stage I semi-synthetic series (120 s normal block, seed 1) because Δ and z need history."""
 import json, sys, time, subprocess
 from pathlib import Path
 import pandas as pd

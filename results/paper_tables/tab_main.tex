@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\centering
+\caption{Root-cause localization on the evaluation cases of each dataset, given the incident window. Values are means over cases with bootstrap 95\% confidence intervals (1000 resamples over cases, seed 20261208). A@$k$: probability that a root cause is among the top $k$ (ties counted in expectation; multi-root cases averaged per root); AvgR: mean rank of the root cause (lower is better; failures ranked $n+1$). Best value per dataset and metric in bold.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+Dataset & Method & A@1 & A@3 & AvgR \\
+\midrule
+TraceRCA, held-out ($N=17$) & GambitRCA (pre-registered, K) & 0.68 [0.47, 0.88] & 0.71 [0.47, 0.94] & 3.29 [1.65, 5.12] \\
+ & GambitRCA (rule M)$^{\dagger}$ & 0.68 [0.47, 0.88] & 0.71 [0.47, 0.94] & 3.62 [1.68, 5.62] \\
+ & ShapleyIQ & \textbf{0.71} [0.47, 0.94] & \textbf{0.76} [0.59, 0.94] & \textbf{2.71} [1.29, 4.12] \\
+ & TraceRCA & 0.59 [0.35, 0.82] & 0.65 [0.41, 0.88] & 3.53 [1.82, 5.47] \\
+ & MicroRank & 0.00 [0.00, 0.00] & 0.00 [0.00, 0.00] & 10.53 [9.23, 11.94] \\
+\midrule
+ShapleyIQ, held-out ($N=148$) & GambitRCA (pre-registered, K) & 0.87 [0.84, 0.91] & 0.97 [0.95, 0.99] & 1.35 [1.16, 1.62] \\
+ & GambitRCA (rule M)$^{\dagger}$ & 0.87 [0.84, 0.91] & 0.97 [0.95, 0.99] & 1.35 [1.16, 1.62] \\
+ & ShapleyIQ & \textbf{0.91} [0.87, 0.94] & \textbf{1.00} [1.00, 1.00] & \textbf{1.10} [1.06, 1.16] \\
+ & TraceRCA & 0.07 [0.03, 0.12] & 0.14 [0.09, 0.20] & 14.92 [13.88, 15.79] \\
+ & MicroRank & 0.15 [0.10, 0.20] & 0.33 [0.26, 0.41] & 9.63 [8.40, 10.86] \\
+\midrule
+RCAEval RE2/RE3, test ($N=180$) & GambitRCA (pre-registered, K) & 0.23 [0.18, 0.29] & 0.58 [0.52, 0.65] & 3.32 [3.01, 3.61] \\
+ & GambitRCA (rule M)$^{\dagger}$ & \textbf{0.50} [0.43, 0.57] & \textbf{0.74} [0.69, 0.79] & \textbf{3.08} [2.70, 3.47] \\
+ & ShapleyIQ & 0.19 [0.14, 0.26] & 0.56 [0.49, 0.63] & 3.56 [3.24, 3.89] \\
+ & TraceRCA & 0.39 [0.33, 0.47] & 0.51 [0.44, 0.59] & 6.89 [5.74, 8.07] \\
+ & MicroRank & 0.23 [0.17, 0.29] & 0.37 [0.31, 0.44] & 7.04 [6.25, 7.82] \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\footnotesize $^{\dagger}$Post-hoc analysis on cases already used: rule fixed by data availability (pre-fault reference, exclusive latency and depth weight where a real pre-fault period exists, i.e.\ TraceRCA and RCAEval; identical to K on ShapleyIQ, whose normal traffic is semi-synthetic).
+\end{table*}

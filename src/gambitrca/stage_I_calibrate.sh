@@ -1,5 +1,5 @@
 #!/bin/bash
-# Etapa I, fase 1: preparação e calibração (só casos de calibração). Não toca nos casos retidos.
+# Stage I, phase 1: preparation and calibration (calibration cases only). Does not touch the held-out cases.
 set -euo pipefail
 cd "$(dirname "$0")/../.."; source env.sh
 R=results/I_improvements; mkdir -p $R

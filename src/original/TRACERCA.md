@@ -1,44 +1,46 @@
-# Adaptador TraceRCA
+# TraceRCA adapter
 
-O script recebido contém contribuições diretas de latência, sem termos de
-interação: phi_i=a_i é Shapley exato apenas para v(S)=sum a_i. O adaptador
-preserva a fórmula de avg_latency por trace/janela e as cinco agregações.
-Não implementa o novo jogo com b_ij. Usar a mesma construção nos dois métodos.
+*(English translation, 2026-12-10, of the original Portuguese note; the original is in the git history.)*
 
-Problemas identificados no script recebido:
-- label provém de anomaly_injected e seleciona os traces usados nos scores;
-- apenas janelas com injeção atualizam prev_shapley;
-- A@k usa ranking de nível, não ranking delta;
-- window_size CLI não altera window_size=5/step_size=5;
-- filtro temporal aplica-se aos logs mas não às features relidas do CSV;
-- última janela termina em max(timestamp), excluindo o último registo;
-- nomes de saída com {window_size} não são f-strings.
+The received script contains direct latency contributions, with no
+interaction terms: phi_i=a_i is the exact Shapley value only for v(S)=sum a_i. The adapter
+preserves the avg_latency formula per trace/window and the five aggregations.
+It does not implement the new game with b_ij. Use the same construction in both methods.
 
-Este adaptador faz janelas completas [início,fim), alinhadas ao relógio,
-usa anomaly (ADMXGB) para detected e etiquetas de injeção apenas para métricas.
-Calcula contribuições em todas as janelas a partir de todos os traces por
-defeito (--trace-selection all). Isto altera a seleção original, permitindo
-um baseline saudável informativo. --trace-selection detected oferece uma
-ablação com seleção por ADMXGB; janelas normais terão contribuições nulas,
-e a normalização MAD poderá ser dominada pelo piso. Nenhuma configuração
-reproduz literalmente o pipeline original que usava ground truth nos scores.
+Problems found in the received script:
+- label comes from anomaly_injected and selects the traces used in the scores;
+- only windows with an injection update prev_shapley;
+- A@k uses the level ranking, not the delta ranking;
+- the window_size CLI option does not change window_size=5/step_size=5;
+- the time filter is applied to the logs but not to the features re-read from the CSV;
+- the last window ends at max(timestamp), excluding the last record;
+- output names with {window_size} are not f-strings.
 
-Os IDs de incidentes são inferidos por sequências de janelas com a mesma
-causa. É uma aproximação: pode unir injeções adjacentes ou separar uma injeção
-com falhas de observação. Confirmar com o calendário de injeções antes de
-usar onset/persistent no artigo. Não é calculada a fração temporal de
-sobreposição: primeiras/últimas observações não são limites reais da injeção.
-A previsão de janela é any(anomaly), política explícita a validar.
+This adapter builds complete windows [start,end) aligned to the clock,
+uses anomaly (ADMXGB) for detected and the injection labels only for the metrics.
+It computes contributions in all windows from all traces by
+default (--trace-selection all). This changes the original selection, allowing
+an informative healthy baseline. --trace-selection detected offers an
+ablation with selection by ADMXGB; normal windows will have null contributions,
+and the MAD normalisation may be dominated by the floor. No configuration
+literally reproduces the original pipeline, which used ground truth in the scores.
 
-Executar na pasta do pacote, com o ambiente ativado:
+Incident IDs are inferred from sequences of windows with the same
+cause. This is an approximation: it may merge adjacent injections or split an injection
+with observation gaps. Confirm against the injection calendar before
+using onset/persistent in the paper. The temporal overlap fraction is not computed:
+first/last observations are not the real limits of the injection.
+The window prediction is any(anomaly), an explicit policy to be validated.
+
+Run in the package folder, with the environment activated:
 
 ```bash
-python prepare_tracerca.py --input "/caminho/art3_rca_all_datase.csv" --frequency 1min --latency-method sum --output shapley_1min.csv
+python prepare_tracerca.py --input "/path/art3_rca_all_datase.csv" --frequency 1min --latency-method sum --output shapley_1min.csv
 python evaluate_gambitrca.py --input shapley_1min.csv --frequency 1min --output resultados_1min
 ```
 
-Repetir com 30s e 5min (alterar ambos os comandos). Os parâmetros default
-são exemplos; calibrar antes do teste. Para uma análise de atribuição em todas
-as janelas de injeção, acrescentar --all-incident-windows ao avaliador.
-Sem essa opção, resultados são condicionados à sinalização pelo ADMXGB.
-O CSV é carregado em memória; este adaptador ainda não faz leitura em chunks.
+Repeat with 30s and 5min (change both commands). The default parameters
+are examples; calibrate before testing. For an attribution analysis over all
+injection windows, add --all-incident-windows to the evaluator.
+Without that option, results are conditioned on the ADMXGB flag.
+The CSV is loaded into memory; this adapter does not yet read in chunks.

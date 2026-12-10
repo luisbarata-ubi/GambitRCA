@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Etapa I (melhoria 5): latência própria (exclusiva) por chamada no TraceRCA, agregada por minuto e serviço de destino.
-O ficheiro não tem span_id/parent_id. Aproximação do aninhamento, por trace_id:
-  pai de uma chamada c (source = s) = chamada p do mesmo trace com target = s, source != target,
-  ts_p <= ts_c <= ts_p + latency_p, a mais recente (merge_asof para trás) -> a mais interior;
-  exclusiva(p) = max(0, latency_p - soma das latências dos filhos atribuídos).
-Chamadas sem pai encontrado não descontam nada. Só leitura de ~/GambitRCA-dados; os traces estão contíguos no CSV
-(verificado), por isso o último trace de cada bloco passa para o bloco seguinte.
-Saída: target_ticks no formato do pipeline, seleções 'all' (inclusiva) e 'all_excl', para cada tau."""
+"""Stage I (improvement 5): own (exclusive) latency per call on TraceRCA, aggregated per minute and target service.
+The file has no span_id/parent_id. Nesting approximation, per trace_id:
+  parent of a call c (source = s) = call p of the same trace with target = s, source != target,
+  ts_p <= ts_c <= ts_p + latency_p, the most recent one (backward merge_asof) -> the innermost;
+  exclusive(p) = max(0, latency_p - sum of the latencies of the assigned children).
+Calls with no parent found subtract nothing. Read-only access to ~/GambitRCA-dados; traces are contiguous in the CSV
+(checked), so the last trace of each chunk is carried over to the next chunk.
+Output: target_ticks in the pipeline format, selections 'all' (inclusive) and 'all_excl', for each tau."""
 import argparse, json, time
 from pathlib import Path
 import numpy as np, pandas as pd
 p = argparse.ArgumentParser()
 p.add_argument('--input', default=str(Path.home() / 'GambitRCA-dados/art3_rca_all_datase.csv'))
-p.add_argument('--base-prep', required=True, help='pasta results/prep/tracerca (ticks, cases, players)')
+p.add_argument('--base-prep', required=True, help='folder results/prep/tracerca (ticks, cases, players)')
 p.add_argument('--output', required=True); p.add_argument('--taus', type=float, nargs='+', default=[20, 50, 100])
 p.add_argument('--chunksize', type=int, default=4_000_000)
 a = p.parse_args(); t0 = time.perf_counter(); out = Path(a.output); out.mkdir(parents=True, exist_ok=True)
@@ -40,7 +40,7 @@ for d in pd.read_csv(a.input, usecols=cols, chunksize=a.chunksize, dtype={'trace
             v = d[d[col] > tau]
             g = v.groupby(['tick', 'target'])[col].agg(calls='size', lat_max='max', lat_sum='sum').reset_index()
             g['selection'] = sel; g['tau'] = tau; parts.append(g)
-    print(f"{stats['rows']:,} linhas, {time.perf_counter() - t0:.0f}s", flush=True)
+    print(f"{stats['rows']:,} rows, {time.perf_counter() - t0:.0f}s", flush=True)
 if carry is not None and len(carry):
     d, k = excl(carry); stats['rows'] += len(d); stats['matched_children'] += k
     d = d[(d.latency >= 0) & d.target.notna()]; d['tick'] = d.timestamp // 60000

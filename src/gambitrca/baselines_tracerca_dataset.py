@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Etapa F, dataset TraceRCA: ShapleyIQ (ShapleyValueRCA) e MicroRank do repositório oficial do ShapleyIQ
-(third_party/ShapleyIQ @ 8d964f6) e GambitRCA por contagem, nos 17 incidentes retidos (divisão da Etapa C).
+"""Stage F, TraceRCA dataset: ShapleyIQ (ShapleyValueRCA) and MicroRank from the official ShapleyIQ repository
+(third_party/ShapleyIQ @ 8d964f6) and count-based GambitRCA, on the 17 held-out incidents (Stage C split).
 
-Adaptação (o ficheiro do TraceRCA não tem span_id/parent_id nem nome de operação):
-  cada linha (chamada source->target) passa a span com serviceName = rpc = target, timestamp/elapsed em µs;
-  pai = chamada mais recente do mesmo trace com target = source da chamada, source != target, cujo intervalo
-  [ts, ts+latência] a contém (a mesma reconstrução da melhoria 5 da Etapa I); a chamada de entrada (source vazio)
-  é a raiz; chamadas sem pai encontrado ficam penduradas na raiz do trace. A latência tem resolução de 1 ms e há
-  chamadas com 0 ms: para não dividir por zero no ShapleyValueRCA (split_timelines), a duração mínima é 1 µs.
-Protocolo comum: caso = incidente; entrada = todos os traces que começam em [início, fim) do incidente (sem ADMXGB,
-  sem rótulos); candidatos = 13 serviços; score de serviço = máximo sobre as suas operações.
+Adaptation (the TraceRCA file has no span_id/parent_id and no operation name):
+  each row (call source->target) becomes a span with serviceName = rpc = target, timestamp/elapsed in µs;
+  parent = the most recent call of the same trace whose target = the call's source, source != target, whose interval
+  [ts, ts+latency] contains it (the same reconstruction as Stage I improvement 5); the entry call (empty source)
+  is the root; calls with no parent found hang from the trace root. Latency has 1 ms resolution and there are
+  0 ms calls: to avoid dividing by zero in ShapleyValueRCA (split_timelines), the minimum duration is 1 µs.
+Common protocol: case = incident; input = every trace starting in [onset, end) of the incident (no ADMXGB,
+  no labels); candidates = 13 services; service score = maximum over its operations.
   ShapleyIQ: analyze_traces(traces, strategy='ave_by_prob') + contribution_to_prob.
-  MicroRank (n_sigma=1): raiz = operação de entrada mais frequente no incidente; referência normal = traces dessa raiz
-    na hora anterior ao incidente, até 5 min antes do início ([início-60, início-5) min, sem usar rótulos);
-    trace_dict = traces do incidente + igual número de traces da referência (seed fixa).
-  GambitRCA-contagem: a_i = nº de chamadas para i com latência > tau no incidente.
-Só leitura de ~/GambitRCA-dados.
+  MicroRank (n_sigma=1): root = most frequent entry operation in the incident; normal reference = traces with that root
+    in the hour before the incident, up to 5 min before the onset ([onset-60, onset-5) min, no labels used);
+    trace_dict = incident traces + an equal number of reference traces (fixed seed).
+  GambitRCA-count: a_i = number of calls to i with latency > tau during the incident.
+Read-only access to ~/GambitRCA-dados.
 """
 import argparse, json, sys, time, resource, subprocess
 from collections import Counter
@@ -37,11 +37,11 @@ p.add_argument('--chunksize', type=int, default=5_000_000); p.add_argument('--wh
 a = p.parse_args(); out = Path(a.output); out.mkdir(parents=True, exist_ok=True); t00 = time.perf_counter()
 commit = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
 if subprocess.run(['git', '-C', str(ROOT), 'status', '--porcelain', 'src'], capture_output=True, text=True).stdout.strip():
-    sys.exit('Há alterações por gravar em src/: faz git commit antes de correr.')
+    sys.exit('There are uncommitted changes in src/: git commit before running.')
 players = json.loads((Path(a.prep) / 'players.json').read_text())['tracerca']
 sp = pd.read_csv(a.split, dtype={'case_id': str}); ev = set(sp.case_id[sp.split == a.which])
 cases = pd.read_csv(Path(a.prep) / 'cases.csv', dtype={'case_id': str}); cases = cases[cases.case_id.isin(ev)]
-# minutos necessários
+# minutes needed
 need = set()
 for c in cases.itertuples():
     need.update(range(c.start_tick - a.ref_before, c.end_tick))
@@ -55,7 +55,7 @@ else:
     X = pd.concat(parts, ignore_index=True); X.to_pickle(cache)
 t_extract = time.perf_counter() - t00
 X = X[X.latency >= 0].reset_index(drop=True); X['rid'] = np.arange(len(X))
-# reconstrução do pai (como na Etapa I)
+# parent reconstruction (as in Stage I)
 par = X[(X.source != X.target) & X.target.notna()][['trace_id', 'timestamp', 'latency', 'target', 'rid']]
 par = par.rename(columns={'target': 'svc', 'timestamp': 'ts_p', 'latency': 'lat_p', 'rid': 'pid'}).sort_values('ts_p')
 ch = X[X.source.notna()][['trace_id', 'timestamp', 'source', 'rid']].rename(columns={'source': 'svc'}).sort_values('timestamp')

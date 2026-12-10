@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Etapa F, dataset ShapleyIQ: métodos ShapleyIQ (ShapleyValueRCA) e MicroRank do repositório oficial do ShapleyIQ
-(third_party/ShapleyIQ, github.com/lonyle/ShapleyIQ @ 8d964f6), mais GambitRCA por contagem, nos 148 cenários retidos.
+"""Stage F, ShapleyIQ dataset: the ShapleyIQ (ShapleyValueRCA) and MicroRank methods from the official ShapleyIQ repository
+(third_party/ShapleyIQ, github.com/lonyle/ShapleyIQ @ 8d964f6), plus count-based GambitRCA, on the 148 held-out scenarios.
 
-Protocolo comum (sem ADMXGB, sem rótulos nas entradas):
-  caso = cenário de injeção; entrada = todos os traces do ficheiro do cenário (como os autores os recolheram);
-  candidatos = os 17 serviços de results/prep/shapleyiq/players.json; score de serviço = máximo sobre as operações.
+Common protocol (no ADMXGB, no labels in the inputs):
+  case = injection scenario; input = every trace in the scenario file (as the authors collected them);
+  candidates = the 17 services in results/prep/shapleyiq/players.json; service score = maximum over its operations.
   ShapleyIQ: ShapleyValueRCA(using_cache=False).analyze_traces(traces, strategy='ave_by_prob') + contribution_to_prob
-             (exatamente os parâmetros de experiment_jaeger.get_evaluator).
-  MicroRank (n_sigma=1, como em get_evaluator): operação raiz = a mais frequente nos traces do cenário;
-             referência normal (média/desvio da duração da raiz) = traces de traces/ sem cenário com a mesma raiz
-             (o mesmo pressuposto "normais" da Etapa B); trace_dict = traces do cenário com essa raiz + igual número
-             de traces normais com essa raiz, amostrados com seed fixa. Sem traces normais com essa raiz -> não corre
-             (conta como falha, posição n+1).
-  GambitRCA-contagem: a_i = nº de chamadas com latência > tau (50 ms) para o serviço i em todo o cenário.
-  Métricas: A@k esperado com empates; causas múltiplas = média por causa; IC95 bootstrap sobre casos (1000).
+             (exactly the parameters of experiment_jaeger.get_evaluator).
+  MicroRank (n_sigma=1, as in get_evaluator): root operation = the most frequent one in the scenario's traces;
+             normal reference (mean/std of the root duration) = traces in traces/ without a scenario and with the same root
+             (the same "normal" assumption as Stage B); trace_dict = scenario traces with that root + an equal number
+             of normal traces with that root, sampled with a fixed seed. No normal traces with that root -> does not run
+             (counts as a failure, rank n+1).
+  GambitRCA-count: a_i = number of calls with latency > tau (50 ms) to service i over the whole scenario.
+  Metrics: expected A@k with ties; multiple causes = mean per cause; bootstrap 95% CI over cases (1000).
 """
 import os
 import argparse, json, sys, time, resource, subprocess
@@ -36,7 +36,7 @@ p.add_argument('--which', default='evaluation', choices=['evaluation', 'calibrat
 a = p.parse_args(); out = Path(a.output); out.mkdir(parents=True, exist_ok=True); t00 = time.perf_counter()
 commit = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
 if subprocess.run(['git', '-C', str(ROOT), 'status', '--porcelain', 'src'], capture_output=True, text=True).stdout.strip():
-    sys.exit('Há alterações por gravar em src/: faz git commit antes de correr.')
+    sys.exit('There are uncommitted changes in src/: git commit before running.')
 players = json.loads((Path(a.prep) / 'players.json').read_text())['shapleyiq']
 cases = pd.read_csv(Path(a.prep) / 'cases.csv'); cases = cases[cases[a.which].astype(bool)]
 sc = pd.read_csv(Path(a.raw) / 'scenarios.csv').set_index('scenario')
@@ -49,7 +49,7 @@ def root_op(trace):
     if not roots: return None, None
     r = sd[roots[0]]; return f"{r['ServiceName']}:{r['OperationName']}", int(r['Duration'])
 
-print('a ler traces normais...', flush=True)
+print('reading normal traces...', flush=True)
 pool = {}
 for tid in pool_ids:
     f = D / 'traces' / f'{tid}.json'
@@ -84,7 +84,7 @@ for c in cases.itertuples():
         else: s_mr = service_scores(res, players)
     tc['MicroRank'] = time.perf_counter() - t; timing['MicroRank'] += tc['MicroRank']
     rows['MicroRank'].append(case_row(s_mr, c.root, players, ok=s_mr is not None))
-    # GambitRCA contagem
+    # GambitRCA count
     t = time.perf_counter(); cntv = {p_: 0 for p_ in players}
     for x in traces:
         for s in x:

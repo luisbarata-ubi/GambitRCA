@@ -1,5 +1,5 @@
-"""Shim mínimo: rca4tracing/common/logger.py importa yaml mas não o usa nos caminhos usados aqui.
-Evita instalar o pacote PyYAML. Qualquer uso real falha de forma explícita."""
-def _no(*a, **k): raise RuntimeError('yaml não está disponível (shim da Etapa F)')
+"""Minimal shim: rca4tracing/common/logger.py imports yaml but does not use it on the code paths used here.
+Avoids installing PyYAML. Any real use fails explicitly."""
+def _no(*a, **k): raise RuntimeError('yaml is not available (Stage F shim)')
 safe_load = load = dump = _no
 class FullLoader: pass

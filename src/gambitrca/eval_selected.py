@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Avalia nos casos de avaliação cada configuração escolhida por select_config.py (uma execução de run_grid por linha)."""
+"""Evaluates, on the evaluation cases, each configuration chosen by select_config.py (one run_grid run per row)."""
 import argparse, subprocess, sys
 from pathlib import Path
 import pandas as pd
 p = argparse.ArgumentParser(); p.add_argument('--selection-csv', required=True); p.add_argument('--output', required=True)
-p.add_argument('--dataset', nargs='+', required=True, help='NOME=prep_dir:ids_avaliacao')
+p.add_argument('--dataset', nargs='+', required=True, help='NAME=prep_dir:evaluation_ids')
 a = p.parse_args()
 ds = {s.split('=')[0]: s.split('=')[1].split(':') for s in a.dataset}
 C = pd.read_csv(a.selection_csv)

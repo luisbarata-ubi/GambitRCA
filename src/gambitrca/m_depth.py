@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Etapa M (análise posterior): variante "pré-falha + latência própria + profundidade" nos datasets TraceRCA e ShapleyIQ.
-Variante M: loc=delta, acc=True (referência = janela antes do início do incidente), excl=True (latência própria),
-τ=50 ms, janela 5 ticks, γ=1, peso da profundidade β (s·(1+β·d) se s>0, s/(1+β·d) se s≤0, d normalizada pelo máximo).
-Profundidade: distância mínima (BFS) desde os serviços sem chamadores no grafo results/K_error_analysis/graph_<ds>.csv.
-Uso: m_depth.py OUT calibration   (só casos de calibração; vários β e a K única para comparação)
-     m_depth.py OUT evaluation    (aplicação única da variante congelada em frozen/FROZEN_CONFIG_M.json)"""
+"""Stage M (post-hoc analysis): "pre-fault + own latency + depth" variant on the TraceRCA and ShapleyIQ datasets.
+Variant M: loc=delta, acc=True (reference = window before the incident onset), excl=True (own latency),
+τ=50 ms, 5-tick window, γ=1, depth weight β (s·(1+β·d) if s>0, s/(1+β·d) if s≤0, d normalised by its maximum).
+Depth: shortest distance (BFS) from the services without callers in the graph results/K_error_analysis/graph_<ds>.csv.
+Usage: m_depth.py OUT calibration   (calibration cases only; several β and the single K for comparison)
+       m_depth.py OUT evaluation    (single application of the variant frozen in frozen/FROZEN_CONFIG_M.json)"""
 import json, sys
 from collections import deque
 from pathlib import Path
@@ -16,7 +16,7 @@ from baselines_common import summarize
 OUT = Path(sys.argv[1]); SPLIT = sys.argv[2]; OUT.mkdir(parents=True, exist_ok=True); commit = I.git_commit()
 F = json.loads((HERE / 'frozen/FROZEN_CONFIG_stage_I.json').read_text()); K = json.loads((HERE / 'frozen/FROZEN_CONFIG_K.json').read_text())
 if SPLIT == 'calibration':
-    cfgs = {'K única': dict(K['configs']['single']['tracerca'], beta=0.0)}
+    cfgs = {'single K': dict(K['configs']['single']['tracerca'], beta=0.0)}
     for b in [0.0, 0.5, 1.0, 2.0]: cfgs[f'M β={b}'] = dict(loc='delta', acc=True, slide=False, excl=True, tau=50.0, window=5, gamma=1.0, beta=b)
 else:
     MC = json.loads((HERE / 'frozen/FROZEN_CONFIG_M.json').read_text())['configs']
@@ -36,7 +36,7 @@ for ds in ['tracerca', 'shapleyiq']:
     dv = np.zeros(D.n)
     for p, i in D.idx.items(): dv[i] = depth[p] if np.isfinite(depth[p]) else 0
     dn = dv / max(dv.max(), 1)
-    if SPLIT != 'calibration': cfgs = {'K única': dict(K['configs']['single'][ds], beta=0.0), 'M (regra)': MC[ds]}
+    if SPLIT != 'calibration': cfgs = {'single K': dict(K['configs']['single'][ds], beta=0.0), 'M (rule)': MC[ds]}
     for name, c in cfgs.items():
         X = []; w = c['window']; g = c['gamma']; b = c['beta']
         for s, S in D.S.items():

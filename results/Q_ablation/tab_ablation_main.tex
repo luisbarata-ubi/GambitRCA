@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\caption{Ablation on the evaluation cases, same protocol as Table~\ref{tab:main} (localization given the incident, $\tau=50$\,ms, 5-tick windows, nothing re-tuned). GambitRCA-$\Delta$ requires a real pre-fault period and is not applicable (n/a) to the semi-synthetic ShapleyIQ series.}
+\label{tab:ablation_main}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{TraceRCA (17)} & \multicolumn{2}{c}{ShapleyIQ (148)} & \multicolumn{2}{c}{RCAEval (180)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Variant & A@1 & A@3 & A@1 & A@3 & A@1 & A@3 \\
+\midrule
+$\Delta$ (submitted, adjacent window) & 0.62 & 0.76 & 0.34 & 0.54 & 0.22 & 0.54 \\
+P (submitted, $\alpha=0.5$, MAD) & 0.62 & 0.71 & 0.55 & 0.87 & 0.32 & 0.51 \\
+Per-window $a_i$ (no accumulation, $\gamma=0$) & 0.68 & 0.79 & 0.56 & 0.90 & 0.20 & 0.52 \\
+\midrule
+GambitRCA-P without caller penalty ($\gamma=0$) & 0.68 & 0.79 & 0.58 & 0.94 & 0.20 & 0.51 \\
+GambitRCA-P (full) & 0.68 & 0.71 & 0.87 & 0.97 & 0.23 & 0.58 \\
+\midrule
+GambitRCA-$\Delta$ without exclusive latency & 0.68 & 0.71 & n/a & n/a & 0.35 & 0.71 \\
+GambitRCA-$\Delta$ without depth weight ($\beta=0$) & 0.68 & 0.71 & n/a & n/a & 0.49 & 0.74 \\
+GambitRCA-$\Delta$ without caller penalty ($\gamma=0$) & 0.68 & 0.76 & n/a & n/a & 0.47 & 0.73 \\
+GambitRCA-$\Delta$ (full) & 0.68 & 0.71 & n/a & n/a & 0.50 & 0.74 \\
+\bottomrule
+\end{tabular}
+\end{table*}

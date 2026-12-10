@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Etapa F2 (diagnóstico): MicroRank no dataset ShapleyIQ o mais próximo possível do protocolo do repositório do ShapleyIQ
-(experiment_jaeger.get_evaluator -> Evaluator -> RunRCA.run_MicroRank, com RCADataJaeger.get_traces).
-O protocolo deles (código lido em third_party/ShapleyIQ @ 8d964f6):
-  - traces anómalos = traces do Jaeger que passam no serviço injetado com duração >= atraso injetado (minDuration);
-  - traces normais  = traces do Jaeger que passam no serviço injetado com duração < atraso (maxDuration), na mesma janela
-    (look_back = 15+20+30·n+60 s); ou seja, a separação normal/anómalo usa o serviço injetado (rótulo);
-  - estatísticas da raiz (MaxDuration): média/desvio da série de 5 s da operação raiz nessa janela (Prometheus/Trace2Metric);
-  - root_id = raiz do primeiro trace anómalo; n_sigma = 1; avaliação: lista de operações ordenada, deduplicada por serviço
-    (operation_to_service), acerto top-k se a raiz está nos k primeiros serviços.
-O que não existe no dataset publicado: os traces normais da janela (só foram gravados os anómalos, filtrados por
-minDuration) e as séries de 5 s. Aproximação:
-  normais = traces do pool (sem cenário) que passam no serviço injetado com todos os spans desse serviço < atraso;
-  amostra 1:1 com os anómalos (seed 1) ou todos; estatísticas = média/desvio das durações da raiz root_id nos traces
-  normais ∪ anómalos (a série deles também inclui o período anómalo).
+"""Stage F2 (diagnostic): MicroRank on the ShapleyIQ dataset as close as possible to the protocol of the ShapleyIQ repository
+(experiment_jaeger.get_evaluator -> Evaluator -> RunRCA.run_MicroRank, with RCADataJaeger.get_traces).
+Their protocol (code read in third_party/ShapleyIQ @ 8d964f6):
+  - abnormal traces = Jaeger traces through the injected service with duration >= injected delay (minDuration);
+  - normal traces   = Jaeger traces through the injected service with duration < delay (maxDuration), in the same window
+    (look_back = 15+20+30·n+60 s); i.e. the normal/abnormal split uses the injected service (label);
+  - root statistics (MaxDuration): mean/std of the 5 s series of the root operation in that window (Prometheus/Trace2Metric);
+  - root_id = root of the first abnormal trace; n_sigma = 1; evaluation: ranked list of operations, deduplicated by service
+    (operation_to_service), top-k hit if the root is among the first k services.
+What the published dataset lacks: the normal traces of the window (only the abnormal ones were recorded, filtered by
+minDuration) and the 5 s series. Approximation:
+  normal = pool traces (no scenario) through the injected service with every span of that service < delay;
+  1:1 sample with the abnormal ones (seed 1) or all; statistics = mean/std of the durations of the root root_id over
+  normal ∪ abnormal traces (their series also includes the abnormal period).
 """
 import os
 import json, sys, time, subprocess
@@ -21,7 +21,7 @@ import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE / 'shims'), str(ROOT / 'third_party/ShapleyIQ'), str(HERE)]
 from rca4tracing.rca.baselines.MicroRank import MicroRank
-def operation_to_service(rca_result):  # cópia literal de rca4tracing/rca/experiment/evaluator.py (que importa matplotlib)
+def operation_to_service(rca_result):  # verbatim copy from rca4tracing/rca/experiment/evaluator.py (which imports matplotlib)
     rca_services = [item.split(':')[0] for item in rca_result]
     dedup_result = []
     for service in rca_services:
@@ -31,7 +31,7 @@ def operation_to_service(rca_result):  # cópia literal de rca4tracing/rca/exper
 from rca4tracing.datasources.logstore.log_service_client import LogServiceClient
 from baselines_common import case_row, summarize
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True); t00 = time.perf_counter()
-if subprocess.run(['git', '-C', str(ROOT), 'status', '--porcelain', 'src'], capture_output=True, text=True).stdout.strip(): sys.exit('commit primeiro')
+if subprocess.run(['git', '-C', str(ROOT), 'status', '--porcelain', 'src'], capture_output=True, text=True).stdout.strip(): sys.exit('commit first')
 commit = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
 D = Path(os.environ.get('SHAPLEYIQ_DATA', str(Path.home() / 'GambitRCA-dados/ShapleyIQ/data')))
 players = json.loads(Path('results/prep/shapleyiq/players.json').read_text())['shapleyiq']

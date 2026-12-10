@@ -1,11 +1,11 @@
 \begin{table}[t]
 \centering
-\caption{Tempo de diagnóstico por caso (mediana e p95), total por dataset (mediana e mín.–máx. de 3 repetições), débito e memória de pico do processo. Mac mini M4 (10 núcleos, 24\,GB), Python 3.9.6, um processo de cada vez, sem paralelismo.}
+\caption{Diagnosis time per case (median and p95), total per dataset (median and min.–max. over 3 repetitions), throughput and peak process memory. Mac mini M4 (10 cores, 24\,GB), Python 3.9.6, one process at a time, no parallelism.}
 \label{tab:runtime}
 \small
 \begin{tabular}{llrrrrr}
 \toprule
-Dataset & Método & Mediana/caso & p95/caso & Total [mín.--máx.] & Casos/s & Memória \\
+Dataset & Method & Median/case & p95/case & Total [min.--max.] & Cases/s & Memory \\
 \midrule
 TraceRCA (17) & GambitRCA K & 41\,$\mu$s & 56\,$\mu$s & 695\,$\mu$s [646\,$\mu$s--749\,$\mu$s] & 24\,460 & 2.1\,GB \\
  & GambitRCA M & 48\,$\mu$s & 58\,$\mu$s & 766\,$\mu$s [740\,$\mu$s--824\,$\mu$s] & 22\,192 & 2.1\,GB \\

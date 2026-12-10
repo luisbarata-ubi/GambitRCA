@@ -1,5 +1,5 @@
 #!/bin/bash
-# Etapa B: Tabela 2 ShapleyIQ só nos cenários de avaliação, ADMXGB (treinado na metade de calibração) como detetor.
+# Stage B: Table 2 on ShapleyIQ, evaluation scenarios only, ADMXGB (trained on the calibration half) as the detector.
 set -euo pipefail
 cd "$(dirname "$0")/../.."; source env.sh
 W="1 2 3 4 5 6 7 8 9 10 20 60 600 6000"

@@ -1,319 +1,319 @@
 dataset,config,case_id,root,multi_root,windows,A1,rank_mean,abstained_windows,top1_when_wrong,relation,top1_share,root_slow_calls,median_other_slow_calls,top_slow_calls,category
-tracerca,base,12,docker_007,False,3,0.3333333333333333,4.666666666666667,0,docker_001,chamador direto,0.5,541.0,58.0,179.0,montante (chamador)
-tracerca,base,13,docker_001,False,3,0.6666666666666666,5.0,0,docker_002,irmão,1.0,811.0,178.5,424.0,irmão
-tracerca,base,16,docker_008,False,3,0.3333333333333333,5.333333333333333,0,docker_002,chamador direto,1.0,598.0,114.5,340.0,montante (chamador)
-tracerca,base,22,docker_006,False,3,0.6666666666666666,4.0,0,docker_001,sem relação,1.0,972.0,273.0,310.0,sem relação
-tracerca,base,23,docker_003,False,2,1.0,1.0,0,,,,719.0,349.5,,acerto
-tracerca,base,24,docker_004,False,3,1.0,1.0,0,,,,2233.0,89.0,,acerto
-tracerca,base,32,docker_006,False,3,0.6666666666666666,5.0,0,docker_004,chamador direto,1.0,3034.0,213.0,298.0,montante (chamador)
-tracerca,base,45,docker_006,False,3,0.0,6.666666666666667,0,docker_002,sem relação,0.6666666666666666,223.0,358.0,920.0,sem relação
-tracerca,base,47,docker_001,False,3,0.0,8.666666666666666,0,db_009,chamado direto,0.6666666666666666,142.0,190.0,965.0,jusante (chamado)
-tracerca,base,48,docker_002,False,3,0.0,6.333333333333333,0,docker_008,chamado direto,0.6666666666666666,873.0,294.5,1587.0,jusante (chamado)
-tracerca,base,49,docker_001,False,3,0.3333333333333333,5.0,0,docker_004,sem relação,0.5,675.0,367.0,748.0,sem relação
-tracerca,base,51,docker_008,False,3,0.3333333333333333,5.0,0,docker_001,chamador direto,1.0,538.0,42.0,190.0,montante (chamador)
-tracerca,base,52,docker_004,False,3,0.0,8.333333333333334,0,docker_002,sem relação,0.6666666666666666,505.0,308.0,965.0,sem relação
-tracerca,base,55,docker_002,False,3,0.0,9.333333333333334,0,docker_004,sem relação,0.6666666666666666,590.0,264.0,788.0,sem relação
-tracerca,base,60,docker_005,False,2,0.0,6.5,0,os_021,antepassado,1.0,98.0,67.0,0.0,montante (chamador)
-tracerca,base,61,docker_006,False,2,0.0,7.0,0,docker_004,chamador direto,0.5,136.0,84.5,75.0,montante (chamador)
-tracerca,frozen,12,docker_007,False,3,0.3333333333333333,8.666666666666666,0,docker_002,chamador direto,1.0,447.0,6.5,99.0,montante (chamador)
-tracerca,frozen,13,docker_001,False,3,0.6666666666666666,5.0,0,docker_002,irmão,1.0,535.0,16.0,92.0,irmão
-tracerca,frozen,16,docker_008,False,3,0.3333333333333333,8.666666666666666,0,docker_002,chamador direto,1.0,476.0,17.0,83.0,montante (chamador)
-tracerca,frozen,22,docker_006,False,3,0.3333333333333333,7.333333333333333,0,docker_002,sem relação,0.5,821.0,31.0,137.0,sem relação
-tracerca,frozen,23,docker_003,False,2,1.0,1.0,0,,,,385.0,40.5,,acerto
-tracerca,frozen,24,docker_004,False,3,1.0,1.0,0,,,,1903.0,26.0,,acerto
-tracerca,frozen,32,docker_006,False,3,0.6666666666666666,5.0,0,docker_001,sem relação,1.0,2636.0,29.5,47.0,sem relação
-tracerca,frozen,45,docker_006,False,3,0.0,6.666666666666667,0,docker_002,sem relação,0.6666666666666666,40.0,60.0,613.0,sem relação
-tracerca,frozen,47,docker_001,False,3,0.0,8.666666666666666,0,db_003,descendente,0.3333333333333333,32.0,160.0,565.0,jusante (chamado)
-tracerca,frozen,48,docker_002,False,3,0.0,9.0,0,docker_008,chamado direto,0.6666666666666666,266.0,49.5,1443.0,jusante (chamado)
-tracerca,frozen,49,docker_001,False,3,0.0,6.666666666666667,0,docker_004,sem relação,0.6666666666666666,98.0,54.0,356.0,sem relação
-tracerca,frozen,51,docker_008,False,3,0.6666666666666666,5.0,0,docker_002,chamador direto,1.0,534.0,4.5,33.0,montante (chamador)
-tracerca,frozen,52,docker_004,False,3,0.0,8.666666666666666,0,docker_002,sem relação,0.6666666666666666,81.0,40.5,429.0,sem relação
-tracerca,frozen,55,docker_002,False,3,0.3333333333333333,9.0,0,docker_004,sem relação,1.0,119.0,39.5,602.0,sem relação
-tracerca,frozen,60,docker_005,False,2,0.0,6.5,0,docker_003,chamador direto,0.5,27.0,21.0,23.0,montante (chamador)
-tracerca,frozen,61,docker_006,False,2,0.0,7.0,0,docker_004,chamador direto,0.5,64.0,45.0,60.0,montante (chamador)
-shapleyiq,base,ts-basic-service1000_users5_spawn_rate5,ts-basic-service,False,3,0.3333333333333333,6.666666666666667,0,ts-ticketinfo-service,chamador direto,0.5,89.0,0.0,91.0,montante (chamador)
-shapleyiq,base,ts-basic-service200_ts-station-service200_users5_spawn_rate5,ts-basic-service|ts-station-service,True,1,0.0,2.5,0,ts-ticketinfo-service,chamador direto,1.0,162.0,0.0,82.0,montante (chamador)
-shapleyiq,base,ts-basic-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-basic-service|ts-ticketinfo-service,True,3,0.16666666666666666,11.333333333333334,0,ts-consign-price-service,sem relação,0.6666666666666666,191.0,0.0,0.0,sem relação
-shapleyiq,base,ts-basic-service500_users20_spawn_rate5,ts-basic-service,False,1,0.0,9.0,0,ts-travel2-service,antepassado,1.0,256.0,0.5,50.0,montante (chamador)
-shapleyiq,base,ts-basic-service500_users50_spawn_rate10,ts-basic-service,False,2,0.0,8.5,0,ts-ticketinfo-service,chamador direto,0.5,310.0,0.5,311.0,montante (chamador)
-shapleyiq,base,ts-basic-service500_users5_spawn_rate10,ts-basic-service,False,2,0.5,1.5,0,ts-ticketinfo-service,chamador direto,1.0,112.0,0.5,113.0,montante (chamador)
-shapleyiq,base,ts-basic-service500_users5_spawn_rate20,ts-basic-service,False,2,0.5,2.0,0,ts-preserve-service,antepassado,1.0,117.0,0.0,18.0,montante (chamador)
-shapleyiq,base,ts-consign-price-service1000_users5_spawn_rate5,ts-consign-price-service,False,2,0.0,2.0,0,ts-consign-service,chamador direto,1.0,12.0,0.0,12.0,montante (chamador)
-shapleyiq,base,ts-consign-price-service100_users10_spawn_rate1,ts-consign-price-service,False,2,0.0,2.5,0,ts-ticketinfo-service,sem relação,0.5,12.0,0.0,0.0,sem relação
-shapleyiq,base,ts-consign-price-service100_users10_spawn_rate10,ts-consign-price-service,False,2,0.5,1.5,0,ts-consign-service,chamador direto,1.0,17.0,0.0,17.0,montante (chamador)
-shapleyiq,base,ts-consign-price-service100_users5_spawn_rate10,ts-consign-price-service,False,2,0.0,2.0,0,ts-consign-service,chamador direto,1.0,15.0,0.0,15.0,montante (chamador)
-shapleyiq,base,ts-consign-price-service100_users5_spawn_rate5,ts-consign-price-service,False,2,0.0,2.5,0,ts-food-service,sem relação,0.5,16.0,0.0,0.0,sem relação
-shapleyiq,base,ts-consign-price-service200_users5_spawn_rate1,ts-consign-price-service,False,2,0.0,4.5,0,ts-preserve-service,sem relação,0.5,12.0,0.0,0.0,sem relação
-shapleyiq,base,ts-consign-price-service200_users5_spawn_rate5,ts-consign-price-service,False,2,0.0,7.0,0,ts-preserve-service,sem relação,0.5,17.0,0.0,0.0,sem relação
-shapleyiq,base,ts-consign-price-service500_users20_spawn_rate5,ts-consign-price-service,False,1,0.0,2.0,0,ts-consign-service,chamador direto,1.0,9.0,0.0,9.0,montante (chamador)
-shapleyiq,base,ts-consign-price-service500_users50_spawn_rate10,ts-consign-price-service,False,1,0.0,2.0,0,ts-consign-service,chamador direto,1.0,8.0,0.0,8.0,montante (chamador)
-shapleyiq,base,ts-consign-price-service500_users5_spawn_rate20,ts-consign-price-service,False,2,0.0,5.0,0,ts-preserve-service,sem relação,0.5,10.0,0.0,0.0,sem relação
-shapleyiq,base,ts-consign-service1000_users5_spawn_rate5,ts-consign-service,False,2,1.0,1.0,0,,,,10.0,0.0,,acerto
-shapleyiq,base,ts-consign-service200_users10_spawn_rate5,ts-consign-service,False,2,1.0,1.0,0,,,,31.0,0.0,,acerto
-shapleyiq,base,ts-consign-service500_users20_spawn_rate5,ts-consign-service,False,1,1.0,1.0,0,,,,15.0,0.0,,acerto
-shapleyiq,base,ts-consign-service500_users5_spawn_rate1,ts-consign-service,False,1,1.0,1.0,0,,,,12.0,0.0,,acerto
-shapleyiq,base,ts-consign-service500_users5_spawn_rate20,ts-consign-service,False,1,1.0,1.0,0,,,,13.0,0.0,,acerto
-shapleyiq,base,ts-contacts-service100_users5_spawn_rate5,ts-contacts-service,False,2,0.5,8.0,0,ts-consign-price-service,sem relação,1.0,61.0,0.0,0.0,sem relação
-shapleyiq,base,ts-contacts-service200_users10_spawn_rate10,ts-contacts-service,False,2,0.5,4.5,0,ts-consign-price-service,sem relação,1.0,70.0,0.0,0.0,sem relação
-shapleyiq,base,ts-contacts-service200_users10_spawn_rate50,ts-contacts-service,False,2,0.0,13.5,0,ts-order-service,sem relação,0.5,72.0,0.0,0.0,sem relação
-shapleyiq,base,ts-contacts-service500_users20_spawn_rate5,ts-contacts-service,False,2,0.5,8.5,0,ts-consign-price-service,sem relação,1.0,62.0,0.0,0.0,sem relação
-shapleyiq,base,ts-contacts-service500_users50_spawn_rate10,ts-contacts-service,False,2,0.0,9.0,0,ts-preserve-service,chamador direto,1.0,38.0,0.0,25.0,montante (chamador)
-shapleyiq,base,ts-contacts-service500_users5_spawn_rate1,ts-contacts-service,False,2,0.5,3.0,0,ts-preserve-service,chamador direto,1.0,36.0,0.0,23.0,montante (chamador)
-shapleyiq,base,ts-contacts-service500_users5_spawn_rate5,ts-contacts-service,False,2,0.5,4.0,0,ts-travel2-service,sem relação,1.0,46.0,0.0,0.0,sem relação
-shapleyiq,base,ts-execute-service1000_users5_spawn_rate5,ts-execute-service,False,3,0.6666666666666666,6.333333333333333,0,ts-basic-service,sem relação,1.0,9.0,0.0,0.0,sem relação
-shapleyiq,base,ts-execute-service100_users10_spawn_rate1,ts-execute-service,False,1,1.0,1.0,0,,,,12.0,0.0,,acerto
-shapleyiq,base,ts-execute-service100_users5_spawn_rate1,ts-execute-service,False,2,0.5,3.5,0,ts-food-service,sem relação,1.0,13.0,0.0,0.0,sem relação
-shapleyiq,base,ts-execute-service500_users10_spawn_rate5,ts-execute-service,False,1,1.0,1.0,0,,,,9.0,0.0,,acerto
-shapleyiq,base,ts-execute-service500_users20_spawn_rate5,ts-execute-service,False,1,1.0,1.0,0,,,,11.0,0.0,,acerto
-shapleyiq,base,ts-execute-service500_users50_spawn_rate10,ts-execute-service,False,1,1.0,1.0,0,,,,10.0,0.0,,acerto
-shapleyiq,base,ts-execute-service500_users5_spawn_rate1,ts-execute-service,False,1,1.0,1.0,0,,,,6.0,0.0,,acerto
-shapleyiq,base,ts-execute-service500_users5_spawn_rate20,ts-execute-service,False,2,0.5,1.5,0,ts-contacts-service,sem relação,1.0,7.0,0.0,0.0,sem relação
-shapleyiq,base,ts-execute-service500_users5_spawn_rate5,ts-execute-service,False,2,1.0,1.0,0,,,,11.0,0.0,,acerto
-shapleyiq,base,ts-food-map-service1000_users5_spawn_rate5,ts-food-map-service,False,2,0.5,1.5,0,ts-food-service,chamador direto,1.0,18.0,0.0,9.0,montante (chamador)
-shapleyiq,base,ts-food-map-service100_users1_spawn_rate1,ts-food-map-service,False,3,0.3333333333333333,7.666666666666667,0,ts-ticketinfo-service,sem relação,0.5,67.0,0.0,0.0,sem relação
-shapleyiq,base,ts-food-map-service100_users1_spawn_rate5,ts-food-map-service,False,2,1.0,1.0,0,,,,69.0,0.0,,acerto
-shapleyiq,base,ts-food-map-service100_users5_spawn_rate5,ts-food-map-service,False,2,0.0,3.0,0,ts-contacts-service,sem relação,0.5,24.0,0.0,0.0,sem relação
-shapleyiq,base,ts-food-map-service200_users10_spawn_rate5,ts-food-map-service,False,2,0.0,2.5,0,ts-preserve-service,sem relação,0.5,28.0,0.0,0.0,sem relação
-shapleyiq,base,ts-food-map-service200_users1_spawn_rate1,ts-food-map-service,False,3,0.3333333333333333,3.0,0,ts-food-service,chamador direto,0.5,60.0,0.0,30.0,montante (chamador)
-shapleyiq,base,ts-food-map-service200_users1_spawn_rate5,ts-food-map-service,False,2,0.5,2.0,0,ts-food-service,chamador direto,1.0,55.0,0.0,28.0,montante (chamador)
-shapleyiq,base,ts-food-map-service500_users1_spawn_rate1,ts-food-map-service,False,1,1.0,1.0,0,,,,36.0,0.0,,acerto
-shapleyiq,base,ts-food-map-service500_users20_spawn_rate5,ts-food-map-service,False,2,1.0,1.0,0,,,,27.0,0.0,,acerto
-shapleyiq,base,ts-food-map-service500_users50_spawn_rate10,ts-food-map-service,False,1,0.0,2.0,0,ts-food-service,chamador direto,1.0,25.0,0.0,13.0,montante (chamador)
-shapleyiq,base,ts-food-map-service500_users5_spawn_rate10,ts-food-map-service,False,2,0.5,2.0,0,ts-travel-service,irmão,1.0,20.0,0.0,0.0,irmão
-shapleyiq,base,ts-food-map-service500_users5_spawn_rate20,ts-food-map-service,False,2,0.0,2.0,0,ts-food-service,chamador direto,1.0,20.0,0.0,10.0,montante (chamador)
-shapleyiq,base,ts-food-service200_users10_spawn_rate5,ts-food-service,False,2,1.0,1.0,0,,,,17.0,0.0,,acerto
-shapleyiq,base,ts-food-service500_users10_spawn_rate5,ts-food-service,False,1,1.0,1.0,0,,,,10.0,0.0,,acerto
-shapleyiq,base,ts-food-service500_users5_spawn_rate1,ts-food-service,False,1,1.0,1.0,0,,,,7.0,0.0,,acerto
-shapleyiq,base,ts-food-service500_users5_spawn_rate10,ts-food-service,False,2,1.0,1.0,0,,,,7.0,0.0,,acerto
-shapleyiq,base,ts-inside-payment-service100_users5_spawn_rate5,ts-inside-payment-service,False,2,0.5,3.0,0,ts-travel-service,sem relação,1.0,10.0,0.0,0.0,sem relação
-shapleyiq,base,ts-inside-payment-service200_users10_spawn_rate5,ts-inside-payment-service,False,2,0.5,2.0,0,ts-travel2-service,sem relação,1.0,17.0,0.0,0.0,sem relação
-shapleyiq,base,ts-inside-payment-service200_users5_spawn_rate5,ts-inside-payment-service,False,2,1.0,1.0,0,,,,17.0,0.0,,acerto
-shapleyiq,base,ts-inside-payment-service500_users20_spawn_rate5,ts-inside-payment-service,False,1,1.0,1.0,0,,,,19.0,0.0,,acerto
-shapleyiq,base,ts-inside-payment-service500_users5_spawn_rate10,ts-inside-payment-service,False,2,1.0,1.0,0,,,,9.0,0.0,,acerto
-shapleyiq,base,ts-order-other-service100_users5_spawn_rate5,ts-order-other-service,False,2,0.0,8.5,0,ts-preserve-service,antepassado,0.5,37.0,0.0,37.0,montante (chamador)
-shapleyiq,base,ts-order-other-service200_users10_spawn_rate5,ts-order-other-service,False,2,0.5,9.0,0,ts-order-service,irmão,1.0,52.0,0.0,2.0,irmão
-shapleyiq,base,ts-order-other-service200_users5_spawn_rate5,ts-order-other-service,False,2,1.0,1.0,0,,,,37.0,0.0,,acerto
-shapleyiq,base,ts-order-other-service500_users1_spawn_rate5,ts-order-other-service,False,2,0.5,2.0,0,ts-security-service,chamador direto,1.0,21.0,0.0,21.0,montante (chamador)
-shapleyiq,base,ts-order-other-service500_users20_spawn_rate5,ts-order-other-service,False,1,1.0,1.0,0,,,,34.0,0.0,,acerto
-shapleyiq,base,ts-order-other-service500_users5_spawn_rate10,ts-order-other-service,False,2,0.5,5.0,0,ts-preserve-service,antepassado,1.0,26.0,0.0,26.0,montante (chamador)
-shapleyiq,base,ts-order-service100_users5_spawn_rate5,ts-order-service,False,2,0.5,3.0,0,ts-preserve-service,antepassado,1.0,110.0,0.5,39.0,montante (chamador)
-shapleyiq,base,ts-order-service200_users10_spawn_rate5,ts-order-service,False,2,1.0,1.0,0,,,,135.0,3.0,,acerto
-shapleyiq,base,ts-order-service500_users50_spawn_rate10,ts-order-service,False,1,0.0,4.0,0,ts-preserve-service,antepassado,1.0,22.0,0.0,7.0,montante (chamador)
-shapleyiq,base,ts-order-service500_users5_spawn_rate1,ts-order-service,False,2,0.5,2.5,0,ts-security-service,chamador direto,1.0,53.0,0.0,24.0,montante (chamador)
-shapleyiq,base,ts-order-service500_users5_spawn_rate5,ts-order-service,False,2,0.5,1.5,0,ts-security-service,chamador direto,1.0,75.0,0.5,32.0,montante (chamador)
-shapleyiq,base,ts-preserve-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-preserve-service|ts-ticketinfo-service,True,1,0.0,11.5,0,ts-travel2-service,sem relação,1.0,36.0,0.0,0.0,sem relação
-shapleyiq,base,ts-preserve-service200_users10_spawn_rate5,ts-preserve-service,False,4,0.25,9.0,0,ts-basic-service,descendente,0.3333333333333333,75.0,0.5,109.0,jusante (chamado)
-shapleyiq,base,ts-preserve-service200_users1_spawn_rate1,ts-preserve-service,False,2,0.5,9.0,0,ts-travel-service,chamado direto,1.0,28.0,0.0,1.0,jusante (chamado)
-shapleyiq,base,ts-preserve-service500_users10_spawn_rate5,ts-preserve-service,False,1,1.0,1.0,0,,,,29.0,0.0,,acerto
-shapleyiq,base,ts-preserve-service500_users20_spawn_rate5,ts-preserve-service,False,1,1.0,1.0,0,,,,34.0,0.0,,acerto
-shapleyiq,base,ts-preserve-service500_users50_spawn_rate10,ts-preserve-service,False,1,0.0,15.0,0,ts-consign-price-service,sem relação,1.0,33.0,0.0,0.0,sem relação
-shapleyiq,base,ts-preserve-service500_users5_spawn_rate1,ts-preserve-service,False,2,0.5,9.0,0,ts-food-service,sem relação,1.0,18.0,0.0,0.0,sem relação
-shapleyiq,base,ts-preserve-service500_users5_spawn_rate10,ts-preserve-service,False,2,0.5,2.0,0,ts-food-service,sem relação,1.0,19.0,0.0,0.0,sem relação
-shapleyiq,base,ts-route-service100_users5_spawn_rate5,ts-route-service,False,3,0.6666666666666666,6.333333333333333,0,ts-travel-service,chamador direto,1.0,514.0,0.0,97.0,montante (chamador)
-shapleyiq,base,ts-route-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-route-service|ts-ticketinfo-service,True,1,0.5,2.0,0,ts-route-service,raiz,1.0,191.0,0.0,117.0,várias raízes (só uma no topo)
-shapleyiq,base,ts-route-service200_ts-travel-service200_users5_spawn_rate5,ts-route-service|ts-travel-service,True,2,0.25,2.0,0,ts-security-service,sem relação,0.5,84.0,0.0,0.0,sem relação
-shapleyiq,base,ts-route-service200_users1_spawn_rate1,ts-route-service,False,2,1.0,1.0,0,,,,130.0,0.0,,acerto
-shapleyiq,base,ts-route-service500_users10_spawn_rate5,ts-route-service,False,2,0.5,5.0,0,ts-travel2-service,chamador direto,1.0,182.0,1.0,17.0,montante (chamador)
-shapleyiq,base,ts-route-service500_users20_spawn_rate5,ts-route-service,False,2,1.0,1.0,0,,,,312.0,0.0,,acerto
-shapleyiq,base,ts-route-service500_users5_spawn_rate1,ts-route-service,False,2,0.5,2.0,0,ts-travel-service,chamador direto,1.0,122.0,0.0,33.0,montante (chamador)
-shapleyiq,base,ts-route-service500_users5_spawn_rate5,ts-route-service,False,2,0.5,8.5,0,ts-travel-service,chamador direto,1.0,154.0,1.0,43.0,montante (chamador)
-shapleyiq,base,ts-security-service1000_users5_spawn_rate5,ts-security-service,False,2,0.5,1.5,0,ts-preserve-service,chamador direto,1.0,15.0,0.0,15.0,montante (chamador)
-shapleyiq,base,ts-security-service100_users5_spawn_rate5,ts-security-service,False,3,0.6666666666666666,6.333333333333333,0,ts-travel-service,irmão,1.0,36.0,0.0,3.0,irmão
-shapleyiq,base,ts-security-service200_users10_spawn_rate5,ts-security-service,False,2,0.5,8.0,0,ts-route-service,sem relação,1.0,49.0,0.0,0.0,sem relação
-shapleyiq,base,ts-security-service500_users20_spawn_rate5,ts-security-service,False,2,0.5,1.5,0,ts-preserve-service,chamador direto,1.0,36.0,0.0,36.0,montante (chamador)
-shapleyiq,base,ts-security-service500_users5_spawn_rate10,ts-security-service,False,2,0.5,1.5,0,ts-preserve-service,chamador direto,1.0,17.0,0.0,17.0,montante (chamador)
-shapleyiq,base,ts-station-service100_users5_spawn_rate5,ts-station-service,False,2,0.5,2.0,0,ts-travel-service,antepassado,1.0,371.0,1.0,92.0,montante (chamador)
-shapleyiq,base,ts-station-service200_ts-basic-service200_users5_spawn_rate5,ts-station-service|ts-basic-service,True,3,0.16666666666666666,6.666666666666667,0,ts-station-service,raiz,0.3333333333333333,178.0,0.0,89.0,sem relação
-shapleyiq,base,ts-station-service200_ts-preserve-service200_users5_spawn_rate5,ts-station-service|ts-preserve-service,True,1,0.0,3.5,0,ts-basic-service,chamador direto,1.0,33.0,0.0,22.0,montante (chamador)
-shapleyiq,base,ts-station-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-station-service|ts-ticketinfo-service,True,1,0.5,2.0,0,ts-ticketinfo-service,antepassado,1.0,170.0,0.0,85.0,várias raízes (só uma no topo)
-shapleyiq,base,ts-station-service200_ts-travel2-service200_users5_spawn_rate5,ts-station-service|ts-travel2-service,True,1,0.5,8.0,0,ts-travel2-service,antepassado,1.0,38.0,0.0,13.0,várias raízes (só uma no topo)
-shapleyiq,base,ts-station-service200_users10_spawn_rate5,ts-station-service,False,1,1.0,1.0,0,,,,355.0,1.5,,acerto
-shapleyiq,base,ts-station-service200_users1_spawn_rate1,ts-station-service,False,3,0.3333333333333333,7.666666666666667,0,ts-travel2-service,antepassado,0.5,104.0,0.0,14.0,montante (chamador)
-shapleyiq,base,ts-station-service200_users5_spawn_rate5,ts-station-service,False,2,1.0,1.0,0,,,,318.0,0.5,,acerto
-shapleyiq,base,ts-station-service500_users1_spawn_rate1,ts-station-service,False,2,0.5,2.0,0,ts-travel2-service,antepassado,1.0,70.0,0.0,9.0,montante (chamador)
-shapleyiq,base,ts-station-service500_users20_spawn_rate5,ts-station-service,False,2,0.5,8.0,0,ts-basic-service,chamador direto,1.0,317.0,2.0,268.0,montante (chamador)
-shapleyiq,base,ts-station-service500_users5_spawn_rate1,ts-station-service,False,1,1.0,1.0,0,,,,131.0,0.5,,acerto
-shapleyiq,base,ts-ticketinfo-service100_users5_spawn_rate1,ts-ticketinfo-service,False,2,0.5,7.0,0,ts-consign-price-service,sem relação,1.0,336.0,0.0,0.0,sem relação
-shapleyiq,base,ts-ticketinfo-service100_users5_spawn_rate5,ts-ticketinfo-service,False,3,0.0,16.0,0,ts-preserve-service,antepassado,0.3333333333333333,392.0,0.0,31.0,montante (chamador)
-shapleyiq,base,ts-ticketinfo-service200_ts-travel2-service200_users5_spawn_rate5,ts-ticketinfo-service|ts-travel2-service,True,1,0.5,1.5,0,ts-travel2-service,chamador direto,1.0,38.0,0.0,13.0,várias raízes (só uma no topo)
-shapleyiq,base,ts-ticketinfo-service200_users10_spawn_rate1,ts-ticketinfo-service,False,3,0.0,11.0,0,ts-travel2-service,chamador direto,0.3333333333333333,387.0,0.5,81.0,montante (chamador)
-shapleyiq,base,ts-ticketinfo-service200_users5_spawn_rate1,ts-ticketinfo-service,False,3,0.3333333333333333,6.666666666666667,0,ts-travel2-service,chamador direto,0.5,225.0,1.0,44.0,montante (chamador)
-shapleyiq,base,ts-ticketinfo-service500_users10_spawn_rate1,ts-ticketinfo-service,False,1,1.0,1.0,0,,,,212.0,0.5,,acerto
-shapleyiq,base,ts-ticketinfo-service500_users10_spawn_rate5,ts-ticketinfo-service,False,2,0.0,9.0,0,ts-food-service,antepassado,0.5,212.0,1.0,0.0,montante (chamador)
-shapleyiq,base,ts-ticketinfo-service500_users1_spawn_rate1,ts-ticketinfo-service,False,1,1.0,1.0,0,,,,48.0,0.0,,acerto
-shapleyiq,base,ts-ticketinfo-service500_users1_spawn_rate5,ts-ticketinfo-service,False,2,0.0,7.0,0,ts-travel2-service,chamador direto,0.5,44.0,0.0,7.0,montante (chamador)
-shapleyiq,base,ts-ticketinfo-service500_users50_spawn_rate10,ts-ticketinfo-service,False,2,0.5,6.5,0,ts-consign-price-service,sem relação,1.0,311.0,0.5,0.0,sem relação
-shapleyiq,base,ts-ticketinfo-service500_users5_spawn_rate1,ts-ticketinfo-service,False,1,1.0,1.0,0,,,,119.0,0.0,,acerto
-shapleyiq,base,ts-ticketinfo-service500_users5_spawn_rate10,ts-ticketinfo-service,False,2,0.5,2.5,0,ts-security-service,sem relação,1.0,118.0,0.0,0.0,sem relação
-shapleyiq,base,ts-travel-service100_users10_spawn_rate1,ts-travel-service,False,3,0.6666666666666666,6.333333333333333,0,ts-ticketinfo-service,chamado direto,1.0,154.0,0.5,11.0,jusante (chamado)
-shapleyiq,base,ts-travel-service100_users1_spawn_rate1,ts-travel-service,False,3,0.6666666666666666,6.333333333333333,0,ts-consign-price-service,sem relação,1.0,44.0,0.0,0.0,sem relação
-shapleyiq,base,ts-travel-service100_users5_spawn_rate1,ts-travel-service,False,2,1.0,1.0,0,,,,84.0,1.0,,acerto
-shapleyiq,base,ts-travel-service200_ts-preserve-service200_users5_spawn_rate5,ts-travel-service|ts-preserve-service,True,1,0.5,1.5,0,ts-preserve-service,chamador direto,1.0,25.0,0.0,13.0,várias raízes (só uma no topo)
-shapleyiq,base,ts-travel-service200_users10_spawn_rate5,ts-travel-service,False,4,0.25,8.75,0,ts-order-service,sem relação,0.3333333333333333,63.0,0.0,5.0,sem relação
-shapleyiq,base,ts-travel-service200_users5_spawn_rate5,ts-travel-service,False,3,1.0,1.0,0,,,,69.0,0.0,,acerto
-shapleyiq,base,ts-travel-service500_users5_spawn_rate1,ts-travel-service,False,2,1.0,1.0,0,,,,32.0,0.0,,acerto
-shapleyiq,base,ts-travel-service500_users5_spawn_rate10,ts-travel-service,False,1,1.0,1.0,0,,,,31.0,0.0,,acerto
-shapleyiq,base,ts-travel2-service100_users10_spawn_rate1,ts-travel2-service,False,3,0.6666666666666666,6.333333333333333,0,ts-ticketinfo-service,chamado direto,1.0,103.0,0.0,9.0,jusante (chamado)
-shapleyiq,base,ts-travel2-service100_users10_spawn_rate5,ts-travel2-service,False,2,1.0,1.0,0,,,,112.0,0.0,,acerto
-shapleyiq,base,ts-travel2-service100_users1_spawn_rate1,ts-travel2-service,False,2,0.5,9.0,0,ts-consign-price-service,sem relação,1.0,24.0,0.0,0.0,sem relação
-shapleyiq,base,ts-travel2-service100_users1_spawn_rate5,ts-travel2-service,False,1,1.0,1.0,0,,,,22.0,0.0,,acerto
-shapleyiq,base,ts-travel2-service200_ts-route-service200_users5_spawn_rate5,ts-travel2-service|ts-route-service,True,1,0.5,1.5,0,ts-travel2-service,raiz,1.0,57.0,0.0,11.0,várias raízes (só uma no topo)
-shapleyiq,base,ts-travel2-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-travel2-service|ts-ticketinfo-service,True,3,0.16666666666666666,8.833333333333334,0,ts-contacts-service,sem relação,0.3333333333333333,43.0,0.0,0.0,sem relação
-shapleyiq,base,ts-travel2-service200_users1_spawn_rate1,ts-travel2-service,False,2,1.0,1.0,0,,,,18.0,0.0,,acerto
-shapleyiq,base,ts-travel2-service200_users5_spawn_rate1,ts-travel2-service,False,2,0.5,8.5,0,ts-travel-service,sem relação,1.0,29.0,0.0,0.0,sem relação
-shapleyiq,base,ts-travel2-service200_users5_spawn_rate5,ts-travel2-service,False,3,1.0,1.0,0,,,,39.0,0.0,,acerto
-shapleyiq,base,ts-travel2-service500_users10_spawn_rate1,ts-travel2-service,False,2,1.0,1.0,0,,,,28.0,0.0,,acerto
-shapleyiq,base,ts-travel2-service500_users1_spawn_rate1,ts-travel2-service,False,2,1.0,1.0,0,,,,13.0,0.0,,acerto
-shapleyiq,base,ts-travel2-service500_users5_spawn_rate20,ts-travel2-service,False,1,1.0,1.0,0,,,,13.0,0.0,,acerto
-shapleyiq,base,ts-travel2-service500_users5_spawn_rate5,ts-travel2-service,False,2,1.0,1.0,0,,,,16.0,0.0,,acerto
-shapleyiq,base,20220415/ts-contacts-service200_ts-security-service200_users5_spawn_rate5,ts-contacts-service|ts-security-service,True,2,0.25,5.75,0,ts-preserve-service,chamador direto,0.5,38.0,0.0,19.0,montante (chamador)
-shapleyiq,base,20220415/ts-order-service200_ts-preserve-service200_users5_spawn_rate5,ts-order-service|ts-preserve-service,True,2,0.5,4.5,0,ts-order-service,raiz,0.5,70.0,0.0,35.0,várias raízes (só uma no topo)
-shapleyiq,base,20220415/ts-order-service200_ts-station-service200_users5_spawn_rate5,ts-order-service|ts-station-service,True,2,0.5,1.5,0,ts-station-service,chamado direto,0.5,104.0,0.0,61.0,várias raízes (só uma no topo)
-shapleyiq,base,20220415/ts-preserve-service200_ts-station-service200_users5_spawn_rate5,ts-preserve-service|ts-station-service,True,2,0.25,8.25,0,ts-ticketinfo-service,descendente,0.5,69.0,0.0,45.0,jusante (chamado)
-shapleyiq,base,20220415/ts-station-service200_ts-route-service200_users5_spawn_rate5,ts-station-service|ts-route-service,True,2,0.25,8.0,0,ts-route-service,sem relação,0.5,292.0,1.0,184.0,sem relação
-shapleyiq,base,20220415/ts-station-service200_ts-travel-service200_users5_spawn_rate5,ts-station-service|ts-travel-service,True,2,0.25,8.75,0,ts-travel-service,antepassado,0.5,188.0,0.0,63.0,montante (chamador)
-shapleyiq,base,20220415/ts-travel-service200_ts-route-service200_users5_spawn_rate5,ts-travel-service|ts-route-service,True,3,0.5,2.5,0,ts-travel-service,raiz,1.0,187.0,0.0,53.0,várias raízes (só uma no topo)
-shapleyiq,base,20220415/ts-travel-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-travel-service|ts-ticketinfo-service,True,3,0.3333333333333333,4.0,0,ts-travel2-service,sem relação,0.3333333333333333,174.0,0.0,0.0,sem relação
-shapleyiq,frozen,ts-basic-service1000_users5_spawn_rate5,ts-basic-service,False,15,0.9333333333333333,2.1333333333333333,1,,abstenção,,89.0,1.0,,sem relação
-shapleyiq,frozen,ts-basic-service200_ts-station-service200_users5_spawn_rate5,ts-basic-service|ts-station-service,True,7,0.5,1.5,0,ts-station-service,chamado direto,1.0,162.0,0.0,80.0,várias raízes (só uma no topo)
-shapleyiq,frozen,ts-basic-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-basic-service|ts-ticketinfo-service,True,23,0.30434782608695654,7.956521739130435,9,ts-basic-service,raiz,1.0,191.0,0.0,95.0,sem relação
-shapleyiq,frozen,ts-basic-service500_users20_spawn_rate5,ts-basic-service,False,11,0.7272727272727273,1.2727272727272727,0,ts-ticketinfo-service,chamador direto,1.0,256.0,0.5,261.0,montante (chamador)
-shapleyiq,frozen,ts-basic-service500_users50_spawn_rate10,ts-basic-service,False,11,1.0,1.0,0,,,,310.0,0.5,,acerto
-shapleyiq,frozen,ts-basic-service500_users5_spawn_rate10,ts-basic-service,False,11,0.7272727272727273,1.3636363636363635,0,ts-ticketinfo-service,chamador direto,1.0,112.0,0.5,113.0,montante (chamador)
-shapleyiq,frozen,ts-basic-service500_users5_spawn_rate20,ts-basic-service,False,11,1.0,1.0,0,,,,117.0,0.0,,acerto
-shapleyiq,frozen,ts-consign-price-service1000_users5_spawn_rate5,ts-consign-price-service,False,12,0.5,1.5,0,ts-consign-price-service,raiz,1.0,12.0,0.0,12.0,sem relação
-shapleyiq,frozen,ts-consign-price-service100_users10_spawn_rate1,ts-consign-price-service,False,9,0.5,1.5,0,ts-consign-price-service,raiz,1.0,12.0,0.0,12.0,sem relação
-shapleyiq,frozen,ts-consign-price-service100_users10_spawn_rate10,ts-consign-price-service,False,14,0.5,1.5,0,ts-consign-price-service,raiz,1.0,17.0,0.0,17.0,sem relação
-shapleyiq,frozen,ts-consign-price-service100_users5_spawn_rate10,ts-consign-price-service,False,13,0.46153846153846156,1.5384615384615385,0,ts-consign-price-service,raiz,0.9230769230769231,15.0,0.0,15.0,sem relação
-shapleyiq,frozen,ts-consign-price-service100_users5_spawn_rate5,ts-consign-price-service,False,14,0.5,1.5,0,ts-consign-price-service,raiz,1.0,16.0,0.0,16.0,sem relação
-shapleyiq,frozen,ts-consign-price-service200_users5_spawn_rate1,ts-consign-price-service,False,10,0.5,1.5,0,ts-consign-price-service,raiz,1.0,12.0,0.0,12.0,sem relação
-shapleyiq,frozen,ts-consign-price-service200_users5_spawn_rate5,ts-consign-price-service,False,13,0.5,1.5,0,ts-consign-price-service,raiz,1.0,17.0,0.0,17.0,sem relação
-shapleyiq,frozen,ts-consign-price-service500_users20_spawn_rate5,ts-consign-price-service,False,9,0.5,1.5,0,ts-consign-price-service,raiz,1.0,9.0,0.0,9.0,sem relação
-shapleyiq,frozen,ts-consign-price-service500_users50_spawn_rate10,ts-consign-price-service,False,8,0.5,1.5,0,ts-consign-price-service,raiz,1.0,8.0,0.0,8.0,sem relação
-shapleyiq,frozen,ts-consign-price-service500_users5_spawn_rate20,ts-consign-price-service,False,9,0.5,1.5,0,ts-consign-price-service,raiz,1.0,10.0,0.0,10.0,sem relação
-shapleyiq,frozen,ts-consign-service1000_users5_spawn_rate5,ts-consign-service,False,12,1.0,1.0,0,,,,10.0,0.0,,acerto
-shapleyiq,frozen,ts-consign-service200_users10_spawn_rate5,ts-consign-service,False,13,1.0,1.0,0,,,,31.0,0.0,,acerto
-shapleyiq,frozen,ts-consign-service500_users20_spawn_rate5,ts-consign-service,False,10,1.0,1.0,0,,,,15.0,0.0,,acerto
-shapleyiq,frozen,ts-consign-service500_users5_spawn_rate1,ts-consign-service,False,10,1.0,1.0,0,,,,12.0,0.0,,acerto
-shapleyiq,frozen,ts-consign-service500_users5_spawn_rate20,ts-consign-service,False,10,1.0,1.0,0,,,,13.0,0.0,,acerto
-shapleyiq,frozen,ts-contacts-service100_users5_spawn_rate5,ts-contacts-service,False,14,1.0,1.0,0,,,,61.0,0.0,,acerto
-shapleyiq,frozen,ts-contacts-service200_users10_spawn_rate10,ts-contacts-service,False,14,1.0,1.0,0,,,,70.0,0.0,,acerto
-shapleyiq,frozen,ts-contacts-service200_users10_spawn_rate50,ts-contacts-service,False,13,1.0,1.0,0,,,,72.0,0.0,,acerto
-shapleyiq,frozen,ts-contacts-service500_users20_spawn_rate5,ts-contacts-service,False,10,1.0,1.0,0,,,,62.0,0.0,,acerto
-shapleyiq,frozen,ts-contacts-service500_users50_spawn_rate10,ts-contacts-service,False,13,0.9230769230769231,1.0769230769230769,0,ts-route-service,sem relação,1.0,38.0,0.0,0.0,sem relação
-shapleyiq,frozen,ts-contacts-service500_users5_spawn_rate1,ts-contacts-service,False,10,1.0,1.0,0,,,,36.0,0.0,,acerto
-shapleyiq,frozen,ts-contacts-service500_users5_spawn_rate5,ts-contacts-service,False,13,1.0,1.0,0,,,,46.0,0.0,,acerto
-shapleyiq,frozen,ts-execute-service1000_users5_spawn_rate5,ts-execute-service,False,14,1.0,1.0,0,,,,9.0,0.0,,acerto
-shapleyiq,frozen,ts-execute-service100_users10_spawn_rate1,ts-execute-service,False,10,1.0,1.0,0,,,,12.0,0.0,,acerto
-shapleyiq,frozen,ts-execute-service100_users5_spawn_rate1,ts-execute-service,False,10,1.0,1.0,0,,,,13.0,0.0,,acerto
-shapleyiq,frozen,ts-execute-service500_users10_spawn_rate5,ts-execute-service,False,9,1.0,1.0,0,,,,9.0,0.0,,acerto
-shapleyiq,frozen,ts-execute-service500_users20_spawn_rate5,ts-execute-service,False,10,1.0,1.0,0,,,,11.0,0.0,,acerto
-shapleyiq,frozen,ts-execute-service500_users50_spawn_rate10,ts-execute-service,False,9,1.0,1.0,0,,,,10.0,0.0,,acerto
-shapleyiq,frozen,ts-execute-service500_users5_spawn_rate1,ts-execute-service,False,8,1.0,1.0,0,,,,6.0,0.0,,acerto
-shapleyiq,frozen,ts-execute-service500_users5_spawn_rate20,ts-execute-service,False,9,1.0,1.0,0,,,,7.0,0.0,,acerto
-shapleyiq,frozen,ts-execute-service500_users5_spawn_rate5,ts-execute-service,False,14,1.0,1.0,0,,,,11.0,0.0,,acerto
-shapleyiq,frozen,ts-food-map-service1000_users5_spawn_rate5,ts-food-map-service,False,13,1.0,1.0,0,,,,18.0,0.0,,acerto
-shapleyiq,frozen,ts-food-map-service100_users1_spawn_rate1,ts-food-map-service,False,18,0.7361111111111112,4.861111111111111,4,ts-basic-service,sem relação,1.0,67.0,0.0,0.0,sem relação
-shapleyiq,frozen,ts-food-map-service100_users1_spawn_rate5,ts-food-map-service,False,15,0.9333333333333333,2.1333333333333333,1,,abstenção,,69.0,0.0,,sem relação
-shapleyiq,frozen,ts-food-map-service100_users5_spawn_rate5,ts-food-map-service,False,13,1.0,1.0,0,,,,24.0,0.0,,acerto
-shapleyiq,frozen,ts-food-map-service200_users10_spawn_rate5,ts-food-map-service,False,13,0.9230769230769231,1.0769230769230769,0,ts-food-map-service,raiz,1.0,28.0,0.0,28.0,sem relação
-shapleyiq,frozen,ts-food-map-service200_users1_spawn_rate1,ts-food-map-service,False,14,1.0,1.0,0,,,,60.0,0.0,,acerto
-shapleyiq,frozen,ts-food-map-service200_users1_spawn_rate5,ts-food-map-service,False,10,1.0,1.0,0,,,,55.0,0.0,,acerto
-shapleyiq,frozen,ts-food-map-service500_users1_spawn_rate1,ts-food-map-service,False,10,1.0,1.0,0,,,,36.0,0.0,,acerto
-shapleyiq,frozen,ts-food-map-service500_users20_spawn_rate5,ts-food-map-service,False,11,1.0,1.0,0,,,,27.0,0.0,,acerto
-shapleyiq,frozen,ts-food-map-service500_users50_spawn_rate10,ts-food-map-service,False,10,1.0,1.0,0,,,,25.0,0.0,,acerto
-shapleyiq,frozen,ts-food-map-service500_users5_spawn_rate10,ts-food-map-service,False,9,1.0,1.0,0,,,,20.0,0.0,,acerto
-shapleyiq,frozen,ts-food-map-service500_users5_spawn_rate20,ts-food-map-service,False,11,0.922077922077922,1.2727272727272727,0,ts-basic-service,sem relação,1.0,20.0,0.0,0.0,sem relação
-shapleyiq,frozen,ts-food-service200_users10_spawn_rate5,ts-food-service,False,14,1.0,1.0,0,,,,17.0,0.0,,acerto
-shapleyiq,frozen,ts-food-service500_users10_spawn_rate5,ts-food-service,False,9,0.6666666666666666,1.5555555555555556,0,ts-station-service,chamado direto,0.5,10.0,0.0,2.0,jusante (chamado)
-shapleyiq,frozen,ts-food-service500_users5_spawn_rate1,ts-food-service,False,10,1.0,1.0,0,,,,7.0,0.0,,acerto
-shapleyiq,frozen,ts-food-service500_users5_spawn_rate10,ts-food-service,False,10,1.0,1.0,0,,,,7.0,0.0,,acerto
-shapleyiq,frozen,ts-inside-payment-service100_users5_spawn_rate5,ts-inside-payment-service,False,12,1.0,1.0,0,,,,10.0,0.0,,acerto
-shapleyiq,frozen,ts-inside-payment-service200_users10_spawn_rate5,ts-inside-payment-service,False,13,1.0,1.0,0,,,,17.0,0.0,,acerto
-shapleyiq,frozen,ts-inside-payment-service200_users5_spawn_rate5,ts-inside-payment-service,False,14,1.0,1.0,0,,,,17.0,0.0,,acerto
-shapleyiq,frozen,ts-inside-payment-service500_users20_spawn_rate5,ts-inside-payment-service,False,10,1.0,1.0,0,,,,19.0,0.0,,acerto
-shapleyiq,frozen,ts-inside-payment-service500_users5_spawn_rate10,ts-inside-payment-service,False,10,1.0,1.0,0,,,,9.0,0.0,,acerto
-shapleyiq,frozen,ts-order-other-service100_users5_spawn_rate5,ts-order-other-service,False,14,1.0,1.0,0,,,,37.0,0.0,,acerto
-shapleyiq,frozen,ts-order-other-service200_users10_spawn_rate5,ts-order-other-service,False,13,0.07692307692307693,1.9230769230769231,0,ts-security-service,chamador direto,0.8461538461538461,52.0,0.0,52.0,montante (chamador)
-shapleyiq,frozen,ts-order-other-service200_users5_spawn_rate5,ts-order-other-service,False,14,1.0,1.0,0,,,,37.0,0.0,,acerto
-shapleyiq,frozen,ts-order-other-service500_users1_spawn_rate5,ts-order-other-service,False,10,0.5,1.5,0,ts-order-other-service,raiz,1.0,21.0,0.0,21.0,sem relação
-shapleyiq,frozen,ts-order-other-service500_users20_spawn_rate5,ts-order-other-service,False,11,0.7272727272727273,1.2727272727272727,0,ts-order-other-service,raiz,1.0,34.0,0.0,34.0,sem relação
-shapleyiq,frozen,ts-order-other-service500_users5_spawn_rate10,ts-order-other-service,False,11,1.0,1.0,0,,,,26.0,0.0,,acerto
-shapleyiq,frozen,ts-order-service100_users5_spawn_rate5,ts-order-service,False,14,1.0,1.0,0,,,,110.0,1.0,,acerto
-shapleyiq,frozen,ts-order-service200_users10_spawn_rate5,ts-order-service,False,14,1.0,1.0,0,,,,135.0,3.0,,acerto
-shapleyiq,frozen,ts-order-service500_users50_spawn_rate10,ts-order-service,False,6,1.0,1.0,0,,,,22.0,0.0,,acerto
-shapleyiq,frozen,ts-order-service500_users5_spawn_rate1,ts-order-service,False,10,1.0,1.0,0,,,,53.0,0.0,,acerto
-shapleyiq,frozen,ts-order-service500_users5_spawn_rate5,ts-order-service,False,14,1.0,1.0,0,,,,75.0,1.0,,acerto
-shapleyiq,frozen,ts-preserve-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-preserve-service|ts-ticketinfo-service,True,6,0.5,2.0416666666666665,0,ts-ticketinfo-service,descendente,1.0,36.0,0.0,24.0,várias raízes (só uma no topo)
-shapleyiq,frozen,ts-preserve-service200_users10_spawn_rate5,ts-preserve-service,False,24,0.020833333333333332,10.270833333333334,10,ts-station-service,descendente,0.7857142857142857,75.0,0.5,89.0,jusante (chamado)
-shapleyiq,frozen,ts-preserve-service200_users1_spawn_rate1,ts-preserve-service,False,14,1.0,1.0,0,,,,28.0,0.0,,acerto
-shapleyiq,frozen,ts-preserve-service500_users10_spawn_rate5,ts-preserve-service,False,10,0.65,1.65,0,ts-food-map-service,sem relação,1.0,29.0,0.0,0.0,sem relação
-shapleyiq,frozen,ts-preserve-service500_users20_spawn_rate5,ts-preserve-service,False,11,0.8181818181818182,1.3636363636363635,0,ts-basic-service,descendente,1.0,34.0,0.0,2.0,jusante (chamado)
-shapleyiq,frozen,ts-preserve-service500_users50_spawn_rate10,ts-preserve-service,False,11,0.9090909090909091,1.1818181818181819,0,ts-basic-service,descendente,1.0,33.0,0.0,3.0,jusante (chamado)
-shapleyiq,frozen,ts-preserve-service500_users5_spawn_rate1,ts-preserve-service,False,10,1.0,1.0,0,,,,18.0,0.0,,acerto
-shapleyiq,frozen,ts-preserve-service500_users5_spawn_rate10,ts-preserve-service,False,11,0.9393939393939393,1.0909090909090908,0,ts-order-other-service,descendente,1.0,19.0,0.0,0.0,jusante (chamado)
-shapleyiq,frozen,ts-route-service100_users5_spawn_rate5,ts-route-service,False,20,0.6058823529411764,6.9,6,ts-basic-service,sem relação,1.0,514.0,0.0,2.0,sem relação
-shapleyiq,frozen,ts-route-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-route-service|ts-ticketinfo-service,True,7,0.5,1.5,0,ts-route-service,raiz,1.0,191.0,0.0,117.0,várias raízes (só uma no topo)
-shapleyiq,frozen,ts-route-service200_ts-travel-service200_users5_spawn_rate5,ts-route-service|ts-travel-service,True,9,0.5,1.9166666666666667,0,ts-route-service,raiz,1.0,84.0,0.0,60.0,várias raízes (só uma no topo)
-shapleyiq,frozen,ts-route-service200_users1_spawn_rate1,ts-route-service,False,14,1.0,1.0,0,,,,130.0,0.0,,acerto
-shapleyiq,frozen,ts-route-service500_users10_spawn_rate5,ts-route-service,False,9,1.0,1.0,0,,,,182.0,1.0,,acerto
-shapleyiq,frozen,ts-route-service500_users20_spawn_rate5,ts-route-service,False,11,1.0,1.0,0,,,,312.0,0.5,,acerto
-shapleyiq,frozen,ts-route-service500_users5_spawn_rate1,ts-route-service,False,12,1.0,1.0,0,,,,122.0,1.0,,acerto
-shapleyiq,frozen,ts-route-service500_users5_spawn_rate5,ts-route-service,False,15,0.8888888888888888,2.2,1,ts-contacts-service,sem relação,1.0,154.0,1.0,1.0,sem relação
-shapleyiq,frozen,ts-security-service1000_users5_spawn_rate5,ts-security-service,False,15,0.44666666666666666,2.7,1,ts-preserve-service,chamador direto,0.9285714285714286,15.0,0.0,15.0,montante (chamador)
-shapleyiq,frozen,ts-security-service100_users5_spawn_rate5,ts-security-service,False,14,0.9285714285714286,1.0714285714285714,0,ts-order-service,chamado direto,1.0,36.0,0.0,1.0,jusante (chamado)
-shapleyiq,frozen,ts-security-service200_users10_spawn_rate5,ts-security-service,False,14,0.7857142857142857,1.5,0,ts-basic-service,sem relação,1.0,49.0,0.0,0.0,sem relação
-shapleyiq,frozen,ts-security-service500_users20_spawn_rate5,ts-security-service,False,11,0.9090909090909091,1.1818181818181819,0,ts-basic-service,sem relação,1.0,36.0,0.0,0.0,sem relação
-shapleyiq,frozen,ts-security-service500_users5_spawn_rate10,ts-security-service,False,11,1.0,1.0,0,,,,17.0,0.0,,acerto
-shapleyiq,frozen,ts-station-service100_users5_spawn_rate5,ts-station-service,False,14,1.0,1.0,0,,,,371.0,1.5,,acerto
-shapleyiq,frozen,ts-station-service200_ts-basic-service200_users5_spawn_rate5,ts-station-service|ts-basic-service,True,15,0.4666666666666667,2.6,1,ts-station-service,raiz,1.0,178.0,0.0,89.0,sem relação
-shapleyiq,frozen,ts-station-service200_ts-preserve-service200_users5_spawn_rate5,ts-station-service|ts-preserve-service,True,8,0.16145833333333331,4.65625,0,ts-basic-service,chamador direto,1.0,33.0,0.0,22.0,montante (chamador)
-shapleyiq,frozen,ts-station-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-station-service|ts-ticketinfo-service,True,8,0.4375,2.53125,0,ts-ticketinfo-service,antepassado,0.875,170.0,0.0,85.0,montante (chamador)
-shapleyiq,frozen,ts-station-service200_ts-travel2-service200_users5_spawn_rate5,ts-station-service|ts-travel2-service,True,7,0.16666666666666666,3.0,0,ts-basic-service,chamador direto,1.0,38.0,0.0,25.0,montante (chamador)
-shapleyiq,frozen,ts-station-service200_users10_spawn_rate5,ts-station-service,False,11,0.6363636363636364,1.3636363636363635,0,ts-basic-service,chamador direto,1.0,355.0,2.0,302.0,montante (chamador)
-shapleyiq,frozen,ts-station-service200_users1_spawn_rate1,ts-station-service,False,14,0.9285714285714286,1.0714285714285714,0,ts-basic-service,chamador direto,1.0,104.0,0.0,82.0,montante (chamador)
-shapleyiq,frozen,ts-station-service200_users5_spawn_rate5,ts-station-service,False,14,1.0,1.0,0,,,,318.0,0.5,,acerto
-shapleyiq,frozen,ts-station-service500_users1_spawn_rate1,ts-station-service,False,15,0.9,2.1666666666666665,1,ts-basic-service,chamador direto,1.0,70.0,0.0,52.0,montante (chamador)
-shapleyiq,frozen,ts-station-service500_users20_spawn_rate5,ts-station-service,False,11,1.0,1.0,0,,,,317.0,2.0,,acerto
-shapleyiq,frozen,ts-station-service500_users5_spawn_rate1,ts-station-service,False,11,0.2727272727272727,1.8181818181818181,0,ts-basic-service,chamador direto,0.875,131.0,0.5,105.0,montante (chamador)
-shapleyiq,frozen,ts-ticketinfo-service100_users5_spawn_rate1,ts-ticketinfo-service,False,17,0.8235294117647058,4.0,3,,abstenção,,336.0,0.5,,sem relação
-shapleyiq,frozen,ts-ticketinfo-service100_users5_spawn_rate5,ts-ticketinfo-service,False,18,0.7222222222222222,5.25,4,ts-route-service,irmão,1.0,392.0,0.0,3.0,irmão
-shapleyiq,frozen,ts-ticketinfo-service200_ts-travel2-service200_users5_spawn_rate5,ts-ticketinfo-service|ts-travel2-service,True,8,0.5,1.59375,0,ts-ticketinfo-service,raiz,1.0,38.0,0.0,25.0,várias raízes (só uma no topo)
-shapleyiq,frozen,ts-ticketinfo-service200_users10_spawn_rate1,ts-ticketinfo-service,False,16,0.875,3.125,2,,abstenção,,387.0,1.0,,sem relação
-shapleyiq,frozen,ts-ticketinfo-service200_users5_spawn_rate1,ts-ticketinfo-service,False,20,0.7,6.1,6,,abstenção,,225.0,1.5,,sem relação
-shapleyiq,frozen,ts-ticketinfo-service500_users10_spawn_rate1,ts-ticketinfo-service,False,11,1.0,1.0,0,,,,212.0,0.5,,acerto
-shapleyiq,frozen,ts-ticketinfo-service500_users10_spawn_rate5,ts-ticketinfo-service,False,11,1.0,1.0,0,,,,212.0,1.0,,acerto
-shapleyiq,frozen,ts-ticketinfo-service500_users1_spawn_rate1,ts-ticketinfo-service,False,11,0.9272727272727272,1.1818181818181819,0,ts-contacts-service,sem relação,1.0,48.0,0.0,0.0,sem relação
-shapleyiq,frozen,ts-ticketinfo-service500_users1_spawn_rate5,ts-ticketinfo-service,False,11,1.0,1.0,0,,,,44.0,0.0,,acerto
-shapleyiq,frozen,ts-ticketinfo-service500_users50_spawn_rate10,ts-ticketinfo-service,False,11,1.0,1.0,0,,,,311.0,0.5,,acerto
-shapleyiq,frozen,ts-ticketinfo-service500_users5_spawn_rate1,ts-ticketinfo-service,False,11,1.0,1.0,0,,,,119.0,0.0,,acerto
-shapleyiq,frozen,ts-ticketinfo-service500_users5_spawn_rate10,ts-ticketinfo-service,False,11,1.0,1.0,0,,,,118.0,0.0,,acerto
-shapleyiq,frozen,ts-travel-service100_users10_spawn_rate1,ts-travel-service,False,19,0.7368421052631579,5.473684210526316,5,,abstenção,,154.0,1.0,,sem relação
-shapleyiq,frozen,ts-travel-service100_users1_spawn_rate1,ts-travel-service,False,20,0.7,6.1,6,,abstenção,,44.0,0.0,,sem relação
-shapleyiq,frozen,ts-travel-service100_users5_spawn_rate1,ts-travel-service,False,17,0.7647058823529411,4.117647058823529,3,ts-ticketinfo-service,chamado direto,1.0,84.0,1.0,9.0,jusante (chamado)
-shapleyiq,frozen,ts-travel-service200_ts-preserve-service200_users5_spawn_rate5,ts-travel-service|ts-preserve-service,True,8,0.4375,4.09375,0,ts-travel-service,raiz,0.875,25.0,0.0,12.0,sem relação
-shapleyiq,frozen,ts-travel-service200_users10_spawn_rate5,ts-travel-service,False,26,0.0,9.76923076923077,12,ts-basic-service,descendente,1.0,63.0,0.0,85.0,jusante (chamado)
-shapleyiq,frozen,ts-travel-service200_users5_spawn_rate5,ts-travel-service,False,23,0.3623188405797101,8.76086956521739,9,ts-security-service,irmão,0.8333333333333334,69.0,0.0,0.0,irmão
-shapleyiq,frozen,ts-travel-service500_users5_spawn_rate1,ts-travel-service,False,11,1.0,1.0,0,,,,32.0,0.0,,acerto
-shapleyiq,frozen,ts-travel-service500_users5_spawn_rate10,ts-travel-service,False,12,0.9166666666666666,1.0833333333333333,0,ts-route-service,chamado direto,1.0,31.0,0.0,0.0,jusante (chamado)
-shapleyiq,frozen,ts-travel2-service100_users10_spawn_rate1,ts-travel2-service,False,19,0.7368421052631579,5.473684210526316,5,,abstenção,,103.0,0.0,,sem relação
-shapleyiq,frozen,ts-travel2-service100_users10_spawn_rate5,ts-travel2-service,False,19,0.6842105263157895,5.631578947368421,5,ts-order-other-service,sem relação,1.0,112.0,0.0,0.0,sem relação
-shapleyiq,frozen,ts-travel2-service100_users1_spawn_rate1,ts-travel2-service,False,18,0.7777777777777778,4.777777777777778,4,,abstenção,,24.0,0.0,,sem relação
-shapleyiq,frozen,ts-travel2-service100_users1_spawn_rate5,ts-travel2-service,False,10,1.0,1.0,0,,,,22.0,0.0,,acerto
-shapleyiq,frozen,ts-travel2-service200_ts-route-service200_users5_spawn_rate5,ts-travel2-service|ts-route-service,True,8,0.5,1.5,0,ts-route-service,chamado direto,1.0,57.0,0.0,46.0,várias raízes (só uma no topo)
-shapleyiq,frozen,ts-travel2-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-travel2-service|ts-ticketinfo-service,True,18,0.3888888888888889,5.166666666666667,4,ts-ticketinfo-service,chamado direto,1.0,43.0,0.0,28.0,jusante (chamado)
-shapleyiq,frozen,ts-travel2-service200_users1_spawn_rate1,ts-travel2-service,False,18,0.6666666666666666,4.888888888888889,4,ts-route-service,chamado direto,1.0,18.0,0.0,2.0,jusante (chamado)
-shapleyiq,frozen,ts-travel2-service200_users5_spawn_rate1,ts-travel2-service,False,12,1.0,1.0,0,,,,29.0,0.0,,acerto
-shapleyiq,frozen,ts-travel2-service200_users5_spawn_rate5,ts-travel2-service,False,15,0.9333333333333333,2.1333333333333333,1,,abstenção,,39.0,0.0,,sem relação
-shapleyiq,frozen,ts-travel2-service500_users10_spawn_rate1,ts-travel2-service,False,12,0.9583333333333334,1.0416666666666667,0,ts-station-service,descendente,1.0,28.0,0.0,0.0,jusante (chamado)
-shapleyiq,frozen,ts-travel2-service500_users1_spawn_rate1,ts-travel2-service,False,12,1.0,1.0,0,,,,13.0,0.0,,acerto
-shapleyiq,frozen,ts-travel2-service500_users5_spawn_rate20,ts-travel2-service,False,11,1.0,1.0,0,,,,13.0,0.0,,acerto
-shapleyiq,frozen,ts-travel2-service500_users5_spawn_rate5,ts-travel2-service,False,15,0.9333333333333333,2.1333333333333333,1,,abstenção,,16.0,0.0,,sem relação
-shapleyiq,frozen,20220415/ts-contacts-service200_ts-security-service200_users5_spawn_rate5,ts-contacts-service|ts-security-service,True,10,0.30833333333333335,2.075,0,ts-contacts-service,raiz,0.7,38.0,0.0,19.0,sem relação
-shapleyiq,frozen,20220415/ts-order-service200_ts-preserve-service200_users5_spawn_rate5,ts-order-service|ts-preserve-service,True,15,0.4,3.1333333333333333,1,ts-order-service,raiz,1.0,70.0,0.0,35.0,sem relação
-shapleyiq,frozen,20220415/ts-order-service200_ts-station-service200_users5_spawn_rate5,ts-order-service|ts-station-service,True,15,0.4666666666666667,2.85,1,ts-station-service,chamado direto,1.0,104.0,0.0,61.0,jusante (chamado)
-shapleyiq,frozen,20220415/ts-preserve-service200_ts-station-service200_users5_spawn_rate5,ts-preserve-service|ts-station-service,True,14,0.5,2.267857142857143,0,ts-station-service,descendente,1.0,69.0,0.0,45.0,várias raízes (só uma no topo)
-shapleyiq,frozen,20220415/ts-station-service200_ts-route-service200_users5_spawn_rate5,ts-station-service|ts-route-service,True,11,0.4848484848484848,1.9318181818181819,0,ts-route-service,sem relação,0.9090909090909091,292.0,1.0,184.0,sem relação
-shapleyiq,frozen,20220415/ts-station-service200_ts-travel-service200_users5_spawn_rate5,ts-station-service|ts-travel-service,True,15,0.36666666666666664,3.7,1,ts-station-service,raiz,0.7857142857142857,188.0,0.0,125.0,sem relação
-shapleyiq,frozen,20220415/ts-travel-service200_ts-route-service200_users5_spawn_rate5,ts-travel-service|ts-route-service,True,15,0.4666666666666667,2.6166666666666667,1,ts-route-service,chamado direto,1.0,187.0,0.0,134.0,jusante (chamado)
-shapleyiq,frozen,20220415/ts-travel-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-travel-service|ts-ticketinfo-service,True,17,0.3235294117647059,4.882352941176471,3,ts-ticketinfo-service,chamado direto,0.7857142857142857,174.0,0.0,114.0,jusante (chamado)
+tracerca,base,12,docker_007,False,3,0.3333333333333333,4.666666666666667,0,docker_001,direct caller,0.5,541.0,58.0,179.0,upstream (caller)
+tracerca,base,13,docker_001,False,3,0.6666666666666666,5.0,0,docker_002,sibling,1.0,811.0,178.5,424.0,sibling
+tracerca,base,16,docker_008,False,3,0.3333333333333333,5.333333333333333,0,docker_002,direct caller,1.0,598.0,114.5,340.0,upstream (caller)
+tracerca,base,22,docker_006,False,3,0.6666666666666666,4.0,0,docker_001,unrelated,1.0,972.0,273.0,310.0,unrelated
+tracerca,base,23,docker_003,False,2,1.0,1.0,0,,,,719.0,349.5,,correct
+tracerca,base,24,docker_004,False,3,1.0,1.0,0,,,,2233.0,89.0,,correct
+tracerca,base,32,docker_006,False,3,0.6666666666666666,5.0,0,docker_004,direct caller,1.0,3034.0,213.0,298.0,upstream (caller)
+tracerca,base,45,docker_006,False,3,0.0,6.666666666666667,0,docker_002,unrelated,0.6666666666666666,223.0,358.0,920.0,unrelated
+tracerca,base,47,docker_001,False,3,0.0,8.666666666666666,0,db_009,direct callee,0.6666666666666666,142.0,190.0,965.0,downstream (callee)
+tracerca,base,48,docker_002,False,3,0.0,6.333333333333333,0,docker_008,direct callee,0.6666666666666666,873.0,294.5,1587.0,downstream (callee)
+tracerca,base,49,docker_001,False,3,0.3333333333333333,5.0,0,docker_004,unrelated,0.5,675.0,367.0,748.0,unrelated
+tracerca,base,51,docker_008,False,3,0.3333333333333333,5.0,0,docker_001,direct caller,1.0,538.0,42.0,190.0,upstream (caller)
+tracerca,base,52,docker_004,False,3,0.0,8.333333333333334,0,docker_002,unrelated,0.6666666666666666,505.0,308.0,965.0,unrelated
+tracerca,base,55,docker_002,False,3,0.0,9.333333333333334,0,docker_004,unrelated,0.6666666666666666,590.0,264.0,788.0,unrelated
+tracerca,base,60,docker_005,False,2,0.0,6.5,0,os_021,ancestor,1.0,98.0,67.0,0.0,upstream (caller)
+tracerca,base,61,docker_006,False,2,0.0,7.0,0,docker_004,direct caller,0.5,136.0,84.5,75.0,upstream (caller)
+tracerca,frozen,12,docker_007,False,3,0.3333333333333333,8.666666666666666,0,docker_002,direct caller,1.0,447.0,6.5,99.0,upstream (caller)
+tracerca,frozen,13,docker_001,False,3,0.6666666666666666,5.0,0,docker_002,sibling,1.0,535.0,16.0,92.0,sibling
+tracerca,frozen,16,docker_008,False,3,0.3333333333333333,8.666666666666666,0,docker_002,direct caller,1.0,476.0,17.0,83.0,upstream (caller)
+tracerca,frozen,22,docker_006,False,3,0.3333333333333333,7.333333333333333,0,docker_002,unrelated,0.5,821.0,31.0,137.0,unrelated
+tracerca,frozen,23,docker_003,False,2,1.0,1.0,0,,,,385.0,40.5,,correct
+tracerca,frozen,24,docker_004,False,3,1.0,1.0,0,,,,1903.0,26.0,,correct
+tracerca,frozen,32,docker_006,False,3,0.6666666666666666,5.0,0,docker_001,unrelated,1.0,2636.0,29.5,47.0,unrelated
+tracerca,frozen,45,docker_006,False,3,0.0,6.666666666666667,0,docker_002,unrelated,0.6666666666666666,40.0,60.0,613.0,unrelated
+tracerca,frozen,47,docker_001,False,3,0.0,8.666666666666666,0,db_003,descendant,0.3333333333333333,32.0,160.0,565.0,downstream (callee)
+tracerca,frozen,48,docker_002,False,3,0.0,9.0,0,docker_008,direct callee,0.6666666666666666,266.0,49.5,1443.0,downstream (callee)
+tracerca,frozen,49,docker_001,False,3,0.0,6.666666666666667,0,docker_004,unrelated,0.6666666666666666,98.0,54.0,356.0,unrelated
+tracerca,frozen,51,docker_008,False,3,0.6666666666666666,5.0,0,docker_002,direct caller,1.0,534.0,4.5,33.0,upstream (caller)
+tracerca,frozen,52,docker_004,False,3,0.0,8.666666666666666,0,docker_002,unrelated,0.6666666666666666,81.0,40.5,429.0,unrelated
+tracerca,frozen,55,docker_002,False,3,0.3333333333333333,9.0,0,docker_004,unrelated,1.0,119.0,39.5,602.0,unrelated
+tracerca,frozen,60,docker_005,False,2,0.0,6.5,0,docker_003,direct caller,0.5,27.0,21.0,23.0,upstream (caller)
+tracerca,frozen,61,docker_006,False,2,0.0,7.0,0,docker_004,direct caller,0.5,64.0,45.0,60.0,upstream (caller)
+shapleyiq,base,ts-basic-service1000_users5_spawn_rate5,ts-basic-service,False,3,0.3333333333333333,6.666666666666667,0,ts-ticketinfo-service,direct caller,0.5,89.0,0.0,91.0,upstream (caller)
+shapleyiq,base,ts-basic-service200_ts-station-service200_users5_spawn_rate5,ts-basic-service|ts-station-service,True,1,0.0,2.5,0,ts-ticketinfo-service,direct caller,1.0,162.0,0.0,82.0,upstream (caller)
+shapleyiq,base,ts-basic-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-basic-service|ts-ticketinfo-service,True,3,0.16666666666666666,11.333333333333334,0,ts-consign-price-service,unrelated,0.6666666666666666,191.0,0.0,0.0,unrelated
+shapleyiq,base,ts-basic-service500_users20_spawn_rate5,ts-basic-service,False,1,0.0,9.0,0,ts-travel2-service,ancestor,1.0,256.0,0.5,50.0,upstream (caller)
+shapleyiq,base,ts-basic-service500_users50_spawn_rate10,ts-basic-service,False,2,0.0,8.5,0,ts-ticketinfo-service,direct caller,0.5,310.0,0.5,311.0,upstream (caller)
+shapleyiq,base,ts-basic-service500_users5_spawn_rate10,ts-basic-service,False,2,0.5,1.5,0,ts-ticketinfo-service,direct caller,1.0,112.0,0.5,113.0,upstream (caller)
+shapleyiq,base,ts-basic-service500_users5_spawn_rate20,ts-basic-service,False,2,0.5,2.0,0,ts-preserve-service,ancestor,1.0,117.0,0.0,18.0,upstream (caller)
+shapleyiq,base,ts-consign-price-service1000_users5_spawn_rate5,ts-consign-price-service,False,2,0.0,2.0,0,ts-consign-service,direct caller,1.0,12.0,0.0,12.0,upstream (caller)
+shapleyiq,base,ts-consign-price-service100_users10_spawn_rate1,ts-consign-price-service,False,2,0.0,2.5,0,ts-ticketinfo-service,unrelated,0.5,12.0,0.0,0.0,unrelated
+shapleyiq,base,ts-consign-price-service100_users10_spawn_rate10,ts-consign-price-service,False,2,0.5,1.5,0,ts-consign-service,direct caller,1.0,17.0,0.0,17.0,upstream (caller)
+shapleyiq,base,ts-consign-price-service100_users5_spawn_rate10,ts-consign-price-service,False,2,0.0,2.0,0,ts-consign-service,direct caller,1.0,15.0,0.0,15.0,upstream (caller)
+shapleyiq,base,ts-consign-price-service100_users5_spawn_rate5,ts-consign-price-service,False,2,0.0,2.5,0,ts-food-service,unrelated,0.5,16.0,0.0,0.0,unrelated
+shapleyiq,base,ts-consign-price-service200_users5_spawn_rate1,ts-consign-price-service,False,2,0.0,4.5,0,ts-preserve-service,unrelated,0.5,12.0,0.0,0.0,unrelated
+shapleyiq,base,ts-consign-price-service200_users5_spawn_rate5,ts-consign-price-service,False,2,0.0,7.0,0,ts-preserve-service,unrelated,0.5,17.0,0.0,0.0,unrelated
+shapleyiq,base,ts-consign-price-service500_users20_spawn_rate5,ts-consign-price-service,False,1,0.0,2.0,0,ts-consign-service,direct caller,1.0,9.0,0.0,9.0,upstream (caller)
+shapleyiq,base,ts-consign-price-service500_users50_spawn_rate10,ts-consign-price-service,False,1,0.0,2.0,0,ts-consign-service,direct caller,1.0,8.0,0.0,8.0,upstream (caller)
+shapleyiq,base,ts-consign-price-service500_users5_spawn_rate20,ts-consign-price-service,False,2,0.0,5.0,0,ts-preserve-service,unrelated,0.5,10.0,0.0,0.0,unrelated
+shapleyiq,base,ts-consign-service1000_users5_spawn_rate5,ts-consign-service,False,2,1.0,1.0,0,,,,10.0,0.0,,correct
+shapleyiq,base,ts-consign-service200_users10_spawn_rate5,ts-consign-service,False,2,1.0,1.0,0,,,,31.0,0.0,,correct
+shapleyiq,base,ts-consign-service500_users20_spawn_rate5,ts-consign-service,False,1,1.0,1.0,0,,,,15.0,0.0,,correct
+shapleyiq,base,ts-consign-service500_users5_spawn_rate1,ts-consign-service,False,1,1.0,1.0,0,,,,12.0,0.0,,correct
+shapleyiq,base,ts-consign-service500_users5_spawn_rate20,ts-consign-service,False,1,1.0,1.0,0,,,,13.0,0.0,,correct
+shapleyiq,base,ts-contacts-service100_users5_spawn_rate5,ts-contacts-service,False,2,0.5,8.0,0,ts-consign-price-service,unrelated,1.0,61.0,0.0,0.0,unrelated
+shapleyiq,base,ts-contacts-service200_users10_spawn_rate10,ts-contacts-service,False,2,0.5,4.5,0,ts-consign-price-service,unrelated,1.0,70.0,0.0,0.0,unrelated
+shapleyiq,base,ts-contacts-service200_users10_spawn_rate50,ts-contacts-service,False,2,0.0,13.5,0,ts-order-service,unrelated,0.5,72.0,0.0,0.0,unrelated
+shapleyiq,base,ts-contacts-service500_users20_spawn_rate5,ts-contacts-service,False,2,0.5,8.5,0,ts-consign-price-service,unrelated,1.0,62.0,0.0,0.0,unrelated
+shapleyiq,base,ts-contacts-service500_users50_spawn_rate10,ts-contacts-service,False,2,0.0,9.0,0,ts-preserve-service,direct caller,1.0,38.0,0.0,25.0,upstream (caller)
+shapleyiq,base,ts-contacts-service500_users5_spawn_rate1,ts-contacts-service,False,2,0.5,3.0,0,ts-preserve-service,direct caller,1.0,36.0,0.0,23.0,upstream (caller)
+shapleyiq,base,ts-contacts-service500_users5_spawn_rate5,ts-contacts-service,False,2,0.5,4.0,0,ts-travel2-service,unrelated,1.0,46.0,0.0,0.0,unrelated
+shapleyiq,base,ts-execute-service1000_users5_spawn_rate5,ts-execute-service,False,3,0.6666666666666666,6.333333333333333,0,ts-basic-service,unrelated,1.0,9.0,0.0,0.0,unrelated
+shapleyiq,base,ts-execute-service100_users10_spawn_rate1,ts-execute-service,False,1,1.0,1.0,0,,,,12.0,0.0,,correct
+shapleyiq,base,ts-execute-service100_users5_spawn_rate1,ts-execute-service,False,2,0.5,3.5,0,ts-food-service,unrelated,1.0,13.0,0.0,0.0,unrelated
+shapleyiq,base,ts-execute-service500_users10_spawn_rate5,ts-execute-service,False,1,1.0,1.0,0,,,,9.0,0.0,,correct
+shapleyiq,base,ts-execute-service500_users20_spawn_rate5,ts-execute-service,False,1,1.0,1.0,0,,,,11.0,0.0,,correct
+shapleyiq,base,ts-execute-service500_users50_spawn_rate10,ts-execute-service,False,1,1.0,1.0,0,,,,10.0,0.0,,correct
+shapleyiq,base,ts-execute-service500_users5_spawn_rate1,ts-execute-service,False,1,1.0,1.0,0,,,,6.0,0.0,,correct
+shapleyiq,base,ts-execute-service500_users5_spawn_rate20,ts-execute-service,False,2,0.5,1.5,0,ts-contacts-service,unrelated,1.0,7.0,0.0,0.0,unrelated
+shapleyiq,base,ts-execute-service500_users5_spawn_rate5,ts-execute-service,False,2,1.0,1.0,0,,,,11.0,0.0,,correct
+shapleyiq,base,ts-food-map-service1000_users5_spawn_rate5,ts-food-map-service,False,2,0.5,1.5,0,ts-food-service,direct caller,1.0,18.0,0.0,9.0,upstream (caller)
+shapleyiq,base,ts-food-map-service100_users1_spawn_rate1,ts-food-map-service,False,3,0.3333333333333333,7.666666666666667,0,ts-ticketinfo-service,unrelated,0.5,67.0,0.0,0.0,unrelated
+shapleyiq,base,ts-food-map-service100_users1_spawn_rate5,ts-food-map-service,False,2,1.0,1.0,0,,,,69.0,0.0,,correct
+shapleyiq,base,ts-food-map-service100_users5_spawn_rate5,ts-food-map-service,False,2,0.0,3.0,0,ts-contacts-service,unrelated,0.5,24.0,0.0,0.0,unrelated
+shapleyiq,base,ts-food-map-service200_users10_spawn_rate5,ts-food-map-service,False,2,0.0,2.5,0,ts-preserve-service,unrelated,0.5,28.0,0.0,0.0,unrelated
+shapleyiq,base,ts-food-map-service200_users1_spawn_rate1,ts-food-map-service,False,3,0.3333333333333333,3.0,0,ts-food-service,direct caller,0.5,60.0,0.0,30.0,upstream (caller)
+shapleyiq,base,ts-food-map-service200_users1_spawn_rate5,ts-food-map-service,False,2,0.5,2.0,0,ts-food-service,direct caller,1.0,55.0,0.0,28.0,upstream (caller)
+shapleyiq,base,ts-food-map-service500_users1_spawn_rate1,ts-food-map-service,False,1,1.0,1.0,0,,,,36.0,0.0,,correct
+shapleyiq,base,ts-food-map-service500_users20_spawn_rate5,ts-food-map-service,False,2,1.0,1.0,0,,,,27.0,0.0,,correct
+shapleyiq,base,ts-food-map-service500_users50_spawn_rate10,ts-food-map-service,False,1,0.0,2.0,0,ts-food-service,direct caller,1.0,25.0,0.0,13.0,upstream (caller)
+shapleyiq,base,ts-food-map-service500_users5_spawn_rate10,ts-food-map-service,False,2,0.5,2.0,0,ts-travel-service,sibling,1.0,20.0,0.0,0.0,sibling
+shapleyiq,base,ts-food-map-service500_users5_spawn_rate20,ts-food-map-service,False,2,0.0,2.0,0,ts-food-service,direct caller,1.0,20.0,0.0,10.0,upstream (caller)
+shapleyiq,base,ts-food-service200_users10_spawn_rate5,ts-food-service,False,2,1.0,1.0,0,,,,17.0,0.0,,correct
+shapleyiq,base,ts-food-service500_users10_spawn_rate5,ts-food-service,False,1,1.0,1.0,0,,,,10.0,0.0,,correct
+shapleyiq,base,ts-food-service500_users5_spawn_rate1,ts-food-service,False,1,1.0,1.0,0,,,,7.0,0.0,,correct
+shapleyiq,base,ts-food-service500_users5_spawn_rate10,ts-food-service,False,2,1.0,1.0,0,,,,7.0,0.0,,correct
+shapleyiq,base,ts-inside-payment-service100_users5_spawn_rate5,ts-inside-payment-service,False,2,0.5,3.0,0,ts-travel-service,unrelated,1.0,10.0,0.0,0.0,unrelated
+shapleyiq,base,ts-inside-payment-service200_users10_spawn_rate5,ts-inside-payment-service,False,2,0.5,2.0,0,ts-travel2-service,unrelated,1.0,17.0,0.0,0.0,unrelated
+shapleyiq,base,ts-inside-payment-service200_users5_spawn_rate5,ts-inside-payment-service,False,2,1.0,1.0,0,,,,17.0,0.0,,correct
+shapleyiq,base,ts-inside-payment-service500_users20_spawn_rate5,ts-inside-payment-service,False,1,1.0,1.0,0,,,,19.0,0.0,,correct
+shapleyiq,base,ts-inside-payment-service500_users5_spawn_rate10,ts-inside-payment-service,False,2,1.0,1.0,0,,,,9.0,0.0,,correct
+shapleyiq,base,ts-order-other-service100_users5_spawn_rate5,ts-order-other-service,False,2,0.0,8.5,0,ts-preserve-service,ancestor,0.5,37.0,0.0,37.0,upstream (caller)
+shapleyiq,base,ts-order-other-service200_users10_spawn_rate5,ts-order-other-service,False,2,0.5,9.0,0,ts-order-service,sibling,1.0,52.0,0.0,2.0,sibling
+shapleyiq,base,ts-order-other-service200_users5_spawn_rate5,ts-order-other-service,False,2,1.0,1.0,0,,,,37.0,0.0,,correct
+shapleyiq,base,ts-order-other-service500_users1_spawn_rate5,ts-order-other-service,False,2,0.5,2.0,0,ts-security-service,direct caller,1.0,21.0,0.0,21.0,upstream (caller)
+shapleyiq,base,ts-order-other-service500_users20_spawn_rate5,ts-order-other-service,False,1,1.0,1.0,0,,,,34.0,0.0,,correct
+shapleyiq,base,ts-order-other-service500_users5_spawn_rate10,ts-order-other-service,False,2,0.5,5.0,0,ts-preserve-service,ancestor,1.0,26.0,0.0,26.0,upstream (caller)
+shapleyiq,base,ts-order-service100_users5_spawn_rate5,ts-order-service,False,2,0.5,3.0,0,ts-preserve-service,ancestor,1.0,110.0,0.5,39.0,upstream (caller)
+shapleyiq,base,ts-order-service200_users10_spawn_rate5,ts-order-service,False,2,1.0,1.0,0,,,,135.0,3.0,,correct
+shapleyiq,base,ts-order-service500_users50_spawn_rate10,ts-order-service,False,1,0.0,4.0,0,ts-preserve-service,ancestor,1.0,22.0,0.0,7.0,upstream (caller)
+shapleyiq,base,ts-order-service500_users5_spawn_rate1,ts-order-service,False,2,0.5,2.5,0,ts-security-service,direct caller,1.0,53.0,0.0,24.0,upstream (caller)
+shapleyiq,base,ts-order-service500_users5_spawn_rate5,ts-order-service,False,2,0.5,1.5,0,ts-security-service,direct caller,1.0,75.0,0.5,32.0,upstream (caller)
+shapleyiq,base,ts-preserve-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-preserve-service|ts-ticketinfo-service,True,1,0.0,11.5,0,ts-travel2-service,unrelated,1.0,36.0,0.0,0.0,unrelated
+shapleyiq,base,ts-preserve-service200_users10_spawn_rate5,ts-preserve-service,False,4,0.25,9.0,0,ts-basic-service,descendant,0.3333333333333333,75.0,0.5,109.0,downstream (callee)
+shapleyiq,base,ts-preserve-service200_users1_spawn_rate1,ts-preserve-service,False,2,0.5,9.0,0,ts-travel-service,direct callee,1.0,28.0,0.0,1.0,downstream (callee)
+shapleyiq,base,ts-preserve-service500_users10_spawn_rate5,ts-preserve-service,False,1,1.0,1.0,0,,,,29.0,0.0,,correct
+shapleyiq,base,ts-preserve-service500_users20_spawn_rate5,ts-preserve-service,False,1,1.0,1.0,0,,,,34.0,0.0,,correct
+shapleyiq,base,ts-preserve-service500_users50_spawn_rate10,ts-preserve-service,False,1,0.0,15.0,0,ts-consign-price-service,unrelated,1.0,33.0,0.0,0.0,unrelated
+shapleyiq,base,ts-preserve-service500_users5_spawn_rate1,ts-preserve-service,False,2,0.5,9.0,0,ts-food-service,unrelated,1.0,18.0,0.0,0.0,unrelated
+shapleyiq,base,ts-preserve-service500_users5_spawn_rate10,ts-preserve-service,False,2,0.5,2.0,0,ts-food-service,unrelated,1.0,19.0,0.0,0.0,unrelated
+shapleyiq,base,ts-route-service100_users5_spawn_rate5,ts-route-service,False,3,0.6666666666666666,6.333333333333333,0,ts-travel-service,direct caller,1.0,514.0,0.0,97.0,upstream (caller)
+shapleyiq,base,ts-route-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-route-service|ts-ticketinfo-service,True,1,0.5,2.0,0,ts-route-service,root,1.0,191.0,0.0,117.0,multiple roots (only one on top)
+shapleyiq,base,ts-route-service200_ts-travel-service200_users5_spawn_rate5,ts-route-service|ts-travel-service,True,2,0.25,2.0,0,ts-security-service,unrelated,0.5,84.0,0.0,0.0,unrelated
+shapleyiq,base,ts-route-service200_users1_spawn_rate1,ts-route-service,False,2,1.0,1.0,0,,,,130.0,0.0,,correct
+shapleyiq,base,ts-route-service500_users10_spawn_rate5,ts-route-service,False,2,0.5,5.0,0,ts-travel2-service,direct caller,1.0,182.0,1.0,17.0,upstream (caller)
+shapleyiq,base,ts-route-service500_users20_spawn_rate5,ts-route-service,False,2,1.0,1.0,0,,,,312.0,0.0,,correct
+shapleyiq,base,ts-route-service500_users5_spawn_rate1,ts-route-service,False,2,0.5,2.0,0,ts-travel-service,direct caller,1.0,122.0,0.0,33.0,upstream (caller)
+shapleyiq,base,ts-route-service500_users5_spawn_rate5,ts-route-service,False,2,0.5,8.5,0,ts-travel-service,direct caller,1.0,154.0,1.0,43.0,upstream (caller)
+shapleyiq,base,ts-security-service1000_users5_spawn_rate5,ts-security-service,False,2,0.5,1.5,0,ts-preserve-service,direct caller,1.0,15.0,0.0,15.0,upstream (caller)
+shapleyiq,base,ts-security-service100_users5_spawn_rate5,ts-security-service,False,3,0.6666666666666666,6.333333333333333,0,ts-travel-service,sibling,1.0,36.0,0.0,3.0,sibling
+shapleyiq,base,ts-security-service200_users10_spawn_rate5,ts-security-service,False,2,0.5,8.0,0,ts-route-service,unrelated,1.0,49.0,0.0,0.0,unrelated
+shapleyiq,base,ts-security-service500_users20_spawn_rate5,ts-security-service,False,2,0.5,1.5,0,ts-preserve-service,direct caller,1.0,36.0,0.0,36.0,upstream (caller)
+shapleyiq,base,ts-security-service500_users5_spawn_rate10,ts-security-service,False,2,0.5,1.5,0,ts-preserve-service,direct caller,1.0,17.0,0.0,17.0,upstream (caller)
+shapleyiq,base,ts-station-service100_users5_spawn_rate5,ts-station-service,False,2,0.5,2.0,0,ts-travel-service,ancestor,1.0,371.0,1.0,92.0,upstream (caller)
+shapleyiq,base,ts-station-service200_ts-basic-service200_users5_spawn_rate5,ts-station-service|ts-basic-service,True,3,0.16666666666666666,6.666666666666667,0,ts-station-service,root,0.3333333333333333,178.0,0.0,89.0,unrelated
+shapleyiq,base,ts-station-service200_ts-preserve-service200_users5_spawn_rate5,ts-station-service|ts-preserve-service,True,1,0.0,3.5,0,ts-basic-service,direct caller,1.0,33.0,0.0,22.0,upstream (caller)
+shapleyiq,base,ts-station-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-station-service|ts-ticketinfo-service,True,1,0.5,2.0,0,ts-ticketinfo-service,ancestor,1.0,170.0,0.0,85.0,multiple roots (only one on top)
+shapleyiq,base,ts-station-service200_ts-travel2-service200_users5_spawn_rate5,ts-station-service|ts-travel2-service,True,1,0.5,8.0,0,ts-travel2-service,ancestor,1.0,38.0,0.0,13.0,multiple roots (only one on top)
+shapleyiq,base,ts-station-service200_users10_spawn_rate5,ts-station-service,False,1,1.0,1.0,0,,,,355.0,1.5,,correct
+shapleyiq,base,ts-station-service200_users1_spawn_rate1,ts-station-service,False,3,0.3333333333333333,7.666666666666667,0,ts-travel2-service,ancestor,0.5,104.0,0.0,14.0,upstream (caller)
+shapleyiq,base,ts-station-service200_users5_spawn_rate5,ts-station-service,False,2,1.0,1.0,0,,,,318.0,0.5,,correct
+shapleyiq,base,ts-station-service500_users1_spawn_rate1,ts-station-service,False,2,0.5,2.0,0,ts-travel2-service,ancestor,1.0,70.0,0.0,9.0,upstream (caller)
+shapleyiq,base,ts-station-service500_users20_spawn_rate5,ts-station-service,False,2,0.5,8.0,0,ts-basic-service,direct caller,1.0,317.0,2.0,268.0,upstream (caller)
+shapleyiq,base,ts-station-service500_users5_spawn_rate1,ts-station-service,False,1,1.0,1.0,0,,,,131.0,0.5,,correct
+shapleyiq,base,ts-ticketinfo-service100_users5_spawn_rate1,ts-ticketinfo-service,False,2,0.5,7.0,0,ts-consign-price-service,unrelated,1.0,336.0,0.0,0.0,unrelated
+shapleyiq,base,ts-ticketinfo-service100_users5_spawn_rate5,ts-ticketinfo-service,False,3,0.0,16.0,0,ts-preserve-service,ancestor,0.3333333333333333,392.0,0.0,31.0,upstream (caller)
+shapleyiq,base,ts-ticketinfo-service200_ts-travel2-service200_users5_spawn_rate5,ts-ticketinfo-service|ts-travel2-service,True,1,0.5,1.5,0,ts-travel2-service,direct caller,1.0,38.0,0.0,13.0,multiple roots (only one on top)
+shapleyiq,base,ts-ticketinfo-service200_users10_spawn_rate1,ts-ticketinfo-service,False,3,0.0,11.0,0,ts-travel2-service,direct caller,0.3333333333333333,387.0,0.5,81.0,upstream (caller)
+shapleyiq,base,ts-ticketinfo-service200_users5_spawn_rate1,ts-ticketinfo-service,False,3,0.3333333333333333,6.666666666666667,0,ts-travel2-service,direct caller,0.5,225.0,1.0,44.0,upstream (caller)
+shapleyiq,base,ts-ticketinfo-service500_users10_spawn_rate1,ts-ticketinfo-service,False,1,1.0,1.0,0,,,,212.0,0.5,,correct
+shapleyiq,base,ts-ticketinfo-service500_users10_spawn_rate5,ts-ticketinfo-service,False,2,0.0,9.0,0,ts-food-service,ancestor,0.5,212.0,1.0,0.0,upstream (caller)
+shapleyiq,base,ts-ticketinfo-service500_users1_spawn_rate1,ts-ticketinfo-service,False,1,1.0,1.0,0,,,,48.0,0.0,,correct
+shapleyiq,base,ts-ticketinfo-service500_users1_spawn_rate5,ts-ticketinfo-service,False,2,0.0,7.0,0,ts-travel2-service,direct caller,0.5,44.0,0.0,7.0,upstream (caller)
+shapleyiq,base,ts-ticketinfo-service500_users50_spawn_rate10,ts-ticketinfo-service,False,2,0.5,6.5,0,ts-consign-price-service,unrelated,1.0,311.0,0.5,0.0,unrelated
+shapleyiq,base,ts-ticketinfo-service500_users5_spawn_rate1,ts-ticketinfo-service,False,1,1.0,1.0,0,,,,119.0,0.0,,correct
+shapleyiq,base,ts-ticketinfo-service500_users5_spawn_rate10,ts-ticketinfo-service,False,2,0.5,2.5,0,ts-security-service,unrelated,1.0,118.0,0.0,0.0,unrelated
+shapleyiq,base,ts-travel-service100_users10_spawn_rate1,ts-travel-service,False,3,0.6666666666666666,6.333333333333333,0,ts-ticketinfo-service,direct callee,1.0,154.0,0.5,11.0,downstream (callee)
+shapleyiq,base,ts-travel-service100_users1_spawn_rate1,ts-travel-service,False,3,0.6666666666666666,6.333333333333333,0,ts-consign-price-service,unrelated,1.0,44.0,0.0,0.0,unrelated
+shapleyiq,base,ts-travel-service100_users5_spawn_rate1,ts-travel-service,False,2,1.0,1.0,0,,,,84.0,1.0,,correct
+shapleyiq,base,ts-travel-service200_ts-preserve-service200_users5_spawn_rate5,ts-travel-service|ts-preserve-service,True,1,0.5,1.5,0,ts-preserve-service,direct caller,1.0,25.0,0.0,13.0,multiple roots (only one on top)
+shapleyiq,base,ts-travel-service200_users10_spawn_rate5,ts-travel-service,False,4,0.25,8.75,0,ts-order-service,unrelated,0.3333333333333333,63.0,0.0,5.0,unrelated
+shapleyiq,base,ts-travel-service200_users5_spawn_rate5,ts-travel-service,False,3,1.0,1.0,0,,,,69.0,0.0,,correct
+shapleyiq,base,ts-travel-service500_users5_spawn_rate1,ts-travel-service,False,2,1.0,1.0,0,,,,32.0,0.0,,correct
+shapleyiq,base,ts-travel-service500_users5_spawn_rate10,ts-travel-service,False,1,1.0,1.0,0,,,,31.0,0.0,,correct
+shapleyiq,base,ts-travel2-service100_users10_spawn_rate1,ts-travel2-service,False,3,0.6666666666666666,6.333333333333333,0,ts-ticketinfo-service,direct callee,1.0,103.0,0.0,9.0,downstream (callee)
+shapleyiq,base,ts-travel2-service100_users10_spawn_rate5,ts-travel2-service,False,2,1.0,1.0,0,,,,112.0,0.0,,correct
+shapleyiq,base,ts-travel2-service100_users1_spawn_rate1,ts-travel2-service,False,2,0.5,9.0,0,ts-consign-price-service,unrelated,1.0,24.0,0.0,0.0,unrelated
+shapleyiq,base,ts-travel2-service100_users1_spawn_rate5,ts-travel2-service,False,1,1.0,1.0,0,,,,22.0,0.0,,correct
+shapleyiq,base,ts-travel2-service200_ts-route-service200_users5_spawn_rate5,ts-travel2-service|ts-route-service,True,1,0.5,1.5,0,ts-travel2-service,root,1.0,57.0,0.0,11.0,multiple roots (only one on top)
+shapleyiq,base,ts-travel2-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-travel2-service|ts-ticketinfo-service,True,3,0.16666666666666666,8.833333333333334,0,ts-contacts-service,unrelated,0.3333333333333333,43.0,0.0,0.0,unrelated
+shapleyiq,base,ts-travel2-service200_users1_spawn_rate1,ts-travel2-service,False,2,1.0,1.0,0,,,,18.0,0.0,,correct
+shapleyiq,base,ts-travel2-service200_users5_spawn_rate1,ts-travel2-service,False,2,0.5,8.5,0,ts-travel-service,unrelated,1.0,29.0,0.0,0.0,unrelated
+shapleyiq,base,ts-travel2-service200_users5_spawn_rate5,ts-travel2-service,False,3,1.0,1.0,0,,,,39.0,0.0,,correct
+shapleyiq,base,ts-travel2-service500_users10_spawn_rate1,ts-travel2-service,False,2,1.0,1.0,0,,,,28.0,0.0,,correct
+shapleyiq,base,ts-travel2-service500_users1_spawn_rate1,ts-travel2-service,False,2,1.0,1.0,0,,,,13.0,0.0,,correct
+shapleyiq,base,ts-travel2-service500_users5_spawn_rate20,ts-travel2-service,False,1,1.0,1.0,0,,,,13.0,0.0,,correct
+shapleyiq,base,ts-travel2-service500_users5_spawn_rate5,ts-travel2-service,False,2,1.0,1.0,0,,,,16.0,0.0,,correct
+shapleyiq,base,20220415/ts-contacts-service200_ts-security-service200_users5_spawn_rate5,ts-contacts-service|ts-security-service,True,2,0.25,5.75,0,ts-preserve-service,direct caller,0.5,38.0,0.0,19.0,upstream (caller)
+shapleyiq,base,20220415/ts-order-service200_ts-preserve-service200_users5_spawn_rate5,ts-order-service|ts-preserve-service,True,2,0.5,4.5,0,ts-order-service,root,0.5,70.0,0.0,35.0,multiple roots (only one on top)
+shapleyiq,base,20220415/ts-order-service200_ts-station-service200_users5_spawn_rate5,ts-order-service|ts-station-service,True,2,0.5,1.5,0,ts-station-service,direct callee,0.5,104.0,0.0,61.0,multiple roots (only one on top)
+shapleyiq,base,20220415/ts-preserve-service200_ts-station-service200_users5_spawn_rate5,ts-preserve-service|ts-station-service,True,2,0.25,8.25,0,ts-ticketinfo-service,descendant,0.5,69.0,0.0,45.0,downstream (callee)
+shapleyiq,base,20220415/ts-station-service200_ts-route-service200_users5_spawn_rate5,ts-station-service|ts-route-service,True,2,0.25,8.0,0,ts-route-service,unrelated,0.5,292.0,1.0,184.0,unrelated
+shapleyiq,base,20220415/ts-station-service200_ts-travel-service200_users5_spawn_rate5,ts-station-service|ts-travel-service,True,2,0.25,8.75,0,ts-travel-service,ancestor,0.5,188.0,0.0,63.0,upstream (caller)
+shapleyiq,base,20220415/ts-travel-service200_ts-route-service200_users5_spawn_rate5,ts-travel-service|ts-route-service,True,3,0.5,2.5,0,ts-travel-service,root,1.0,187.0,0.0,53.0,multiple roots (only one on top)
+shapleyiq,base,20220415/ts-travel-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-travel-service|ts-ticketinfo-service,True,3,0.3333333333333333,4.0,0,ts-travel2-service,unrelated,0.3333333333333333,174.0,0.0,0.0,unrelated
+shapleyiq,frozen,ts-basic-service1000_users5_spawn_rate5,ts-basic-service,False,15,0.9333333333333333,2.1333333333333333,1,,abstention,,89.0,1.0,,unrelated
+shapleyiq,frozen,ts-basic-service200_ts-station-service200_users5_spawn_rate5,ts-basic-service|ts-station-service,True,7,0.5,1.5,0,ts-station-service,direct callee,1.0,162.0,0.0,80.0,multiple roots (only one on top)
+shapleyiq,frozen,ts-basic-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-basic-service|ts-ticketinfo-service,True,23,0.30434782608695654,7.956521739130435,9,ts-basic-service,root,1.0,191.0,0.0,95.0,unrelated
+shapleyiq,frozen,ts-basic-service500_users20_spawn_rate5,ts-basic-service,False,11,0.7272727272727273,1.2727272727272727,0,ts-ticketinfo-service,direct caller,1.0,256.0,0.5,261.0,upstream (caller)
+shapleyiq,frozen,ts-basic-service500_users50_spawn_rate10,ts-basic-service,False,11,1.0,1.0,0,,,,310.0,0.5,,correct
+shapleyiq,frozen,ts-basic-service500_users5_spawn_rate10,ts-basic-service,False,11,0.7272727272727273,1.3636363636363635,0,ts-ticketinfo-service,direct caller,1.0,112.0,0.5,113.0,upstream (caller)
+shapleyiq,frozen,ts-basic-service500_users5_spawn_rate20,ts-basic-service,False,11,1.0,1.0,0,,,,117.0,0.0,,correct
+shapleyiq,frozen,ts-consign-price-service1000_users5_spawn_rate5,ts-consign-price-service,False,12,0.5,1.5,0,ts-consign-price-service,root,1.0,12.0,0.0,12.0,unrelated
+shapleyiq,frozen,ts-consign-price-service100_users10_spawn_rate1,ts-consign-price-service,False,9,0.5,1.5,0,ts-consign-price-service,root,1.0,12.0,0.0,12.0,unrelated
+shapleyiq,frozen,ts-consign-price-service100_users10_spawn_rate10,ts-consign-price-service,False,14,0.5,1.5,0,ts-consign-price-service,root,1.0,17.0,0.0,17.0,unrelated
+shapleyiq,frozen,ts-consign-price-service100_users5_spawn_rate10,ts-consign-price-service,False,13,0.46153846153846156,1.5384615384615385,0,ts-consign-price-service,root,0.9230769230769231,15.0,0.0,15.0,unrelated
+shapleyiq,frozen,ts-consign-price-service100_users5_spawn_rate5,ts-consign-price-service,False,14,0.5,1.5,0,ts-consign-price-service,root,1.0,16.0,0.0,16.0,unrelated
+shapleyiq,frozen,ts-consign-price-service200_users5_spawn_rate1,ts-consign-price-service,False,10,0.5,1.5,0,ts-consign-price-service,root,1.0,12.0,0.0,12.0,unrelated
+shapleyiq,frozen,ts-consign-price-service200_users5_spawn_rate5,ts-consign-price-service,False,13,0.5,1.5,0,ts-consign-price-service,root,1.0,17.0,0.0,17.0,unrelated
+shapleyiq,frozen,ts-consign-price-service500_users20_spawn_rate5,ts-consign-price-service,False,9,0.5,1.5,0,ts-consign-price-service,root,1.0,9.0,0.0,9.0,unrelated
+shapleyiq,frozen,ts-consign-price-service500_users50_spawn_rate10,ts-consign-price-service,False,8,0.5,1.5,0,ts-consign-price-service,root,1.0,8.0,0.0,8.0,unrelated
+shapleyiq,frozen,ts-consign-price-service500_users5_spawn_rate20,ts-consign-price-service,False,9,0.5,1.5,0,ts-consign-price-service,root,1.0,10.0,0.0,10.0,unrelated
+shapleyiq,frozen,ts-consign-service1000_users5_spawn_rate5,ts-consign-service,False,12,1.0,1.0,0,,,,10.0,0.0,,correct
+shapleyiq,frozen,ts-consign-service200_users10_spawn_rate5,ts-consign-service,False,13,1.0,1.0,0,,,,31.0,0.0,,correct
+shapleyiq,frozen,ts-consign-service500_users20_spawn_rate5,ts-consign-service,False,10,1.0,1.0,0,,,,15.0,0.0,,correct
+shapleyiq,frozen,ts-consign-service500_users5_spawn_rate1,ts-consign-service,False,10,1.0,1.0,0,,,,12.0,0.0,,correct
+shapleyiq,frozen,ts-consign-service500_users5_spawn_rate20,ts-consign-service,False,10,1.0,1.0,0,,,,13.0,0.0,,correct
+shapleyiq,frozen,ts-contacts-service100_users5_spawn_rate5,ts-contacts-service,False,14,1.0,1.0,0,,,,61.0,0.0,,correct
+shapleyiq,frozen,ts-contacts-service200_users10_spawn_rate10,ts-contacts-service,False,14,1.0,1.0,0,,,,70.0,0.0,,correct
+shapleyiq,frozen,ts-contacts-service200_users10_spawn_rate50,ts-contacts-service,False,13,1.0,1.0,0,,,,72.0,0.0,,correct
+shapleyiq,frozen,ts-contacts-service500_users20_spawn_rate5,ts-contacts-service,False,10,1.0,1.0,0,,,,62.0,0.0,,correct
+shapleyiq,frozen,ts-contacts-service500_users50_spawn_rate10,ts-contacts-service,False,13,0.9230769230769231,1.0769230769230769,0,ts-route-service,unrelated,1.0,38.0,0.0,0.0,unrelated
+shapleyiq,frozen,ts-contacts-service500_users5_spawn_rate1,ts-contacts-service,False,10,1.0,1.0,0,,,,36.0,0.0,,correct
+shapleyiq,frozen,ts-contacts-service500_users5_spawn_rate5,ts-contacts-service,False,13,1.0,1.0,0,,,,46.0,0.0,,correct
+shapleyiq,frozen,ts-execute-service1000_users5_spawn_rate5,ts-execute-service,False,14,1.0,1.0,0,,,,9.0,0.0,,correct
+shapleyiq,frozen,ts-execute-service100_users10_spawn_rate1,ts-execute-service,False,10,1.0,1.0,0,,,,12.0,0.0,,correct
+shapleyiq,frozen,ts-execute-service100_users5_spawn_rate1,ts-execute-service,False,10,1.0,1.0,0,,,,13.0,0.0,,correct
+shapleyiq,frozen,ts-execute-service500_users10_spawn_rate5,ts-execute-service,False,9,1.0,1.0,0,,,,9.0,0.0,,correct
+shapleyiq,frozen,ts-execute-service500_users20_spawn_rate5,ts-execute-service,False,10,1.0,1.0,0,,,,11.0,0.0,,correct
+shapleyiq,frozen,ts-execute-service500_users50_spawn_rate10,ts-execute-service,False,9,1.0,1.0,0,,,,10.0,0.0,,correct
+shapleyiq,frozen,ts-execute-service500_users5_spawn_rate1,ts-execute-service,False,8,1.0,1.0,0,,,,6.0,0.0,,correct
+shapleyiq,frozen,ts-execute-service500_users5_spawn_rate20,ts-execute-service,False,9,1.0,1.0,0,,,,7.0,0.0,,correct
+shapleyiq,frozen,ts-execute-service500_users5_spawn_rate5,ts-execute-service,False,14,1.0,1.0,0,,,,11.0,0.0,,correct
+shapleyiq,frozen,ts-food-map-service1000_users5_spawn_rate5,ts-food-map-service,False,13,1.0,1.0,0,,,,18.0,0.0,,correct
+shapleyiq,frozen,ts-food-map-service100_users1_spawn_rate1,ts-food-map-service,False,18,0.7361111111111112,4.861111111111111,4,ts-basic-service,unrelated,1.0,67.0,0.0,0.0,unrelated
+shapleyiq,frozen,ts-food-map-service100_users1_spawn_rate5,ts-food-map-service,False,15,0.9333333333333333,2.1333333333333333,1,,abstention,,69.0,0.0,,unrelated
+shapleyiq,frozen,ts-food-map-service100_users5_spawn_rate5,ts-food-map-service,False,13,1.0,1.0,0,,,,24.0,0.0,,correct
+shapleyiq,frozen,ts-food-map-service200_users10_spawn_rate5,ts-food-map-service,False,13,0.9230769230769231,1.0769230769230769,0,ts-food-map-service,root,1.0,28.0,0.0,28.0,unrelated
+shapleyiq,frozen,ts-food-map-service200_users1_spawn_rate1,ts-food-map-service,False,14,1.0,1.0,0,,,,60.0,0.0,,correct
+shapleyiq,frozen,ts-food-map-service200_users1_spawn_rate5,ts-food-map-service,False,10,1.0,1.0,0,,,,55.0,0.0,,correct
+shapleyiq,frozen,ts-food-map-service500_users1_spawn_rate1,ts-food-map-service,False,10,1.0,1.0,0,,,,36.0,0.0,,correct
+shapleyiq,frozen,ts-food-map-service500_users20_spawn_rate5,ts-food-map-service,False,11,1.0,1.0,0,,,,27.0,0.0,,correct
+shapleyiq,frozen,ts-food-map-service500_users50_spawn_rate10,ts-food-map-service,False,10,1.0,1.0,0,,,,25.0,0.0,,correct
+shapleyiq,frozen,ts-food-map-service500_users5_spawn_rate10,ts-food-map-service,False,9,1.0,1.0,0,,,,20.0,0.0,,correct
+shapleyiq,frozen,ts-food-map-service500_users5_spawn_rate20,ts-food-map-service,False,11,0.922077922077922,1.2727272727272727,0,ts-basic-service,unrelated,1.0,20.0,0.0,0.0,unrelated
+shapleyiq,frozen,ts-food-service200_users10_spawn_rate5,ts-food-service,False,14,1.0,1.0,0,,,,17.0,0.0,,correct
+shapleyiq,frozen,ts-food-service500_users10_spawn_rate5,ts-food-service,False,9,0.6666666666666666,1.5555555555555556,0,ts-station-service,direct callee,0.5,10.0,0.0,2.0,downstream (callee)
+shapleyiq,frozen,ts-food-service500_users5_spawn_rate1,ts-food-service,False,10,1.0,1.0,0,,,,7.0,0.0,,correct
+shapleyiq,frozen,ts-food-service500_users5_spawn_rate10,ts-food-service,False,10,1.0,1.0,0,,,,7.0,0.0,,correct
+shapleyiq,frozen,ts-inside-payment-service100_users5_spawn_rate5,ts-inside-payment-service,False,12,1.0,1.0,0,,,,10.0,0.0,,correct
+shapleyiq,frozen,ts-inside-payment-service200_users10_spawn_rate5,ts-inside-payment-service,False,13,1.0,1.0,0,,,,17.0,0.0,,correct
+shapleyiq,frozen,ts-inside-payment-service200_users5_spawn_rate5,ts-inside-payment-service,False,14,1.0,1.0,0,,,,17.0,0.0,,correct
+shapleyiq,frozen,ts-inside-payment-service500_users20_spawn_rate5,ts-inside-payment-service,False,10,1.0,1.0,0,,,,19.0,0.0,,correct
+shapleyiq,frozen,ts-inside-payment-service500_users5_spawn_rate10,ts-inside-payment-service,False,10,1.0,1.0,0,,,,9.0,0.0,,correct
+shapleyiq,frozen,ts-order-other-service100_users5_spawn_rate5,ts-order-other-service,False,14,1.0,1.0,0,,,,37.0,0.0,,correct
+shapleyiq,frozen,ts-order-other-service200_users10_spawn_rate5,ts-order-other-service,False,13,0.07692307692307693,1.9230769230769231,0,ts-security-service,direct caller,0.8461538461538461,52.0,0.0,52.0,upstream (caller)
+shapleyiq,frozen,ts-order-other-service200_users5_spawn_rate5,ts-order-other-service,False,14,1.0,1.0,0,,,,37.0,0.0,,correct
+shapleyiq,frozen,ts-order-other-service500_users1_spawn_rate5,ts-order-other-service,False,10,0.5,1.5,0,ts-order-other-service,root,1.0,21.0,0.0,21.0,unrelated
+shapleyiq,frozen,ts-order-other-service500_users20_spawn_rate5,ts-order-other-service,False,11,0.7272727272727273,1.2727272727272727,0,ts-order-other-service,root,1.0,34.0,0.0,34.0,unrelated
+shapleyiq,frozen,ts-order-other-service500_users5_spawn_rate10,ts-order-other-service,False,11,1.0,1.0,0,,,,26.0,0.0,,correct
+shapleyiq,frozen,ts-order-service100_users5_spawn_rate5,ts-order-service,False,14,1.0,1.0,0,,,,110.0,1.0,,correct
+shapleyiq,frozen,ts-order-service200_users10_spawn_rate5,ts-order-service,False,14,1.0,1.0,0,,,,135.0,3.0,,correct
+shapleyiq,frozen,ts-order-service500_users50_spawn_rate10,ts-order-service,False,6,1.0,1.0,0,,,,22.0,0.0,,correct
+shapleyiq,frozen,ts-order-service500_users5_spawn_rate1,ts-order-service,False,10,1.0,1.0,0,,,,53.0,0.0,,correct
+shapleyiq,frozen,ts-order-service500_users5_spawn_rate5,ts-order-service,False,14,1.0,1.0,0,,,,75.0,1.0,,correct
+shapleyiq,frozen,ts-preserve-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-preserve-service|ts-ticketinfo-service,True,6,0.5,2.0416666666666665,0,ts-ticketinfo-service,descendant,1.0,36.0,0.0,24.0,multiple roots (only one on top)
+shapleyiq,frozen,ts-preserve-service200_users10_spawn_rate5,ts-preserve-service,False,24,0.020833333333333332,10.270833333333334,10,ts-station-service,descendant,0.7857142857142857,75.0,0.5,89.0,downstream (callee)
+shapleyiq,frozen,ts-preserve-service200_users1_spawn_rate1,ts-preserve-service,False,14,1.0,1.0,0,,,,28.0,0.0,,correct
+shapleyiq,frozen,ts-preserve-service500_users10_spawn_rate5,ts-preserve-service,False,10,0.65,1.65,0,ts-food-map-service,unrelated,1.0,29.0,0.0,0.0,unrelated
+shapleyiq,frozen,ts-preserve-service500_users20_spawn_rate5,ts-preserve-service,False,11,0.8181818181818182,1.3636363636363635,0,ts-basic-service,descendant,1.0,34.0,0.0,2.0,downstream (callee)
+shapleyiq,frozen,ts-preserve-service500_users50_spawn_rate10,ts-preserve-service,False,11,0.9090909090909091,1.1818181818181819,0,ts-basic-service,descendant,1.0,33.0,0.0,3.0,downstream (callee)
+shapleyiq,frozen,ts-preserve-service500_users5_spawn_rate1,ts-preserve-service,False,10,1.0,1.0,0,,,,18.0,0.0,,correct
+shapleyiq,frozen,ts-preserve-service500_users5_spawn_rate10,ts-preserve-service,False,11,0.9393939393939393,1.0909090909090908,0,ts-order-other-service,descendant,1.0,19.0,0.0,0.0,downstream (callee)
+shapleyiq,frozen,ts-route-service100_users5_spawn_rate5,ts-route-service,False,20,0.6058823529411764,6.9,6,ts-basic-service,unrelated,1.0,514.0,0.0,2.0,unrelated
+shapleyiq,frozen,ts-route-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-route-service|ts-ticketinfo-service,True,7,0.5,1.5,0,ts-route-service,root,1.0,191.0,0.0,117.0,multiple roots (only one on top)
+shapleyiq,frozen,ts-route-service200_ts-travel-service200_users5_spawn_rate5,ts-route-service|ts-travel-service,True,9,0.5,1.9166666666666667,0,ts-route-service,root,1.0,84.0,0.0,60.0,multiple roots (only one on top)
+shapleyiq,frozen,ts-route-service200_users1_spawn_rate1,ts-route-service,False,14,1.0,1.0,0,,,,130.0,0.0,,correct
+shapleyiq,frozen,ts-route-service500_users10_spawn_rate5,ts-route-service,False,9,1.0,1.0,0,,,,182.0,1.0,,correct
+shapleyiq,frozen,ts-route-service500_users20_spawn_rate5,ts-route-service,False,11,1.0,1.0,0,,,,312.0,0.5,,correct
+shapleyiq,frozen,ts-route-service500_users5_spawn_rate1,ts-route-service,False,12,1.0,1.0,0,,,,122.0,1.0,,correct
+shapleyiq,frozen,ts-route-service500_users5_spawn_rate5,ts-route-service,False,15,0.8888888888888888,2.2,1,ts-contacts-service,unrelated,1.0,154.0,1.0,1.0,unrelated
+shapleyiq,frozen,ts-security-service1000_users5_spawn_rate5,ts-security-service,False,15,0.44666666666666666,2.7,1,ts-preserve-service,direct caller,0.9285714285714286,15.0,0.0,15.0,upstream (caller)
+shapleyiq,frozen,ts-security-service100_users5_spawn_rate5,ts-security-service,False,14,0.9285714285714286,1.0714285714285714,0,ts-order-service,direct callee,1.0,36.0,0.0,1.0,downstream (callee)
+shapleyiq,frozen,ts-security-service200_users10_spawn_rate5,ts-security-service,False,14,0.7857142857142857,1.5,0,ts-basic-service,unrelated,1.0,49.0,0.0,0.0,unrelated
+shapleyiq,frozen,ts-security-service500_users20_spawn_rate5,ts-security-service,False,11,0.9090909090909091,1.1818181818181819,0,ts-basic-service,unrelated,1.0,36.0,0.0,0.0,unrelated
+shapleyiq,frozen,ts-security-service500_users5_spawn_rate10,ts-security-service,False,11,1.0,1.0,0,,,,17.0,0.0,,correct
+shapleyiq,frozen,ts-station-service100_users5_spawn_rate5,ts-station-service,False,14,1.0,1.0,0,,,,371.0,1.5,,correct
+shapleyiq,frozen,ts-station-service200_ts-basic-service200_users5_spawn_rate5,ts-station-service|ts-basic-service,True,15,0.4666666666666667,2.6,1,ts-station-service,root,1.0,178.0,0.0,89.0,unrelated
+shapleyiq,frozen,ts-station-service200_ts-preserve-service200_users5_spawn_rate5,ts-station-service|ts-preserve-service,True,8,0.16145833333333331,4.65625,0,ts-basic-service,direct caller,1.0,33.0,0.0,22.0,upstream (caller)
+shapleyiq,frozen,ts-station-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-station-service|ts-ticketinfo-service,True,8,0.4375,2.53125,0,ts-ticketinfo-service,ancestor,0.875,170.0,0.0,85.0,upstream (caller)
+shapleyiq,frozen,ts-station-service200_ts-travel2-service200_users5_spawn_rate5,ts-station-service|ts-travel2-service,True,7,0.16666666666666666,3.0,0,ts-basic-service,direct caller,1.0,38.0,0.0,25.0,upstream (caller)
+shapleyiq,frozen,ts-station-service200_users10_spawn_rate5,ts-station-service,False,11,0.6363636363636364,1.3636363636363635,0,ts-basic-service,direct caller,1.0,355.0,2.0,302.0,upstream (caller)
+shapleyiq,frozen,ts-station-service200_users1_spawn_rate1,ts-station-service,False,14,0.9285714285714286,1.0714285714285714,0,ts-basic-service,direct caller,1.0,104.0,0.0,82.0,upstream (caller)
+shapleyiq,frozen,ts-station-service200_users5_spawn_rate5,ts-station-service,False,14,1.0,1.0,0,,,,318.0,0.5,,correct
+shapleyiq,frozen,ts-station-service500_users1_spawn_rate1,ts-station-service,False,15,0.9,2.1666666666666665,1,ts-basic-service,direct caller,1.0,70.0,0.0,52.0,upstream (caller)
+shapleyiq,frozen,ts-station-service500_users20_spawn_rate5,ts-station-service,False,11,1.0,1.0,0,,,,317.0,2.0,,correct
+shapleyiq,frozen,ts-station-service500_users5_spawn_rate1,ts-station-service,False,11,0.2727272727272727,1.8181818181818181,0,ts-basic-service,direct caller,0.875,131.0,0.5,105.0,upstream (caller)
+shapleyiq,frozen,ts-ticketinfo-service100_users5_spawn_rate1,ts-ticketinfo-service,False,17,0.8235294117647058,4.0,3,,abstention,,336.0,0.5,,unrelated
+shapleyiq,frozen,ts-ticketinfo-service100_users5_spawn_rate5,ts-ticketinfo-service,False,18,0.7222222222222222,5.25,4,ts-route-service,sibling,1.0,392.0,0.0,3.0,sibling
+shapleyiq,frozen,ts-ticketinfo-service200_ts-travel2-service200_users5_spawn_rate5,ts-ticketinfo-service|ts-travel2-service,True,8,0.5,1.59375,0,ts-ticketinfo-service,root,1.0,38.0,0.0,25.0,multiple roots (only one on top)
+shapleyiq,frozen,ts-ticketinfo-service200_users10_spawn_rate1,ts-ticketinfo-service,False,16,0.875,3.125,2,,abstention,,387.0,1.0,,unrelated
+shapleyiq,frozen,ts-ticketinfo-service200_users5_spawn_rate1,ts-ticketinfo-service,False,20,0.7,6.1,6,,abstention,,225.0,1.5,,unrelated
+shapleyiq,frozen,ts-ticketinfo-service500_users10_spawn_rate1,ts-ticketinfo-service,False,11,1.0,1.0,0,,,,212.0,0.5,,correct
+shapleyiq,frozen,ts-ticketinfo-service500_users10_spawn_rate5,ts-ticketinfo-service,False,11,1.0,1.0,0,,,,212.0,1.0,,correct
+shapleyiq,frozen,ts-ticketinfo-service500_users1_spawn_rate1,ts-ticketinfo-service,False,11,0.9272727272727272,1.1818181818181819,0,ts-contacts-service,unrelated,1.0,48.0,0.0,0.0,unrelated
+shapleyiq,frozen,ts-ticketinfo-service500_users1_spawn_rate5,ts-ticketinfo-service,False,11,1.0,1.0,0,,,,44.0,0.0,,correct
+shapleyiq,frozen,ts-ticketinfo-service500_users50_spawn_rate10,ts-ticketinfo-service,False,11,1.0,1.0,0,,,,311.0,0.5,,correct
+shapleyiq,frozen,ts-ticketinfo-service500_users5_spawn_rate1,ts-ticketinfo-service,False,11,1.0,1.0,0,,,,119.0,0.0,,correct
+shapleyiq,frozen,ts-ticketinfo-service500_users5_spawn_rate10,ts-ticketinfo-service,False,11,1.0,1.0,0,,,,118.0,0.0,,correct
+shapleyiq,frozen,ts-travel-service100_users10_spawn_rate1,ts-travel-service,False,19,0.7368421052631579,5.473684210526316,5,,abstention,,154.0,1.0,,unrelated
+shapleyiq,frozen,ts-travel-service100_users1_spawn_rate1,ts-travel-service,False,20,0.7,6.1,6,,abstention,,44.0,0.0,,unrelated
+shapleyiq,frozen,ts-travel-service100_users5_spawn_rate1,ts-travel-service,False,17,0.7647058823529411,4.117647058823529,3,ts-ticketinfo-service,direct callee,1.0,84.0,1.0,9.0,downstream (callee)
+shapleyiq,frozen,ts-travel-service200_ts-preserve-service200_users5_spawn_rate5,ts-travel-service|ts-preserve-service,True,8,0.4375,4.09375,0,ts-travel-service,root,0.875,25.0,0.0,12.0,unrelated
+shapleyiq,frozen,ts-travel-service200_users10_spawn_rate5,ts-travel-service,False,26,0.0,9.76923076923077,12,ts-basic-service,descendant,1.0,63.0,0.0,85.0,downstream (callee)
+shapleyiq,frozen,ts-travel-service200_users5_spawn_rate5,ts-travel-service,False,23,0.3623188405797101,8.76086956521739,9,ts-security-service,sibling,0.8333333333333334,69.0,0.0,0.0,sibling
+shapleyiq,frozen,ts-travel-service500_users5_spawn_rate1,ts-travel-service,False,11,1.0,1.0,0,,,,32.0,0.0,,correct
+shapleyiq,frozen,ts-travel-service500_users5_spawn_rate10,ts-travel-service,False,12,0.9166666666666666,1.0833333333333333,0,ts-route-service,direct callee,1.0,31.0,0.0,0.0,downstream (callee)
+shapleyiq,frozen,ts-travel2-service100_users10_spawn_rate1,ts-travel2-service,False,19,0.7368421052631579,5.473684210526316,5,,abstention,,103.0,0.0,,unrelated
+shapleyiq,frozen,ts-travel2-service100_users10_spawn_rate5,ts-travel2-service,False,19,0.6842105263157895,5.631578947368421,5,ts-order-other-service,unrelated,1.0,112.0,0.0,0.0,unrelated
+shapleyiq,frozen,ts-travel2-service100_users1_spawn_rate1,ts-travel2-service,False,18,0.7777777777777778,4.777777777777778,4,,abstention,,24.0,0.0,,unrelated
+shapleyiq,frozen,ts-travel2-service100_users1_spawn_rate5,ts-travel2-service,False,10,1.0,1.0,0,,,,22.0,0.0,,correct
+shapleyiq,frozen,ts-travel2-service200_ts-route-service200_users5_spawn_rate5,ts-travel2-service|ts-route-service,True,8,0.5,1.5,0,ts-route-service,direct callee,1.0,57.0,0.0,46.0,multiple roots (only one on top)
+shapleyiq,frozen,ts-travel2-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-travel2-service|ts-ticketinfo-service,True,18,0.3888888888888889,5.166666666666667,4,ts-ticketinfo-service,direct callee,1.0,43.0,0.0,28.0,downstream (callee)
+shapleyiq,frozen,ts-travel2-service200_users1_spawn_rate1,ts-travel2-service,False,18,0.6666666666666666,4.888888888888889,4,ts-route-service,direct callee,1.0,18.0,0.0,2.0,downstream (callee)
+shapleyiq,frozen,ts-travel2-service200_users5_spawn_rate1,ts-travel2-service,False,12,1.0,1.0,0,,,,29.0,0.0,,correct
+shapleyiq,frozen,ts-travel2-service200_users5_spawn_rate5,ts-travel2-service,False,15,0.9333333333333333,2.1333333333333333,1,,abstention,,39.0,0.0,,unrelated
+shapleyiq,frozen,ts-travel2-service500_users10_spawn_rate1,ts-travel2-service,False,12,0.9583333333333334,1.0416666666666667,0,ts-station-service,descendant,1.0,28.0,0.0,0.0,downstream (callee)
+shapleyiq,frozen,ts-travel2-service500_users1_spawn_rate1,ts-travel2-service,False,12,1.0,1.0,0,,,,13.0,0.0,,correct
+shapleyiq,frozen,ts-travel2-service500_users5_spawn_rate20,ts-travel2-service,False,11,1.0,1.0,0,,,,13.0,0.0,,correct
+shapleyiq,frozen,ts-travel2-service500_users5_spawn_rate5,ts-travel2-service,False,15,0.9333333333333333,2.1333333333333333,1,,abstention,,16.0,0.0,,unrelated
+shapleyiq,frozen,20220415/ts-contacts-service200_ts-security-service200_users5_spawn_rate5,ts-contacts-service|ts-security-service,True,10,0.30833333333333335,2.075,0,ts-contacts-service,root,0.7,38.0,0.0,19.0,unrelated
+shapleyiq,frozen,20220415/ts-order-service200_ts-preserve-service200_users5_spawn_rate5,ts-order-service|ts-preserve-service,True,15,0.4,3.1333333333333333,1,ts-order-service,root,1.0,70.0,0.0,35.0,unrelated
+shapleyiq,frozen,20220415/ts-order-service200_ts-station-service200_users5_spawn_rate5,ts-order-service|ts-station-service,True,15,0.4666666666666667,2.85,1,ts-station-service,direct callee,1.0,104.0,0.0,61.0,downstream (callee)
+shapleyiq,frozen,20220415/ts-preserve-service200_ts-station-service200_users5_spawn_rate5,ts-preserve-service|ts-station-service,True,14,0.5,2.267857142857143,0,ts-station-service,descendant,1.0,69.0,0.0,45.0,multiple roots (only one on top)
+shapleyiq,frozen,20220415/ts-station-service200_ts-route-service200_users5_spawn_rate5,ts-station-service|ts-route-service,True,11,0.4848484848484848,1.9318181818181819,0,ts-route-service,unrelated,0.9090909090909091,292.0,1.0,184.0,unrelated
+shapleyiq,frozen,20220415/ts-station-service200_ts-travel-service200_users5_spawn_rate5,ts-station-service|ts-travel-service,True,15,0.36666666666666664,3.7,1,ts-station-service,root,0.7857142857142857,188.0,0.0,125.0,unrelated
+shapleyiq,frozen,20220415/ts-travel-service200_ts-route-service200_users5_spawn_rate5,ts-travel-service|ts-route-service,True,15,0.4666666666666667,2.6166666666666667,1,ts-route-service,direct callee,1.0,187.0,0.0,134.0,downstream (callee)
+shapleyiq,frozen,20220415/ts-travel-service200_ts-ticketinfo-service200_users5_spawn_rate5,ts-travel-service|ts-ticketinfo-service,True,17,0.3235294117647059,4.882352941176471,3,ts-ticketinfo-service,direct callee,0.7857142857142857,174.0,0.0,114.0,downstream (callee)

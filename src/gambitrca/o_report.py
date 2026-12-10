@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Etapa O: junta as 3 repetições em tabelas (CSV, Markdown, LaTeX booktabs) e desenha a figura de escalabilidade.
-Corre no venv do TraceRCA (matplotlib). Uso: o_report.py results/O_runtime"""
+"""Stage O: merges the 3 repetitions into tables (CSV, Markdown, LaTeX booktabs) and draws the scalability figure.
+Runs in the TraceRCA venv (matplotlib). Usage: o_report.py results/O_runtime"""
 import json, re, sys
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -37,9 +37,9 @@ def ft(s):
     if s < 1e-3: return f'{s*1e6:.0f}\\,µs'
     if s < 1: return f'{s*1e3:.1f}\\,ms'
     return f'{s:.2f}\\,s' if s < 100 else f'{s:.0f}\\,s'
-L = [r'\begin{table}[t]', r'\centering', r'\caption{Tempo de diagnóstico por caso (mediana e p95), total por dataset (mediana e mín.–máx. de 3 repetições), débito e memória de pico do processo. Mac mini M4 (10 núcleos, 24\,GB), Python 3.9.6, um processo de cada vez, sem paralelismo.}', r'\label{tab:runtime}',
-     r'\small', r'\begin{tabular}{llrrrrr}', r'\toprule', r'Dataset & Método & Mediana/caso & p95/caso & Total [mín.--máx.] & Casos/s & Memória \\', r'\midrule']
-md = ['| Dataset | Método | Mediana/caso | p95/caso | Total [mín–máx] | Casos/s | × GambitRCA K | Memória (processo) |', '|---|---|---|---|---|---|---|---|']
+L = [r'\begin{table}[t]', r'\centering', r'\caption{Diagnosis time per case (median and p95), total per dataset (median and min.–max. over 3 repetitions), throughput and peak process memory. Mac mini M4 (10 cores, 24\,GB), Python 3.9.6, one process at a time, no parallelism.}', r'\label{tab:runtime}',
+     r'\small', r'\begin{tabular}{llrrrrr}', r'\toprule', r'Dataset & Method & Median/case & p95/case & Total [min.--max.] & Cases/s & Memory \\', r'\midrule']
+md = ['| Dataset | Method | Median/case | p95/case | Total [min–max] | Cases/s | × GambitRCA K | Memory (process) |', '|---|---|---|---|---|---|---|---|']
 for i, a in agg.iterrows():
     tot = f"{ft(a.diag_tot)} [{ft(a.diag_tot_min)}--{ft(a.diag_tot_max)}]"
     thr = f'{a.throughput:,.0f}'.replace(',', '\\,') if a.throughput >= 10 else f'{a.throughput:.1f}'
@@ -51,14 +51,14 @@ L += [r'\bottomrule', r'\end{tabular}', r'\end{table}']
 S = pd.read_csv(O / 'scaling/scaling_summary.csv')
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 fig, ax = plt.subplots(1, 2, figsize=(9, 3.6))
-for part, mk, lab in [('diag_static', 'o', 'estático'), ('diag_delta', 's', 'pré-falha (delta)')]:
+for part, mk, lab in [('diag_static', 'o', 'static'), ('diag_delta', 's', 'pre-fault (delta)')]:
     q = S[S.part == part].assign(x=lambda d: d.W * d.n).sort_values('x'); ax[0].loglog(q.x, q['median'], mk, label=lab, alpha=.8)
 q = S[S.part == 'diag_static'].assign(x=lambda d: d.W * d.n); x = np.array([1e3, 1e7]); c = np.median(q['median'] / q.x)
-ax[0].loglog(x, c * x, 'k--', lw=.8, label='declive 1 (linear)'); ax[0].set_xlabel('janelas × serviços (W·n)'); ax[0].set_ylabel('tempo de diagnóstico (s)'); ax[0].legend(fontsize=8); ax[0].set_title('(a) diagnóstico')
+ax[0].loglog(x, c * x, 'k--', lw=.8, label='slope 1 (linear)'); ax[0].set_xlabel('windows × services (W·n)'); ax[0].set_ylabel('diagnosis time (s)'); ax[0].legend(fontsize=8); ax[0].set_title('(a) diagnosis')
 q = S[S.part == 'prep'].sort_values('M'); ax[1].loglog(q.M, q['median'], 'o'); c = np.median(q['median'] / q.M); x = np.array([1e4, 1e7])
-ax[1].loglog(x, c * x, 'k--', lw=.8); ax[1].set_xlabel('spans (M)'); ax[1].set_ylabel('tempo de agregação (s)'); ax[1].set_title('(b) preparação (n = 100)')
+ax[1].loglog(x, c * x, 'k--', lw=.8); ax[1].set_xlabel('spans (M)'); ax[1].set_ylabel('aggregation time (s)'); ax[1].set_title('(b) preparation (n = 100)')
 for a_ in ax: a_.grid(True, which='both', alpha=.2)
 fig.tight_layout(); fig.savefig(O / 'scaling_loglog.pdf'); fig.savefig(O / 'scaling_loglog.png', dpi=200)
 for part in ['diag_static', 'diag_delta']:
-    q = S[S.part == part]; b = np.polyfit(np.log10(q.W * q.n), np.log10(q['median']), 1)[0]; print(part, 'declive', round(b, 3))
-q = S[S.part == 'prep']; print('prep declive', round(np.polyfit(np.log10(q.M), np.log10(q['median']), 1)[0], 3))
+    q = S[S.part == part]; b = np.polyfit(np.log10(q.W * q.n), np.log10(q['median']), 1)[0]; print(part, 'slope', round(b, 3))
+q = S[S.part == 'prep']; print('prep slope', round(np.polyfit(np.log10(q.M), np.log10(q['median']), 1)[0], 3))
