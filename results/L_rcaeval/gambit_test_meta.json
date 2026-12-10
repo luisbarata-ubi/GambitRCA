@@ -1,0 +1,14 @@
+{
+  "command": "src/gambitrca/rcaeval_gambit.py test results/L_rcaeval 60",
+  "commit": "a043f0a7fb91e1d77bc2283654a010d70d2404f6",
+  "seconds": 33.357861375,
+  "config": {
+    "loc": "static",
+    "acc": true,
+    "slide": false,
+    "excl": false,
+    "tau": 50.0,
+    "window": 5,
+    "gamma": 1.0
+  }
+}

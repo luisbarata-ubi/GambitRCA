@@ -1,0 +1,3 @@
+window,offset,selection,tau,construction,alpha,phase,method,cases,cases_with_evaluation,windows,evaluated_windows,coverage,A@1,A@1_lo,A@1_hi,A@2,A@2_lo,A@2_hi,A@3,A@3_lo,A@3_hi,AvgR,AvgR_lo,AvgR_hi,A@1_cond,A@2_cond,A@3_cond,AvgR_cond
+30,0,admxgb,20.0,count,0.0,all,Static-phi,17,17,17,17,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+30,0,admxgb,20.0,count,0.0,onset,Static-phi,17,17,17,17,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0

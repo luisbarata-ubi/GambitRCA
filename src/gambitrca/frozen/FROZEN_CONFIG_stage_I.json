@@ -1,0 +1,75 @@
+{
+  "rule": "Congela a configuração final da Etapa I a partir SÓ dos resultados de calibração.\nPor conjunto: 'final' = variante com maior A@1 (média do incidente) na calibração, desempates A@3, AvgR, janela, tau;\nreferências declaradas antes da avaliação: 'base' (Algoritmo 1 com autodeteção) e 'full' (+1+2+3+4+5), cada uma com a\nsua melhor (janela, tau) na calibração.",
+  "datasets": {
+    "tracerca": {
+      "prep": "results/prep/tracerca_excl",
+      "split": "results/C_protocol/split_tracerca/split.csv",
+      "oracle_onset": false,
+      "ticks_per_hour": 60,
+      "href": 120,
+      "min_ref": 60,
+      "calibration_commit": "e1399bcc29cdd7b5726b068444f34b326cfe5a08",
+      "configs": {
+        "final": {
+          "variant": "only5",
+          "window": 15,
+          "tau": 100.0,
+          "threshold": 6664552.0,
+          "calibration_A1": 0.4375,
+          "calibration_A1_first": 0.4375
+        },
+        "base": {
+          "variant": "base",
+          "window": 5,
+          "tau": 20.0,
+          "threshold": 5274225.0,
+          "calibration_A1": 0.375,
+          "calibration_A1_first": 0.5
+        },
+        "full": {
+          "variant": "+1+2+3+4+5",
+          "window": 10,
+          "tau": 100.0,
+          "threshold": 5045894.0,
+          "calibration_A1": 0.2232142857142857,
+          "calibration_A1_first": 0.3125
+        }
+      }
+    },
+    "shapleyiq": {
+      "prep": "results/I_improvements/prep_shapleyiq_B120_seed1",
+      "split": "results/I_improvements/prep_shapleyiq_B120_seed1/split.csv",
+      "oracle_onset": true,
+      "ticks_per_hour": 3600,
+      "href": 60,
+      "min_ref": 20,
+      "calibration_commit": "e1399bcc29cdd7b5726b068444f34b326cfe5a08",
+      "configs": {
+        "final": {
+          "variant": "+1+2+3",
+          "window": 5,
+          "tau": 20.0,
+          "threshold": null,
+          "calibration_A1": 0.7893106868374249,
+          "calibration_A1_first": 0.6063005621829152
+        },
+        "base": {
+          "variant": "base",
+          "window": 10,
+          "tau": 50.0,
+          "threshold": null,
+          "calibration_A1": 0.4278936749524984,
+          "calibration_A1_first": 0.4755244755244755
+        },
+        "full": {
+          "variant": "+1+2+3+4+5",
+          "window": 1,
+          "tau": 50.0,
+          "threshold": null,
+          "calibration_A1": 0.635241720083311,
+          "calibration_A1_first": 0.6129164952694364
+        }
+      }
+    }
+  }
+}

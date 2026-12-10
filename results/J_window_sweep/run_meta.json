@@ -1,0 +1,6 @@
+{
+  "command": "src/gambitrca/stage_J_window_sweep.py results/J_window_sweep",
+  "commit": "7b45f291a53381555f52561acdb15f22094c55a8",
+  "seconds": 22.740243834,
+  "doc": "Etapa J: varrimento do tamanho da janela do GambitRCA (base Δ e versão congelada da Etapa I), tudo o resto fixo.\nProtocolo da Etapa F: localização dado o incidente (alarme = janelas que intersetam o incidente, sem ADMXGB),\nmétrica = média sobre as janelas do incidente; IC95 bootstrap sobre casos (1000, seed 20261208), calculado no offset 0.\nOffsets da grelha de janelas: 0, 0,2, 0,4, 0,6, 0,8 de w (arredondados ao tick; duplicados removidos para w pequenos).\nEscolha da janela: maior A@1 médio sobre offsets na calibração (desempate: menor AvgR, depois menor janela).\nConfigurações fixas: base = Δ, product, τ=50 (como na Etapa F); congelada = FROZEN_CONFIG_stage_I.json (variante e τ),\nsó a janela varia. ShapleyIQ: série semi-sintética da Etapa I (120 s de tráfego normal antes de cada cenário)."
+}

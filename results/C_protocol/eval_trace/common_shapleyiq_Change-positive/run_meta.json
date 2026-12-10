@@ -1,0 +1,48 @@
+{
+  "command": "src/gambitrca/run_grid.py --prep results/prep/shapleyiq --output results/C_protocol/eval_trace/common_shapleyiq_Change-positive --case-ids results/C_protocol/split_shapleyiq/evaluation_ids.txt --windows 15 --selections admxgb_trace --taus 50 --constructions count --alphas 0 --href 30 --min-ref 5 --coverage any --methods Change-positive --seed 20261208 --n-boot 1000",
+  "commit": "7f4d37f2aa3d11b457aa62cca66323e33a1b0660",
+  "seed": 20261208,
+  "n_boot": 1000,
+  "config": {
+    "prep": "results/prep/shapleyiq",
+    "output": "results/C_protocol/eval_trace/common_shapleyiq_Change-positive",
+    "windows": [
+      15
+    ],
+    "offsets": [
+      0
+    ],
+    "offset_fractions": null,
+    "selections": [
+      "admxgb_trace"
+    ],
+    "taus": [
+      50.0
+    ],
+    "constructions": [
+      "count"
+    ],
+    "alphas": [
+      0.0
+    ],
+    "href": 30,
+    "min_ref": 5,
+    "coverage": "any",
+    "eps": 1e-06,
+    "methods": [
+      "Change-positive"
+    ],
+    "case_filter": null,
+    "case_ids": "results/C_protocol/split_shapleyiq/evaluation_ids.txt",
+    "seed": 20261208,
+    "n_boot": 1000,
+    "keep_windows": false
+  },
+  "started": "2026-12-08T21:51:46",
+  "load_seconds": 0.08878975,
+  "finished": "2026-12-08T21:51:46",
+  "total_seconds": 0.13486645800000002,
+  "peak_rss_mib": 153.921875,
+  "n_cases": 148,
+  "metric_definition": "caso = inje\u00e7\u00e3o; por caso, m\u00e9dia sobre todas as janelas que intersetam a inje\u00e7\u00e3o; absten\u00e7\u00e3o, n\u00e3o dete\u00e7\u00e3o ADMXGB ou janela incompleta = falha (A@k=0, posi\u00e7\u00e3o=n+1); m\u00e9dia entre casos; IC 95% bootstrap percentil sobre casos; *_cond = m\u00e9dia s\u00f3 sobre janelas avaliadas (estilo do artigo); empates = expectativa uniforme"
+}

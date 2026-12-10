@@ -1,0 +1,17 @@
+case_id,root,n_traces,n_ref_traces,microrank_root,microrank_status
+12,docker_007,865,4671,os_021:os_021,ok
+13,docker_001,2452,17285,os_021:os_021,ok
+16,docker_008,1082,28214,os_021:os_021,ok
+22,docker_006,2014,25040,os_022:os_022,ok
+23,docker_003,2957,28300,os_021:os_021,ok
+24,docker_004,718,0,os_021:os_021,no_normal_reference
+32,docker_006,1464,25471,os_022:os_022,ok
+45,docker_006,2316,31649,os_022:os_022,ok
+47,docker_001,778,24140,os_022:os_022,ok
+48,docker_002,1980,29120,os_022:os_022,ok
+49,docker_001,2134,5468,os_021:os_021,ok
+51,docker_008,547,32158,os_021:os_021,ok
+52,docker_004,2227,28238,os_022:os_022,ok
+55,docker_002,2285,25194,os_021:os_021,ok
+60,docker_005,563,29648,os_021:os_021,one_class_empty
+61,docker_006,538,22049,os_021:os_021,one_class_empty

@@ -1,0 +1,6 @@
+method,abstain_incomplete_window,abstain_insufficient_reference,abstain_preceding_unavailable,not_detected,ok,window,offset,selection,tau,construction,alpha
+Change-positive,251,0,147,31,473,7,0,admxgb_trace,50.0,product,0.5
+GambitRCA-Delta,251,0,147,31,473,7,0,admxgb_trace,50.0,product,0.5
+GambitRCA-P,251,504,147,0,0,7,0,admxgb_trace,50.0,product,0.5
+RobustZ,251,651,0,0,0,7,0,admxgb_trace,50.0,product,0.5
+Static-phi,251,0,0,37,614,7,0,admxgb_trace,50.0,product,0.5

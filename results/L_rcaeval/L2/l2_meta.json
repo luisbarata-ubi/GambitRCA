@@ -1,0 +1,5 @@
+{
+  "command": "src/gambitrca/rcaeval_l2_calib.py results/L_rcaeval/L2",
+  "commit": "26790d4a2f482fd7029608bf8ec111be17ca2115",
+  "doc": "Etapa L2 (análise posterior, SÓ nos 60 casos de calibração do RCAEval; os 180 de teste não são usados):\ncorreções para o serviço de entrada dominante, avaliadas com leave-one-out (LOO).\n  pre : referência pré-falha — loc=delta com acc=True (a_i agora − a_i na janela anterior ao início do incidente)\n        em vez de static acumulado;\n  excl: latência própria do span = duração − soma das durações dos filhos diretos (mínimo 0);\n  gam : penalização do chamador pelo filho (γ ∈ {0, 1}), como na Etapa K;\n  dep : peso da profundidade d_i (distância mínima à entrada no grafo pré-falha, normalizada por max d):\n        s' = s·(1+β·d) se s>0, s/(1+β·d) se s≤0, β ∈ {0, 0.5, 1, 2}.\nFixos: tick 60 s (escolhido na Etapa L), janela 5, τ=50 ms. Métrica: A@1 média nas janelas do incidente.\nLOO: em cada caso, configuração escolhida nos outros 59 (desempate: ordem da grelha, a congelada primeiro)."
+}

@@ -1,0 +1,8 @@
+{
+  "command": "src/gambitrca/baselines_shapleyiq_dataset.py --output results/N_vs_shapleyiq/shapleyiq_cal --which calibration",
+  "commit": "ba8b49fa135178bd64ff8d906f28cadab00f9d0c",
+  "upstream": "lonyle/ShapleyIQ@8d964f6",
+  "seconds": 6.566137792,
+  "peak_rss_mib": 776.375,
+  "doc": "Etapa F, dataset ShapleyIQ: métodos ShapleyIQ (ShapleyValueRCA) e MicroRank do repositório oficial do ShapleyIQ\n(third_party/ShapleyIQ, github.com/lonyle/ShapleyIQ @ 8d964f6), mais GambitRCA por contagem, nos 148 cenários retidos.\n\nProtocolo comum (sem ADMXGB, sem rótulos nas entradas):\n  caso = cenário de injeção; entrada = todos os traces do ficheiro do cenário (como os autores os recolheram);\n  candidatos = os 17 serviços de results/prep/shapleyiq/players.json; score de serviço = máximo sobre as operações.\n  ShapleyIQ: ShapleyValueRCA(using_cache=False).analyze_traces(traces, strategy='ave_by_prob') + contribution_to_prob\n             (exatamente os parâmetros de experiment_jaeger.get_evaluator).\n  MicroRank (n_sigma=1, como em get_evaluator): operação raiz = a mais frequente nos traces do cenário;\n             referência normal (média/desvio da duração da raiz) = traces de traces/ sem cenário com a mesma raiz\n             (o mesmo pressuposto \"normais\" da Etapa B); trace_dict = traces do cenário com essa raiz + igual número\n             de traces normais com essa raiz, amostrados com seed fixa. Sem traces normais com essa raiz -> não corre\n             (conta como falha, posição n+1).\n  GambitRCA-contagem: a_i = nº de chamadas com latência > tau (50 ms) para o serviço i em todo o cenário.\n  Métricas: A@k esperado com empates; causas múltiplas = média por causa; IC95 bootstrap sobre casos (1000).\n"
+}

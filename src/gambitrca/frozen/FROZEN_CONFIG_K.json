@@ -1,0 +1,19 @@
+{
+  "stage": "K",
+  "frozen_at": "2026-12-09",
+  "chosen_on": "casos de calibração apenas (TraceRCA 16, ShapleyIQ 143); seleção em results/K_error_analysis/loo_matrix_*.csv",
+  "protocol": "localização dado o incidente (alarme = janelas que intersetam o incidente), A@1 média nas janelas do incidente, offset 0; penalização do chamador s_i' = s_i - gamma*max_{filho c} max(s_c,0) com o grafo results/K_error_analysis/graph_<ds>.csv",
+  "note": "segunda utilização dos casos retidos (a primeira foi a Etapa I/F)",
+  "configs": {
+    "per_dataset": {
+      "tracerca":  {"loc": "delta",  "acc": true, "slide": false, "excl": true,  "tau": 20.0, "window": 5, "gamma": 0.0, "family": "A (ancorar ao início)"},
+      "shapleyiq": {"loc": "static", "acc": true, "slide": false, "excl": false, "tau": 20.0, "window": 3, "gamma": 1.0, "family": "A+B+C"}
+    },
+    "single": {
+      "tracerca":  {"loc": "static", "acc": true, "slide": false, "excl": false, "tau": 50.0, "window": 5, "gamma": 1.0},
+      "shapleyiq": {"loc": "static", "acc": true, "slide": false, "excl": false, "tau": 50.0, "window": 5, "gamma": 1.0},
+      "rule": "maior média (igual peso) do A@1 de calibração dos dois datasets, mesma configuração e mesma janela em ticks (3 ou 5)"
+    }
+  },
+  "calibration_A1": {"per_dataset": {"tracerca": 0.500, "shapleyiq": 0.881}, "single": {"tracerca": 0.500, "shapleyiq": 0.853}}
+}

@@ -1,0 +1,13 @@
+{
+  "stage": "M",
+  "frozen_at": "2026-12-09",
+  "decided_by": "Luís (mensagem de 2026-12-09 22:03): regra pela disponibilidade de dados, não pelos resultados",
+  "rule": "Se o dataset tem um período normal real e contíguo antes da falha (TraceRCA, RCAEval), usa-se a referência pré-falha (delta acumulado desde o início do incidente) + latência própria + profundidade β=1. Se não tem (ShapleyIQ: só tráfego normal semi-sintético de outros dias), usa-se a configuração K única (estática), sem alterações.",
+  "status": "análise posterior: casos de avaliação já usados (RCAEval teste na Etapa L; retidos TraceRCA/ShapleyIQ nas Etapas F/I e K2)",
+  "calibration_A1": {"rcaeval_60_LOO": 0.592, "tracerca_16": 0.500, "shapleyiq_143_K_unica": 0.853},
+  "configs": {
+    "rcaeval":   {"loc": "delta",  "acc": true, "slide": false, "excl": true,  "tau": 50.0, "window": 5, "gamma": 1.0, "beta": 1.0, "tick_s": 60, "depth": "mediana da posição dos spans do serviço nas traces pré-falha"},
+    "tracerca":  {"loc": "delta",  "acc": true, "slide": false, "excl": true,  "tau": 50.0, "window": 5, "gamma": 1.0, "beta": 1.0, "depth": "distância mínima desde serviços sem chamadores no grafo da Etapa K"},
+    "shapleyiq": {"loc": "static", "acc": true, "slide": false, "excl": false, "tau": 50.0, "window": 5, "gamma": 1.0, "beta": 0.0}
+  }
+}

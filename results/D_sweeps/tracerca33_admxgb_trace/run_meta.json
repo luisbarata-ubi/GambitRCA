@@ -1,0 +1,67 @@
+{
+  "command": "src/gambitrca/run_grid.py --prep results/prep/tracerca --windows 1 2 5 15 60 --taus 0 20 50 100 200 --constructions product max count sum --alphas 0 0.25 0.5 0.75 1 --seed 20261208 --n-boot 1000 --selections admxgb_trace --coverage complete --href 120 --min-ref 60 --output results/D_sweeps/tracerca33_admxgb_trace",
+  "commit": "bd6fdd63c6b2fbe7e21ce6041ac380282cb2e36e",
+  "seed": 20261208,
+  "n_boot": 1000,
+  "config": {
+    "prep": "results/prep/tracerca",
+    "output": "results/D_sweeps/tracerca33_admxgb_trace",
+    "windows": [
+      1,
+      2,
+      5,
+      15,
+      60
+    ],
+    "offsets": [
+      0
+    ],
+    "offset_fractions": null,
+    "selections": [
+      "admxgb_trace"
+    ],
+    "taus": [
+      0.0,
+      20.0,
+      50.0,
+      100.0,
+      200.0
+    ],
+    "constructions": [
+      "product",
+      "max",
+      "count",
+      "sum"
+    ],
+    "alphas": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "href": 120,
+    "min_ref": 60,
+    "coverage": "complete",
+    "eps": 1e-06,
+    "methods": [
+      "GambitRCA-Delta",
+      "GambitRCA-P",
+      "Change-positive",
+      "Static-phi",
+      "RobustZ"
+    ],
+    "case_filter": null,
+    "case_ids": null,
+    "seed": 20261208,
+    "n_boot": 1000,
+    "keep_windows": false
+  },
+  "started": "2026-12-08T21:52:40",
+  "load_seconds": 0.038406666000000006,
+  "finished": "2026-12-08T21:53:22",
+  "total_seconds": 42.277220791,
+  "peak_rss_mib": 155.796875,
+  "n_cases": 33,
+  "metric_definition": "caso = inje\u00e7\u00e3o; por caso, m\u00e9dia sobre todas as janelas que intersetam a inje\u00e7\u00e3o; absten\u00e7\u00e3o, n\u00e3o dete\u00e7\u00e3o ADMXGB ou janela incompleta = falha (A@k=0, posi\u00e7\u00e3o=n+1); m\u00e9dia entre casos; IC 95% bootstrap percentil sobre casos; *_cond = m\u00e9dia s\u00f3 sobre janelas avaliadas (estilo do artigo); empates = expectativa uniforme"
+}

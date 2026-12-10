@@ -1,0 +1,12 @@
+.venv/
+third_party/
+env.sh
+__pycache__/
+*.pyc
+*.pkl
+*.log
+*.time
+results/prep*/
+results/L_rcaeval/converted/
+data/
+.DS_Store

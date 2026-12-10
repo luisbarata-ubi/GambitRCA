@@ -1,0 +1,51 @@
+{
+  "input": "~/GambitRCA-dados/art3_rca_all_datase.csv",
+  "negative_latency": "drop",
+  "diagnose_only": false,
+  "diagnostics": "results/repro_tracerca/original_pipeline/product_filtered_2min/diagnostics",
+  "output": "results/repro_tracerca/original_pipeline/product_filtered_2min/shapley.csv",
+  "frequency": "2min",
+  "latency_method": "product_filtered",
+  "trace_selection": "all",
+  "game": "additive; phi equals latency contribution",
+  "incident_ids": "inferred; verify with schedule",
+  "gap_policy": "split series and reset temporal history; no imputation",
+  "segments": 8,
+  "gaps": [
+    {
+      "previous_window": "2020-04-20 21:58:00+00:00",
+      "next_window": "2020-04-21 16:00:00+00:00",
+      "missing_windows": 540
+    },
+    {
+      "previous_window": "2020-04-21 21:58:00+00:00",
+      "next_window": "2020-04-22 16:00:00+00:00",
+      "missing_windows": 540
+    },
+    {
+      "previous_window": "2020-04-22 22:00:00+00:00",
+      "next_window": "2020-04-22 23:00:00+00:00",
+      "missing_windows": 29
+    },
+    {
+      "previous_window": "2020-04-22 23:00:00+00:00",
+      "next_window": "2020-04-23 00:00:00+00:00",
+      "missing_windows": 29
+    },
+    {
+      "previous_window": "2020-04-23 00:00:00+00:00",
+      "next_window": "2020-04-23 01:00:00+00:00",
+      "missing_windows": 29
+    },
+    {
+      "previous_window": "2020-04-23 21:58:00+00:00",
+      "next_window": "2020-04-24 16:00:00+00:00",
+      "missing_windows": 540
+    },
+    {
+      "previous_window": "2020-04-24 21:58:00+00:00",
+      "next_window": "2020-04-25 16:00:00+00:00",
+      "missing_windows": 540
+    }
+  ]
+}

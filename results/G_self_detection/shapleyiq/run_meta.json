@@ -1,0 +1,28 @@
+{
+  "command": "src/gambitrca/self_detection.py --prep results/prep/shapleyiq --split results/C_protocol/split_shapleyiq/split.csv --windows 1 5 60 --href 30 --min-ref 5 --coverage any --ticks-per-hour 3600 --output results/G_self_detection/shapleyiq",
+  "commit": "816ded122723b0d38ccc769a7cb774445cb3b4ac",
+  "seed": 20261208,
+  "config": {
+    "prep": "results/prep/shapleyiq",
+    "split": "results/C_protocol/split_shapleyiq/split.csv",
+    "output": "results/G_self_detection/shapleyiq",
+    "windows": [
+      1,
+      5,
+      60
+    ],
+    "tau": 50,
+    "alpha": 0.5,
+    "href": 30,
+    "min_ref": 5,
+    "coverage": "any",
+    "eps": 1e-06,
+    "ticks_per_hour": 3600,
+    "construction": "product",
+    "seed": 20261208,
+    "n_boot": 1000
+  },
+  "total_seconds": 1.2885655,
+  "peak_rss_mib": 219.125,
+  "docstring": "Etapa G: GambitRCA como detetor e localizador, sem ADMXGB.\n- seleção = todas as chamadas, tau fixo, construção product; o detetor externo é desligado (det = False em todas as janelas),\n  por isso a referência de P/RobustZ usa todas as janelas anteriores em H_ref (mediana/MAD robustas).\n- pontuação de deteção por janela:\n    Delta      : max_i max(Delta_i, 0)\n    P          : max_i [alpha * max(Delta_i,0)/(MAD_i+eps) + (1-alpha) * L_i]   (max_i R_P,i é sempre 1 por normalização unit, por isso não serve)\n    RobustZ    : max_i L_i,  L_i = max(0, (a_i - med_i)/(MAD_i+eps))\n    Static-norm: (sum_i a_i - med)/(MAD+eps) do total, referência igual; ordenação pelo a_i bruto\n  sem pontuação (abstenção) = sem alarme.\n- rótulos só na avaliação: janela positiva se intersetar uma injeção; negativa se não intersetar nenhuma.\n  calibração/avaliação: positivas pela divisão dos casos (Etapa C); negativas por blocos de 1 h alternados.\n- limiar = F1 máximo nas janelas de calibração; ponta a ponta nos casos de avaliação: acerto em A@k só se alguma janela\n  do caso passar o limiar e a raiz estiver no top-k na primeira janela que passa; senão A@k=0 e posição n+1.\n"
+}

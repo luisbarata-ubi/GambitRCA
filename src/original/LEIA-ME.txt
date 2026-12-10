@@ -1,0 +1,38 @@
+Seleção de traces pelo ADMXGB — teste exploratório controlado
+
+Descompactar. Na pasta extraída, executar: bash executar_selecao.sh
+Requer Python 3, pandas e numpy e espaço livre para SQLite temporário.
+Entrada: ~/GambitRCA-dados/art3_rca_all_datase.csv
+Colunas: trace_id,timestamp (Unix ms),latency,source,target,anomaly (0/1).
+Se a entrada estiver noutro local, alterar --input no comando de extração.
+
+Uma leitura em blocos; agrega em SQLite. Reagrupa traces a 1,5,15 minutos.
+A seleção é por trace inteiro, conservando todas as suas chamadas válidas.
+O campo anomaly tem de ser consistente em todas as linhas do mesmo trace.
+Em caso de inconsistência, para e conserva a base temporária para diagnóstico.
+Não usa anomaly_injected nem injected_microservice.
+
+Construções: soma das médias dos traces; máximo das médias acima de50 vezes
+contagem desses traces. Cada trace contribui uma vez para cada destino visitado.
+Seleções: todos, anómalos e normais (estes últimos como controlo diagnóstico).
+O controlo pair_raw50 continua a usar as chamadas originais de todos os traces.
+Métodos: Shapley direto, Delta, Change-positive, P atual e Level-only.
+Mesmos 24 incidentes, 13 serviços e referência anterior de120 minutos/min60normais.
+A avaliação mantém a exigência comum de referência pronta para todos os métodos,
+mesmo Shapley direto; isso evita alterar cobertura entre comparações.
+
+Limitação: nas atribuições apenas anómalas, janelas normais podem ter phi=0 e MAD=0.
+Mantém-se o floor=1e-6 anterior; não interpretar o nível resultante como evidência
+independente da seleção. Shapley direto permite avaliar a seleção sem essa referência.
+Este teste não implementa ainda um jogo de contraste/excesso normal-anómalo.
+A filtragem muda os dados do jogo aditivo; não prova causalidade.
+As previsões ADMXGB são fornecidas; a separação treino/teste não foi validada.
+
+Enviar:
+~/GambitRCA-dados/comparacao_selecao/comparison_all.csv
+~/GambitRCA-dados/selected_traces/trace_selection_audit.json
+E os incident_metrics.csv das três pastas de resultados.
+
+Antes de atribuir ganhos à seleção, verificar que all_trace_sum/all_product50
+reproduzem os resultados anteriores (o enriquecido deve conter as mesmas chamadas).
+Zero phi em janelas sem traces selecionados é real, sem imputação.

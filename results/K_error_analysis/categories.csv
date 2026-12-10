@@ -1,0 +1,23 @@
+dataset,config,category,cases,A1_lost
+shapleyiq,base,acerto,46,0.0
+shapleyiq,base,irmão,3,1.3333333333333335
+shapleyiq,base,jusante (chamado),5,2.666666666666667
+shapleyiq,base,montante (chamador),44,31.5
+shapleyiq,base,sem relação,36,24.75
+shapleyiq,base,várias raízes (só uma no topo),9,4.5
+shapleyiq,frozen,acerto,67,0.0
+shapleyiq,frozen,irmão,2,0.9154589371980677
+shapleyiq,frozen,jusante (chamado),15,5.765137721755369
+shapleyiq,frozen,montante (chamador),11,5.5185774642024645
+shapleyiq,frozen,sem relação,41,14.004098530617913
+shapleyiq,frozen,várias raízes (só uma no topo),7,3.5
+tracerca,base,acerto,2,0.0
+tracerca,base,irmão,1,0.33333333333333337
+tracerca,base,jusante (chamado),2,2.0
+tracerca,base,montante (chamador),6,4.333333333333334
+tracerca,base,sem relação,5,4.0
+tracerca,frozen,acerto,2,0.0
+tracerca,frozen,irmão,1,0.33333333333333337
+tracerca,frozen,jusante (chamado),2,2.0
+tracerca,frozen,montante (chamador),5,3.666666666666667
+tracerca,frozen,sem relação,6,4.666666666666667

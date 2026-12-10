@@ -1,0 +1,1 @@
+csv_record_number,trace_id,timestamp,latency,succ,source,target,anomaly,injected_microservice,anomaly_injected,validation_errors

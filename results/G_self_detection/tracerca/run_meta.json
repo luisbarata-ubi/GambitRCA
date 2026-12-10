@@ -1,0 +1,27 @@
+{
+  "command": "src/gambitrca/self_detection.py --prep results/prep/tracerca --split results/C_protocol/split_tracerca/split.csv --windows 2 5 --href 120 --min-ref 60 --coverage complete --ticks-per-hour 60 --output results/G_self_detection/tracerca",
+  "commit": "816ded122723b0d38ccc769a7cb774445cb3b4ac",
+  "seed": 20261208,
+  "config": {
+    "prep": "results/prep/tracerca",
+    "split": "results/C_protocol/split_tracerca/split.csv",
+    "output": "results/G_self_detection/tracerca",
+    "windows": [
+      2,
+      5
+    ],
+    "tau": 50,
+    "alpha": 0.5,
+    "href": 120,
+    "min_ref": 60,
+    "coverage": "complete",
+    "eps": 1e-06,
+    "ticks_per_hour": 60,
+    "construction": "product",
+    "seed": 20261208,
+    "n_boot": 1000
+  },
+  "total_seconds": 0.22771020799999997,
+  "peak_rss_mib": 164.640625,
+  "docstring": "Etapa G: GambitRCA como detetor e localizador, sem ADMXGB.\n- seleção = todas as chamadas, tau fixo, construção product; o detetor externo é desligado (det = False em todas as janelas),\n  por isso a referência de P/RobustZ usa todas as janelas anteriores em H_ref (mediana/MAD robustas).\n- pontuação de deteção por janela:\n    Delta      : max_i max(Delta_i, 0)\n    P          : max_i [alpha * max(Delta_i,0)/(MAD_i+eps) + (1-alpha) * L_i]   (max_i R_P,i é sempre 1 por normalização unit, por isso não serve)\n    RobustZ    : max_i L_i,  L_i = max(0, (a_i - med_i)/(MAD_i+eps))\n    Static-norm: (sum_i a_i - med)/(MAD+eps) do total, referência igual; ordenação pelo a_i bruto\n  sem pontuação (abstenção) = sem alarme.\n- rótulos só na avaliação: janela positiva se intersetar uma injeção; negativa se não intersetar nenhuma.\n  calibração/avaliação: positivas pela divisão dos casos (Etapa C); negativas por blocos de 1 h alternados.\n- limiar = F1 máximo nas janelas de calibração; ponta a ponta nos casos de avaliação: acerto em A@k só se alguma janela\n  do caso passar o limiar e a raiz estiver no top-k na primeira janela que passa; senão A@k=0 e posição n+1.\n"
+}

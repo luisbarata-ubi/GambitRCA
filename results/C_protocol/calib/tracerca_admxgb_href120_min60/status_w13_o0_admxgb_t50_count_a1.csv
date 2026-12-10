@@ -1,0 +1,6 @@
+method,abstain_incomplete_window,abstain_insufficient_reference,abstain_no_positive_evidence,abstain_preceding_unavailable,ok,window,offset,selection,tau,construction,alpha
+Change-positive,1,0,0,3,18,13,0,admxgb,50.0,count,1.0
+GambitRCA-Delta,1,0,0,3,18,13,0,admxgb,50.0,count,1.0
+GambitRCA-P,1,2,2,3,14,13,0,admxgb,50.0,count,1.0
+RobustZ,1,5,0,0,16,13,0,admxgb,50.0,count,1.0
+Static-phi,1,0,0,0,21,13,0,admxgb,50.0,count,1.0

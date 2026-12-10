@@ -1,0 +1,44 @@
+{
+  "seed": 20261208,
+  "threshold": 0.16671952605247498,
+  "best_params": {
+    "subsample": 0.6,
+    "reg_lambda": 1,
+    "n_estimators": 100,
+    "min_child_weight": 5,
+    "max_depth": 6,
+    "learning_rate": 0.02,
+    "colsample_bytree": 0.8
+  },
+  "cv_best_average_precision": 0.9056399550924951,
+  "scale_pos_weight_calibration": 0.2783910479358839,
+  "n_features": 57,
+  "scenarios": {
+    "calibration": 154,
+    "evaluation": 159
+  },
+  "calibration_out_of_fold": {
+    "traces": 8454,
+    "positives": 6613,
+    "precision": 0.833997685482834,
+    "recall": 0.9807954029941025,
+    "f1": 0.9014593467685893,
+    "average_precision": 0.901509907766806,
+    "roc_auc": 0.7327110206198464,
+    "predicted_positive": 7777
+  },
+  "evaluation": {
+    "traces": 7901,
+    "positives": 6158,
+    "precision": 0.8228501562287732,
+    "recall": 0.9835985709645989,
+    "f1": 0.8960721946889563,
+    "average_precision": 0.9533251255463371,
+    "roc_auc": 0.8436349676532885,
+    "predicted_positive": 7361
+  },
+  "scenario_traces_touching_injected_service": 12771,
+  "scenario_traces": 12771,
+  "normal_assumption": "traces s\u00f3 em traces/ tratados como normais (hip\u00f3tese)",
+  "elapsed_seconds": 23.849577291
+}

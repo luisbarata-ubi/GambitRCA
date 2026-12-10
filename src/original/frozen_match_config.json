@@ -1,0 +1,59 @@
+{
+  "durations": [
+    1,
+    5,
+    15
+  ],
+  "baseline_elapsed_horizon_minutes": 120,
+  "minimum_detector_negative_observation_minutes": 60,
+  "persistence_context_minutes": 15,
+  "normal_windows_required": {
+    "1": 60,
+    "5": 12,
+    "15": 4
+  },
+  "parameters": {
+    "alpha": 0.5,
+    "theta": 3,
+    "floor": 1e-06
+  },
+  "common_incidents": [
+    "15",
+    "16",
+    "20",
+    "21",
+    "22",
+    "23",
+    "28",
+    "29",
+    "31",
+    "32",
+    "33",
+    "34",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48",
+    "51",
+    "52",
+    "54",
+    "55",
+    "61",
+    "65"
+  ],
+  "total_incidents": 33,
+  "coverage_incidents": 0.7272727272727273,
+  "matching": "ALL intersecting windows of incident must be complete,ready,detected at ALL3 durations",
+  "metric": "equal incident weight; within incident mean over intersecting fixed windows",
+  "reference": "chronological prior120min; detected-positive excluded; score then update",
+  "gap_policy": "reset history on missing complete windows; no imputation",
+  "game": "exact raw-call>50 pair+self-call instantiation; same13 players",
+  "limitations": [
+    "exploratory known incidents, not held-out",
+    "same incident may have mixed normal/anomalous samples in clock-aligned windows",
+    "15min cannot resolve minute onset/persistence inside5min injection",
+    "fixed normal-time exposure does not imply same number of reference observations or same quantile precision"
+  ]
+}

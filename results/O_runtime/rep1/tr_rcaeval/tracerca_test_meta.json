@@ -1,0 +1,5 @@
+{
+  "command": "src/gambitrca/rcaeval_tracerca.py results/O_runtime/rep1/tr_rcaeval test",
+  "commit": "6890c64c7f396c38fbdacf99a7309f09e2ce4652",
+  "seconds": 262.54255679199997
+}

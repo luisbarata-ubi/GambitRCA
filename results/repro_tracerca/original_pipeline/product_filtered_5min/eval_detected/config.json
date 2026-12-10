@@ -1,0 +1,19 @@
+{
+  "input": "results/repro_tracerca/original_pipeline/product_filtered_5min/shapley.csv",
+  "output": "results/repro_tracerca/original_pipeline/product_filtered_5min/eval_detected",
+  "inspect": false,
+  "demo": null,
+  "sep": ",",
+  "rename": null,
+  "horizon": 20,
+  "min_normal": 10,
+  "persistence": 5,
+  "threshold": 3.0,
+  "scale_floor": 1e-06,
+  "alpha": 0.5,
+  "frequency": "5min",
+  "all_incident_windows": false,
+  "input_sha256": "da03fea95456975feefbf0bc522393064f4dc55bc66ac88328b77f2fea6cf8c6",
+  "tie_policy": "expected rank and expected A@k under uniform tie resolution",
+  "baseline_update": "past detector-negative windows only, after scoring"
+}

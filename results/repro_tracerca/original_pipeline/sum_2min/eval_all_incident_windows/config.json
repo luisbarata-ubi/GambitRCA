@@ -1,0 +1,19 @@
+{
+  "input": "results/repro_tracerca/original_pipeline/sum_2min/shapley.csv",
+  "output": "results/repro_tracerca/original_pipeline/sum_2min/eval_all_incident_windows",
+  "inspect": false,
+  "demo": null,
+  "sep": ",",
+  "rename": null,
+  "horizon": 20,
+  "min_normal": 10,
+  "persistence": 5,
+  "threshold": 3.0,
+  "scale_floor": 1e-06,
+  "alpha": 0.5,
+  "frequency": "2min",
+  "all_incident_windows": true,
+  "input_sha256": "8c036b98adbff6090516d17b3857db83ed6b01be0ff3ba11a4542df255c208d7",
+  "tie_policy": "expected rank and expected A@k under uniform tie resolution",
+  "baseline_update": "past detector-negative windows only, after scoring"
+}

@@ -1,0 +1,6 @@
+case_id,root,root_depth,A@1,A@3,AvgR,A@1_S,AvgR_S,multi_root
+ts-consign-price-service100_users10_spawn_rate1,ts-consign-price-service,1.0,0.5,1.0,1.8333333333333333,1.0,1.0,False
+ts-consign-price-service100_users5_spawn_rate5,ts-consign-price-service,1.0,0.3333333333333333,1.0,1.6666666666666667,1.0,1.0,False
+ts-consign-price-service500_users5_spawn_rate20,ts-consign-price-service,1.0,0.6,0.8,1.8,1.0,1.0,False
+ts-food-map-service100_users1_spawn_rate1,ts-food-map-service,1.0,0.6363636363636364,0.9090909090909092,1.9090909090909092,1.0,1.0,False
+ts-order-other-service500_users1_spawn_rate5,ts-order-other-service,2.0,0.5714285714285714,1.0,1.4285714285714286,1.0,1.0,False

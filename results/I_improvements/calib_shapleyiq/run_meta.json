@@ -1,0 +1,30 @@
+{
+  "command": "src/gambitrca/improvements.py calibrate --dataset shapleyiq --prep results/I_improvements/prep_shapleyiq_B120_seed1 --split results/I_improvements/prep_shapleyiq_B120_seed1/split.csv --oracle-onset --ticks-per-hour 3600 --windows 1 2 5 10 --taus 20 50 100 --href 60 --min-ref 20 --output results/I_improvements/calib_shapleyiq",
+  "commit": "e1399bcc29cdd7b5726b068444f34b326cfe5a08",
+  "config": {
+    "cmd": "calibrate",
+    "output": "results/I_improvements/calib_shapleyiq",
+    "seed": 20261208,
+    "dataset": "shapleyiq",
+    "prep": "results/I_improvements/prep_shapleyiq_B120_seed1",
+    "split": "results/I_improvements/prep_shapleyiq_B120_seed1/split.csv",
+    "oracle_onset": true,
+    "ticks_per_hour": 3600,
+    "windows": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "taus": [
+      20.0,
+      50.0,
+      100.0
+    ],
+    "href": 60,
+    "min_ref": 20
+  },
+  "seconds": 77.836826958,
+  "peak_rss_mib": 278.71875,
+  "docstring": "Etapa I: cinco melhorias ao GambitRCA, sem ADMXGB, com escolhas só em calibração.\n\nVariante = (loc, acc, slide, excl):\n  loc   'delta'  : Δ_i(t) = a_i(t) - a_i(t-w)                       (base, Algoritmo 1)\n        'static' : a_i(t)                                            (melhoria 1: localização estática na janela em alarme)\n        'zcount' : (n_i(t) - med_i)/(MAD_i + 1), n_i = nº chamadas com latência > tau, mediana/MAD do histórico normal\n                   (janelas anteriores sem alarme em H_ref, mínimo min_ref ticks)          (melhoria 2)\n        'dzcount': z_i(t) - z_i(t-w)                                 (melhoria 2 sozinha, mantendo a estrutura Δ)\n  acc   evidência ancorada no início do episódio de alarme (melhoria 3):\n        delta -> a_i(t) - a_i(janela antes do início); static -> Σ a_i desde o início; zcount -> Σ max(z_i,0) desde o início\n  slide K grelhas desfasadas = janela deslizante com passo max(1, w//5)  (melhoria 4)\n  excl  latência própria (exclusiva) em vez da latência da chamada (melhoria 5)\na_i(t) = máx. latência × nº chamadas com latência > tau (product). Seleção = todas as chamadas.\nDeteção (TraceRCA): alarme na janela se max_i max(Δ_i,0) >= limiar (F1 máximo nas janelas de calibração;\n  negativas em blocos de 1 h alternados). Episódio = janelas consecutivas da grelha em alarme.\nDeteção (ShapleyIQ, --oracle-onset): só localização; todas as janelas que intersetam o cenário estão \"em alarme\",\n  episódio = o incidente; histórico normal = bloco normal semi-sintético antes do cenário.\nMétricas por caso: 'inc' = média sobre as janelas do incidente (sem alarme, incompleta ou sem score = falha, posição n+1);\n  'first' = primeira janela do incidente em alarme com score. IC95 por bootstrap sobre casos.\n"
+}

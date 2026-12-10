@@ -1,0 +1,5 @@
+{
+  "command": "src/gambitrca/m_depth.py results/M_depth evaluation",
+  "commit": "4e98e588bd846ada9c35f6318663fc7f7a48f20b",
+  "doc": "Etapa M (análise posterior): variante \"pré-falha + latência própria + profundidade\" nos datasets TraceRCA e ShapleyIQ.\nVariante M: loc=delta, acc=True (referência = janela antes do início do incidente), excl=True (latência própria),\nτ=50 ms, janela 5 ticks, γ=1, peso da profundidade β (s·(1+β·d) se s>0, s/(1+β·d) se s≤0, d normalizada pelo máximo).\nProfundidade: distância mínima (BFS) desde os serviços sem chamadores no grafo results/K_error_analysis/graph_<ds>.csv.\nUso: m_depth.py OUT calibration   (só casos de calibração; vários β e a K única para comparação)\n     m_depth.py OUT evaluation    (aplicação única da variante congelada em frozen/FROZEN_CONFIG_M.json)"
+}

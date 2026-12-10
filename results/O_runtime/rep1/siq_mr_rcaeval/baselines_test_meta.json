@@ -1,0 +1,5 @@
+{
+  "command": "src/gambitrca/rcaeval_baselines.py results/O_runtime/rep1/siq_mr_rcaeval test",
+  "commit": "05636458501aaa201af0c1a956e13182efe77aa7",
+  "seconds": 3471.519256708
+}

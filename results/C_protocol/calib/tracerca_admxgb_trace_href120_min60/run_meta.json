@@ -1,0 +1,74 @@
+{
+  "command": "src/gambitrca/run_grid.py --prep results/prep/tracerca --case-ids results/C_protocol/split_tracerca/calibration_ids.txt --windows 1 2 3 5 7 9 11 13 15 20 30 60 --taus 0 20 50 100 200 --constructions product max count sum --alphas 0 0.25 0.5 0.75 1 --seed 20261208 --n-boot 1 --selections admxgb_trace --coverage complete --href 120 --min-ref 60 --output results/C_protocol/calib/tracerca_admxgb_trace_href120_min60",
+  "commit": "8e38967af319f7e083ef3e18240bb9ea7ebf8f97",
+  "seed": 20261208,
+  "n_boot": 1,
+  "config": {
+    "prep": "results/prep/tracerca",
+    "output": "results/C_protocol/calib/tracerca_admxgb_trace_href120_min60",
+    "windows": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      20,
+      30,
+      60
+    ],
+    "offsets": [
+      0
+    ],
+    "offset_fractions": null,
+    "selections": [
+      "admxgb_trace"
+    ],
+    "taus": [
+      0.0,
+      20.0,
+      50.0,
+      100.0,
+      200.0
+    ],
+    "constructions": [
+      "product",
+      "max",
+      "count",
+      "sum"
+    ],
+    "alphas": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "href": 120,
+    "min_ref": 60,
+    "coverage": "complete",
+    "eps": 1e-06,
+    "methods": [
+      "GambitRCA-Delta",
+      "GambitRCA-P",
+      "Change-positive",
+      "Static-phi",
+      "RobustZ"
+    ],
+    "case_filter": null,
+    "case_ids": "results/C_protocol/split_tracerca/calibration_ids.txt",
+    "seed": 20261208,
+    "n_boot": 1,
+    "keep_windows": false
+  },
+  "started": "2026-12-08T21:44:32",
+  "load_seconds": 0.03856854100000001,
+  "finished": "2026-12-08T21:45:36",
+  "total_seconds": 63.912024333000005,
+  "peak_rss_mib": 202.25,
+  "n_cases": 16,
+  "metric_definition": "caso = inje\u00e7\u00e3o; por caso, m\u00e9dia sobre todas as janelas que intersetam a inje\u00e7\u00e3o; absten\u00e7\u00e3o, n\u00e3o dete\u00e7\u00e3o ADMXGB ou janela incompleta = falha (A@k=0, posi\u00e7\u00e3o=n+1); m\u00e9dia entre casos; IC 95% bootstrap percentil sobre casos; *_cond = m\u00e9dia s\u00f3 sobre janelas avaliadas (estilo do artigo); empates = expectativa uniforme"
+}

@@ -1,0 +1,16 @@
+{
+  "command": "src/gambitrca/rcaeval_m_test.py results/M_depth",
+  "commit": "4e98e588bd846ada9c35f6318663fc7f7a48f20b",
+  "config": {
+    "loc": "delta",
+    "acc": true,
+    "slide": false,
+    "excl": true,
+    "tau": 50.0,
+    "window": 5,
+    "gamma": 1.0,
+    "beta": 1.0,
+    "tick_s": 60,
+    "depth": "mediana da posição dos spans do serviço nas traces pré-falha"
+  }
+}

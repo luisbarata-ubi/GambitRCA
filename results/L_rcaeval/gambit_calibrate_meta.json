@@ -1,0 +1,15 @@
+{
+  "command": "src/gambitrca/rcaeval_gambit.py calibrate results/L_rcaeval",
+  "commit": "a043f0a7fb91e1d77bc2283654a010d70d2404f6",
+  "seconds": 35.534174875000005,
+  "config": {
+    "loc": "static",
+    "acc": true,
+    "slide": false,
+    "excl": false,
+    "tau": 50.0,
+    "window": 5,
+    "gamma": 1.0
+  },
+  "chosen_unit_s": 60
+}

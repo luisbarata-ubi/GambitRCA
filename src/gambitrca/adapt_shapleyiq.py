@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""ShapleyIQ -> formato do pipeline. tick = segundo Unix.
+
+  ticks observados: todos os segundos entre o primeiro e o último span de cada cenário não vazio,
+                    mais os segundos com spans de traces sem cenário
+  detected (por tick): algum trace previsto anómalo pelo ADMXGB com início nesse segundo
+  target_ticks: chamadas pai->filho entre serviços diferentes e pedidos de entrada (span sem pai);
+                latência = duração do span filho (ms), por segundo do início do span filho;
+                seleções 'all' e 'admxgb_trace' (chamadas de traces previstos anómalos)
+  cases: um caso por cenário não vazio; causa = serviço(s) injetado(s); [início, fim] do cenário;
+         coluna split (calibration/evaluation) da separação do ADMXGB
+"""
+import argparse, json
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+p = argparse.ArgumentParser()
+p.add_argument('--raw', required=True); p.add_argument('--detector', required=True); p.add_argument('--output', required=True)
+p.add_argument('--taus', type=float, nargs='+', default=[0, 20, 50, 100, 200])
+p.add_argument('--no-entry-calls', action='store_true',
+               help='excluir spans sem pai no trace (pedidos de entrada). Por omissão entram como <entry> -> serviço')
+a = p.parse_args(); raw = Path(a.raw); out = Path(a.output); out.mkdir(parents=True, exist_ok=True)
+sc = pd.read_csv(raw / 'scenarios.csv'); sc = sc[sc.n_traces > 0]
+pred = pd.read_csv(Path(a.detector) / 'trace_predictions.csv.gz', dtype={'scenario': str}).fillna({'scenario': ''})
+tr = pd.read_csv(raw / 'traces.csv.gz', dtype={'scenario': str}).fillna({'scenario': ''})
+# chamadas = spans cujo pai é de outro serviço (pai -> filho) e, por omissão, spans sem pai no trace
+# (pedido de entrada, '<entry>' -> serviço). Latência = duração do span de destino (ms).
+sp = pd.read_csv(raw / 'spans.csv.gz', dtype={'parent_id': str, 'span_id': str})
+par = sp[['trace_id', 'span_id', 'service']].rename(columns={'span_id': 'parent_id', 'service': 'source'})
+calls = sp.merge(par, on=['trace_id', 'parent_id'], how='left')
+calls['source'] = calls.source.fillna('<entry>')
+calls = calls[calls.source != calls.service]
+if a.no_entry_calls: calls = calls[calls.source != '<entry>']
+calls = calls.rename(columns={'service': 'target'}); calls['latency_ms'] = calls.duration_us / 1000.0
+calls['tick'] = calls.start_us // 1_000_000
+flag = set(pred.trace_id[pred.pred == 1])
+parts = []
+for tau in a.taus:
+    v = calls[(calls.latency_ms > tau) if tau > 0 else (calls.latency_ms >= 0)]
+    for sel, q in [('all', v), ('admxgb_trace', v[v.trace_id.isin(flag)])]:
+        g = q.groupby(['tick', 'target']).latency_ms.agg(calls='size', lat_max='max', lat_sum='sum').reset_index()
+        g['selection'] = sel; g['tau'] = tau; parts.append(g)
+tt = pd.concat(parts).rename(columns={'target': 'service'}); tt.insert(0, 'series', 'shapleyiq')
+tt.to_csv(out / 'target_ticks.csv', index=False)
+obs = set()
+for r in sc.itertuples(index=False):
+    obs.update(range(int(r.start_us // 1_000_000), int(r.end_us // 1_000_000) + 1))
+nos = tr[tr.scenario == '']
+obs.update((nos.start_us // 1_000_000).astype(int).tolist())
+tr = tr.merge(pred[['trace_id', 'pred']], on='trace_id'); tr['tick'] = tr.start_us // 1_000_000
+det = tr.groupby('tick').pred.max()
+ticks = pd.DataFrame({'tick': sorted(obs)}); ticks['detected'] = ticks.tick.map(det).fillna(0).astype(bool)
+ticks.insert(0, 'series', 'shapleyiq'); ticks.to_csv(out / 'ticks.csv', index=False)
+split = pd.read_csv(Path(a.detector) / 'scenario_split.csv')
+cases = pd.DataFrame(dict(case_id=sc.scenario, series='shapleyiq', root=sc.roots,
+                          start_tick=(sc.start_us // 1_000_000).astype(int), end_tick=(sc.end_us // 1_000_000).astype(int) + 1,
+                          multi_root=sc.roots.str.contains(r'\|')))
+cases = cases.merge(split, left_on='case_id', right_on='scenario', how='left').drop(columns='scenario')
+cases['evaluation'] = cases.split.eq('evaluation'); cases['calibration'] = cases.split.eq('calibration')
+cases.to_csv(out / 'cases.csv', index=False)
+players = sorted(tt[(tt.selection == 'all') & (tt.tau == 0)].service.unique())
+(out / 'players.json').write_text(json.dumps({'shapleyiq': players}, indent=1))
+print(len(cases), 'casos', cases.split.value_counts().to_dict(), len(players), 'candidatos;', len(ticks), 'segundos observados;',
+      int(ticks.detected.sum()), 'detetados')

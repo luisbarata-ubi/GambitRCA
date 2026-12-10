@@ -1,0 +1,10 @@
+{
+  "command": "src/gambitrca/o_gambit_timing.py results/O_runtime/rep1/gambit",
+  "commit": "6890c64c7f396c38fbdacf99a7309f09e2ce4652",
+  "ingest_seconds": {
+    "tracerca": 0.079449667,
+    "shapleyiq": 3.138474875
+  },
+  "peak_rss_mib": 2086.296875,
+  "doc": "Etapa O: tempos do GambitRCA (configuração K única e regra M) nos três datasets, nos mesmos casos da avaliação.\nIngestão (ler dados do disco) separada de preparação (agregar spans em contagens/máximos por serviço e tick, latência própria,\ngrafo e profundidade) e de diagnóstico (série + janelas + pontuação + penalização + ordenação).\nTraceRCA/ShapleyIQ: as séries já agregadas vêm da etapa de preparação (results/prep); o diagnóstico de uma série é calculado\nde uma vez e repartido por janela; tempo por caso = custo por janela × janelas do caso + pontuação do caso (medida).\nRCAEval: cada caso é uma série própria; tudo medido caso a caso. Uso: o_gambit_timing.py OUT"
+}

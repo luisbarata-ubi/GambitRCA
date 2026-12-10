@@ -1,0 +1,6 @@
+method,ok,window,offset,selection,tau,construction,alpha
+Change-positive,27,15,0,admxgb_trace,50.0,product,0.5
+GambitRCA-Delta,27,15,0,admxgb_trace,50.0,product,0.5
+GambitRCA-P,27,15,0,admxgb_trace,50.0,product,0.5
+RobustZ,27,15,0,admxgb_trace,50.0,product,0.5
+Static-phi,27,15,0,admxgb_trace,50.0,product,0.5

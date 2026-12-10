@@ -1,0 +1,4 @@
+{
+  "command": "src/gambitrca/n_gamma.py results/N_vs_shapleyiq",
+  "commit": "246ff15d9e7bb8b320990259c263e8d9be947eb0"
+}
