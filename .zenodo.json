@@ -1,0 +1,17 @@
+{
+  "title": "GambitRCA-∆/P: code, frozen configurations, protocols and results",
+  "upload_type": "software",
+  "description": "Code, frozen configurations, pre-registered protocols and results of the paper \"GambitRCA-∆/P: An Approach with Two Variants to Anomaly Root-Cause Identification in Microservices Using Cooperative Game Theory with Tumbling Windows and Shapley Values over Latency\". Evaluated on the TraceRCA, ShapleyIQ and RCAEval (RE2/RE3) datasets against ShapleyIQ, TraceRCA and MicroRank. Datasets and third-party code are not included; see README.md and THIRD_PARTY.md.",
+  "creators": [
+    {"name": "Barata, Luís M.", "orcid": "0000-0002-6471-4681", "affiliation": "Instituto de Telecomunicações, Universidade da Beira Interior; Polytechnic University of Castelo Branco; NOVA LINCS, Universidade da Beira Interior"},
+    {"name": "Lopes, Eurico", "affiliation": "Polytechnic University of Castelo Branco"},
+    {"name": "Inácio, Pedro R. M.", "affiliation": "Instituto de Telecomunicações, Universidade da Beira Interior"},
+    {"name": "Freire, Mário M.", "affiliation": "Instituto de Telecomunicações and NOVA LINCS, Universidade da Beira Interior"}
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": ["root cause analysis", "microservices", "Shapley value", "cooperative game theory", "distributed tracing", "AIOps"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/luisbarata-ubi/GambitRCA", "relation": "isSupplementTo", "scheme": "url"}
+  ]
+}
