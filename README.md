@@ -2,6 +2,8 @@
 
 Repository: https://github.com/luisbarata-ubi/GambitRCA
 
+Archived version (Zenodo): https://doi.org/10.5281/zenodo.25097349
+
 Code, frozen configurations, pre-registered protocols and results of the paper on GambitRCA. GambitRCA is a root-cause localization method for microservices that uses only per-service aggregates per window: the number of slow calls (latency > τ) and the maximum latency.
 
 It is compared with ShapleyIQ, TraceRCA and MicroRank on three datasets:
