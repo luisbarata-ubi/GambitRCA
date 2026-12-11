@@ -1,5 +1,7 @@
 # GambitRCA-∆/P: An Approach with Two Variants to Anomaly Root-Cause Identification in Microservices Using Cooperative Game Theory with Tumbling Windows and Shapley Values over Latency
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25097349.svg)](https://doi.org/10.5281/zenodo.25097349)
+
 Repository: https://github.com/luisbarata-ubi/GambitRCA
 
 Archived version (Zenodo): https://doi.org/10.5281/zenodo.25097349
@@ -77,6 +79,13 @@ Each `results/<stage>/REPORT_*.md` describes the protocol and the numbers. Each 
 | Tables of the paper | `python src/gambitrca/paper_tables.py results/paper_tables` | `results/paper_tables/*.tex` |
 
 The scripts refuse to run with uncommitted changes in `src/` (the commit is recorded in each result). Commit before running.
+
+## How to cite
+If you use this code or these results, please cite the paper and the archived version of the repository:
+
+> Barata, L. M., Lopes, E., Inácio, P. R. M., Freire, M. M. *GambitRCA-∆/P: An Approach with Two Variants to Anomaly Root-Cause Identification in Microservices Using Cooperative Game Theory with Tumbling Windows and Shapley Values over Latency.* Code and results archived at Zenodo, https://doi.org/10.5281/zenodo.25097349.
+
+Citation metadata is also in `CITATION.cff`.
 
 ## Licence
 MIT (see `LICENSE`). The datasets and the third-party code have their own licences.
