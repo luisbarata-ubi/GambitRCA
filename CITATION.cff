@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite the paper."
-title: "GambitRCA-∆/P: An Approach with Two Variants to Anomaly Root-Cause Identification in Microservices Using Cooperative Game Theory with Tumbling Windows and Shapley Values over Latency"
+title: "GambitRCA: Temporal Latency Attribution for Microservice Root-Cause Analysis Using Tumbling Windows"
 type: software
 authors:
   - family-names: Barata

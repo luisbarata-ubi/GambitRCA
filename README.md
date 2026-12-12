@@ -1,4 +1,4 @@
-# GambitRCA-∆/P: An Approach with Two Variants to Anomaly Root-Cause Identification in Microservices Using Cooperative Game Theory with Tumbling Windows and Shapley Values over Latency
+# GambitRCA: Temporal Latency Attribution for Microservice Root-Cause Analysis Using Tumbling Windows
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25097349.svg)](https://doi.org/10.5281/zenodo.25097349)
 
@@ -83,7 +83,7 @@ The scripts refuse to run with uncommitted changes in `src/` (the commit is reco
 ## How to cite
 If you use this code or these results, please cite the paper and the archived version of the repository:
 
-> Barata, L. M., Lopes, E., Inácio, P. R. M., Freire, M. M. *GambitRCA-∆/P: An Approach with Two Variants to Anomaly Root-Cause Identification in Microservices Using Cooperative Game Theory with Tumbling Windows and Shapley Values over Latency.* Code and results archived at Zenodo, https://doi.org/10.5281/zenodo.25097349.
+> Barata, L. M., Lopes, E., Inácio, P. R. M., Freire, M. M. *GambitRCA: Temporal Latency Attribution for Microservice Root-Cause Analysis Using Tumbling Windows.* Code and results archived at Zenodo, https://doi.org/10.5281/zenodo.25097349.
 
 Citation metadata is also in `CITATION.cff`.
 
