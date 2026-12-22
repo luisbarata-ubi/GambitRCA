@@ -1,0 +1,5 @@
+{
+  "command": "src/gambitrca/rcaeval_tracerca.py results/T_audit/baseline_memory/rcaeval__TraceRCA test",
+  "commit": "e5fa3a18c5abbc4479d866741b1cfd145eb1bb34",
+  "seconds": 264.055930917
+}

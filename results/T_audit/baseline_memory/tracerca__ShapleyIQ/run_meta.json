@@ -1,0 +1,14 @@
+{
+  "command": "src/gambitrca/baselines_tracerca_dataset.py --output results/T_audit/baseline_memory/tracerca__ShapleyIQ",
+  "commit": "e5fa3a18c5abbc4479d866741b1cfd145eb1bb34",
+  "upstream": "lonyle/ShapleyIQ@8d964f6",
+  "extract_seconds": 23.326899833,
+  "link_stats": {
+    "rows": 23753365,
+    "matched_parent": 8947183,
+    "entry_rows": 415034
+  },
+  "seconds": 65.63606470799999,
+  "peak_rss_mib": 8320.96875,
+  "doc": "Stage F, TraceRCA dataset: ShapleyIQ (ShapleyValueRCA) and MicroRank from the official ShapleyIQ repository\n(third_party/ShapleyIQ @ 8d964f6) and count-based GambitRCA, on the 17 held-out incidents (Stage C split).\n\nAdaptation (the TraceRCA file has no span_id/parent_id and no operation name):\n  each row (call source->target) becomes a span with serviceName = rpc = target, timestamp/elapsed in µs;\n  parent = the most recent call of the same trace whose target = the call's source, source != target, whose interval\n  [ts, ts+latency] contains it (the same reconstruction as Stage I improvement 5); the entry call (empty source)\n  is the root; calls with no parent found hang from the trace root. Latency has 1 ms resolution and there are\n  0 ms calls: to avoid dividing by zero in ShapleyValueRCA (split_timelines), the minimum duration is 1 µs.\nCommon protocol: case = incident; input = every trace starting in [onset, end) of the incident (no ADMXGB,\n  no labels); candidates = 13 services; service score = maximum over its operations.\n  ShapleyIQ: analyze_traces(traces, strategy='ave_by_prob') + contribution_to_prob.\n  MicroRank (n_sigma=1): root = most frequent entry operation in the incident; normal reference = traces with that root\n    in the hour before the incident, up to 5 min before the onset ([onset-60, onset-5) min, no labels used);\n    trace_dict = incident traces + an equal number of reference traces (fixed seed).\n  GambitRCA-count: a_i = number of calls to i with latency > tau during the incident.\nRead-only access to ~/GambitRCA-dados.\n"
+}

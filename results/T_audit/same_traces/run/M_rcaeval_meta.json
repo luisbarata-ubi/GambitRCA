@@ -1,0 +1,16 @@
+{
+  "command": "src/gambitrca/rcaeval_m_test.py results/T_audit/same_traces/run",
+  "commit": "e7050affdb19c4dbbfff0cf3d1960e1cd0dcb8bd",
+  "config": {
+    "loc": "delta",
+    "acc": true,
+    "slide": false,
+    "excl": true,
+    "tau": 50.0,
+    "window": 5,
+    "gamma": 1.0,
+    "beta": 1.0,
+    "tick_s": 60,
+    "depth": "median position of the service's spans in the pre-fault traces"
+  }
+}

@@ -17,7 +17,7 @@ Common protocol: case = incident; input = every trace starting in [onset, end) o
   GambitRCA-count: a_i = number of calls to i with latency > tau during the incident.
 Read-only access to ~/GambitRCA-dados.
 """
-import argparse, json, sys, time, resource, subprocess
+import argparse, os, json, sys, time, resource, subprocess
 from collections import Counter
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -34,6 +34,8 @@ p.add_argument('--prep', default='results/prep/tracerca'); p.add_argument('--spl
 p.add_argument('--output', required=True); p.add_argument('--tau', type=float, default=50); p.add_argument('--seed', type=int, default=1)
 p.add_argument('--ref-before', type=int, default=60); p.add_argument('--ref-gap', type=int, default=5)
 p.add_argument('--chunksize', type=int, default=5_000_000); p.add_argument('--which', default='evaluation', choices=['evaluation', 'calibration'])
+SEL = set(os.environ['GAMBIT_METHODS'].split(',')) if os.environ.get('GAMBIT_METHODS') else None  # Stage T: run only these methods (memory per method)
+def on(m): return SEL is None or m in SEL
 a = p.parse_args(); out = Path(a.output); out.mkdir(parents=True, exist_ok=True); t00 = time.perf_counter()
 commit = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
 if subprocess.run(['git', '-C', str(ROOT), 'status', '--porcelain', 'src'], capture_output=True, text=True).stdout.strip():
@@ -87,32 +89,37 @@ for c in cases.itertuples():
     inc = X[(X.tstart >= s0) & (X.tstart < s1)]
     ref = X[(X.tstart >= s0 - a.ref_before * 60000) & (X.tstart < s0 - a.ref_gap * 60000)]
     tl = time.perf_counter(); T = to_traces(inc); traces = list(T.values()); tc = {'load': time.perf_counter() - tl}
+    if on('ShapleyIQ'):
+        t = time.perf_counter()
+        contrib = ShapleyValueRCA(using_cache=False).analyze_traces(traces, strategy='ave_by_prob')
+        s_sv = service_scores(contribution_to_prob(contrib) if contrib and sum(contrib.values()) > 0 else {}, players)
+        tc['ShapleyIQ'] = time.perf_counter() - t; timing['ShapleyIQ'] += tc['ShapleyIQ']; rows['ShapleyIQ'].append(case_row(s_sv, c.root, players))
+    R = None; status = 'skipped'; Tn = {}
+    if on('MicroRank'):
+        t = time.perf_counter(); status = 'ok'
+        ro = {tid: root_of(tr) for tid, tr in T.items()}; cnt = Counter(r for r, _ in ro.values() if r)
+        R = cnt.most_common(1)[0][0] if cnt else None
+        Tn = to_traces(ref); rn = {tid: root_of(tr) for tid, tr in Tn.items()}; normal = [tid for tid, (r, _) in rn.items() if r == R]
+        if R is None or len(normal) < 2: status = 'no_normal_reference'; s_mr = None
+        else:
+            durs = np.array([rn[tid][1] for tid in normal], float)
+            stats = {R: {'MaxDuration': [durs.mean(), durs.std(), len(durs)]}}
+            ab = {f'a_{tid}': tr for tid, tr in T.items() if ro[tid][0] == R}
+            pick = rng.choice(normal, size=min(len(ab), len(normal)), replace=False)
+            td = dict(ab); td.update({f'n_{tid}': Tn[tid] for tid in pick})
+            res = MicroRank(R, None, n_sigma=1); res.get_data(td, stats); res = res.run()
+            if not res: status = 'one_class_empty'; s_mr = None
+            else: s_mr = service_scores(res, players)
+        tc['MicroRank'] = time.perf_counter() - t; timing['MicroRank'] += tc['MicroRank']; rows['MicroRank'].append(case_row(s_mr, c.root, players, ok=s_mr is not None))
     t = time.perf_counter()
-    contrib = ShapleyValueRCA(using_cache=False).analyze_traces(traces, strategy='ave_by_prob')
-    s_sv = service_scores(contribution_to_prob(contrib) if contrib and sum(contrib.values()) > 0 else {}, players)
-    tc['ShapleyIQ'] = time.perf_counter() - t; timing['ShapleyIQ'] += tc['ShapleyIQ']; rows['ShapleyIQ'].append(case_row(s_sv, c.root, players))
-    t = time.perf_counter(); status = 'ok'
-    ro = {tid: root_of(tr) for tid, tr in T.items()}; cnt = Counter(r for r, _ in ro.values() if r)
-    R = cnt.most_common(1)[0][0] if cnt else None
-    Tn = to_traces(ref); rn = {tid: root_of(tr) for tid, tr in Tn.items()}; normal = [tid for tid, (r, _) in rn.items() if r == R]
-    if R is None or len(normal) < 2: status = 'no_normal_reference'; s_mr = None
-    else:
-        durs = np.array([rn[tid][1] for tid in normal], float)
-        stats = {R: {'MaxDuration': [durs.mean(), durs.std(), len(durs)]}}
-        ab = {f'a_{tid}': tr for tid, tr in T.items() if ro[tid][0] == R}
-        pick = rng.choice(normal, size=min(len(ab), len(normal)), replace=False)
-        td = dict(ab); td.update({f'n_{tid}': Tn[tid] for tid in pick})
-        res = MicroRank(R, None, n_sigma=1); res.get_data(td, stats); res = res.run()
-        if not res: status = 'one_class_empty'; s_mr = None
-        else: s_mr = service_scores(res, players)
-    tc['MicroRank'] = time.perf_counter() - t; timing['MicroRank'] += tc['MicroRank']; rows['MicroRank'].append(case_row(s_mr, c.root, players, ok=s_mr is not None))
-    t = time.perf_counter()
-    v = inc[inc.latency > a.tau].target.value_counts(); s_gc = np.array([v.get(p_, 0) for p_ in players], float)
-    tc['GambitRCA-count'] = time.perf_counter() - t; timing['GambitRCA-count'] += tc['GambitRCA-count']; rows['GambitRCA-count'].append(case_row(s_gc, c.root, players))
+    if on('GambitRCA-count'):
+        v = inc[inc.latency > a.tau].target.value_counts(); s_gc = np.array([v.get(p_, 0) for p_ in players], float)
+        tc['GambitRCA-count'] = time.perf_counter() - t; timing['GambitRCA-count'] += tc['GambitRCA-count']; rows['GambitRCA-count'].append(case_row(s_gc, c.root, players))
     detail.append(dict(case_id=c.case_id, root=c.root, n_traces=len(T), n_ref_traces=len(Tn), microrank_root=R, microrank_status=status, **{f'sec_{k}': v for k, v in tc.items()}))
     print(c.case_id, c.root, len(T), status, flush=True)
 res = []
 for m, r in rows.items():
+    if not on(m): continue
     res.append(dict(dataset='tracerca', method=m, seconds_total=timing[m], **summarize(r)))
     pd.DataFrame(r, columns=['A@1', 'A@2', 'A@3', 'AvgR']).assign(case_id=cases.case_id.values, method=m).to_csv(out / f'cases_{m}.csv', index=False)
 R_ = pd.DataFrame(res); R_.to_csv(out / 'summary.csv', index=False); pd.DataFrame(detail).to_csv(out / 'detail.csv', index=False)

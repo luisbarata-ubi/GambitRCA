@@ -1,9 +1,9 @@
 """Stage L: shared RCAEval utilities (no dependencies beyond numpy/pandas)."""
-import re
+import os, re
 from pathlib import Path
 import numpy as np, pandas as pd
 RAW = Path.home() / 'GambitRCA-dados/RCAEval'
-CONV = Path(__file__).resolve().parents[2] / 'results/L_rcaeval/converted'
+CONV = Path(os.environ['GAMBIT_CONV']) if os.environ.get('GAMBIT_CONV') else Path(__file__).resolve().parents[2] / 'results/L_rcaeval/converted'  # GAMBIT_CONV: alternative converted folder (Stage T, same_traces)
 
 def case_table():
     rows = []

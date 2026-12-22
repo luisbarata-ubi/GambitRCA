@@ -1,0 +1,17 @@
+dataset,method,wall_s,peak_rss_mib
+rcaeval,GambitRCA-Δ,105.1,1933.625
+rcaeval,GambitRCA-P,35.55,1586.609375
+rcaeval,MicroRank,434.95,1831.0
+rcaeval,ShapleyIQ,3142.72,1501.671875
+rcaeval,TraceRCA,279.44,7433.75
+shapleyiq,GambitRCA-Δ,3.54,240.796875
+shapleyiq,GambitRCA-P,3.51,241.296875
+shapleyiq,MicroRank,5.15,793.953125
+shapleyiq,ShapleyIQ,3.2,219.875
+shapleyiq,TraceRCA,9.61,384.71875
+tracerca,GambitRCA-Δ,0.29,130.53125
+tracerca,GambitRCA-P,0.44,130.484375
+tracerca,GambitRCA-prep,60.98,1894.03125
+tracerca,MicroRank,157.27,8715.59375
+tracerca,ShapleyIQ,66.31,8320.96875
+tracerca,TraceRCA,62.68,6964.3125

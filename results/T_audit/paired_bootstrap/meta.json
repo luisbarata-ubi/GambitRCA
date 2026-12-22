@@ -1,0 +1,7 @@
+{
+  "command": "src/gambitrca/t_paired_bootstrap.py results/T_audit/paired_bootstrap",
+  "commit": "23b8fbdd62a6ec0aaea8136adc47b89d88ee273c",
+  "n_boot": 1000,
+  "seed": 20261208,
+  "doc": "Stage T (audit), analysis 1: paired bootstrap and confidence intervals. Nothing is re-run; only existing per-case results are read.\n(a) Main table: for each dataset, paired bootstrap of the difference (GambitRCA − baseline) in A@1, A@3 and AvgR, resampling\n    cases jointly (1000 resamples, seed 20261208, percentile 95% CI); also the share of resamples with difference > 0.\n    GambitRCA-P = frozen single K; GambitRCA-Δ = rule M (TraceRCA and RCAEval; on ShapleyIQ the rule gives K).\n    Sources: results/M_depth/M_evaluation_cases.csv, results/M_depth/M_rcaeval_test_cases.csv, results/L_rcaeval/test_all_cases.csv,\n    results/F_baselines/<ds>/cases_{ShapleyIQ,MicroRank}.csv, results/F_baselines/tracerca_method_<ds>/cases_TraceRCA.csv.\n(b) Sensitivity tables (window, τ, γ/β, offset): 95% bootstrap CI of A@1, A@3 and AvgR per configuration from results/S_sens/cases_*.csv.\nUsage: t_paired_bootstrap.py OUT"
+}

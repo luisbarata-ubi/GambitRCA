@@ -1,0 +1,2 @@
+dataset,method,seconds_total,cases,A@1,A@1_lo,A@1_hi,A@2,A@2_lo,A@2_hi,A@3,A@3_lo,A@3_hi,AvgR,AvgR_lo,AvgR_hi
+tracerca,MicroRank,111.49969183500002,17,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,10.529411764705882,9.233823529411763,11.941176470588236

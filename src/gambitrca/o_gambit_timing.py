@@ -4,8 +4,8 @@ Ingestion (reading data from disk) is separated from preparation (aggregating sp
 own latency, graph and depth) and from diagnosis (series + windows + scoring + penalty + sorting).
 TraceRCA/ShapleyIQ: the aggregated series come from the preparation stage (results/prep); the diagnosis of a series is computed
 once and split per window; time per case = cost per window × windows of the case + scoring of the case (measured).
-RCAEval: each case is its own series; everything is measured case by case. Usage: o_gambit_timing.py OUT"""
-import json, sys, time, resource
+RCAEval: each case is its own series; everything is measured case by case. Usage: o_gambit_timing.py OUT   (Stage T: env GAMBIT_DATASETS / GAMBIT_METHODS restrict the run, e.g. 'rcaeval' / 'GambitRCA M')"""
+import json, os, sys, time, resource
 from collections import namedtuple
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -17,6 +17,8 @@ OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True); commit = I.git_
 F = json.loads((HERE / 'frozen/FROZEN_CONFIG_stage_I.json').read_text()); K = json.loads((HERE / 'frozen/FROZEN_CONFIG_K.json').read_text())
 MC = json.loads((HERE / 'frozen/FROZEN_CONFIG_M.json').read_text())['configs']
 rows = []; ingest = {}
+DSEL = os.environ.get('GAMBIT_DATASETS', 'tracerca,shapleyiq,rcaeval').split(',')  # Stage T: one dataset / one method per process
+MSEL = os.environ.get('GAMBIT_METHODS', 'GambitRCA K,GambitRCA M').split(',')
 def score_case(score, alarm, js, kids, g, b, dn, ri, n):
     v = []
     for j in js:
@@ -28,7 +30,7 @@ def score_case(score, alarm, js, kids, g, b, dn, ri, n):
         if b: sc = np.where(sc > 0, sc * (1 + b * dn), sc / (1 + b * dn))
         v.append(np.mean([rank_metrics(sc, i)[0] for i in ri]))
     return np.mean(v) if v else 0.
-for ds in ['tracerca', 'shapleyiq']:
+for ds in [x for x in ['tracerca', 'shapleyiq'] if x in DSEL]:
     spec = F['datasets'][ds]; t = pc(); D = I.Data(spec['prep'], spec['split'], True, spec['ticks_per_hour']); ingest[ds] = pc() - t
     t = pc(); G = pd.read_csv(f'results/K_error_analysis/graph_{ds}.csv'); G = G[G.source != G.target]
     kids = {i: [D.idx[x] for x in G[G.source == p].target if x in D.idx] for p, i in D.idx.items()}
@@ -39,7 +41,7 @@ for ds in ['tracerca', 'shapleyiq']:
         for x in adj.get(p, []):
             if x in depth and depth[x] > depth[p] + 1: depth[x] = depth[p] + 1; q.append(x)
     dv = np.array([depth[p] if np.isfinite(depth[p]) else 0 for p in sorted(D.idx, key=D.idx.get)]); dn = dv / max(dv.max(), 1); t_graph = pc() - t
-    for cname, c in [('GambitRCA K', dict(K['configs']['single'][ds], beta=0.0)), ('GambitRCA M', MC[ds])]:
+    for cname, c in [x for x in [('GambitRCA K', dict(K['configs']['single'][ds], beta=0.0)), ('GambitRCA M', MC[ds])] if x[0] in MSEL]:
         for s, S in D.S.items():
             cs = D.cases[(D.cases.series == s) & (D.cases.split == 'evaluation')]
             if not len(cs): continue
@@ -52,10 +54,10 @@ for ds in ['tracerca', 'shapleyiq']:
                 rows.append(dict(dataset=ds, method=cname, case=cc.case_id, windows=len(js), n_services=D.n, sec_prep=t_graph / len(cs),
                                  sec_diag=per_win * len(js) + t_sc, series_windows=len(st), sec_series=t_series, A1=a1))
 Case = namedtuple('Case', 'case_id series root start_tick end_tick split')
-T = pd.read_csv(CONV.parent / 'cases.csv'); T = T[T.split == 'test']; UNIT, TAU, W = 60, 50.0, 5
+T = pd.read_csv(CONV.parent / 'cases.csv'); T = T[(T.split == 'test') & ('rcaeval' in DSEL)]; UNIT, TAU, W = 60, 50.0, 5
 for c in T.itertuples():
     t = pc(); d = pd.read_pickle(CONV / f'{c.case}.pkl'); t_ing = pc() - t; inj = c.inject_s * 1_000_000; nsp = len(d)
-    for cname in ['GambitRCA K', 'GambitRCA M']:
+    for cname in [x for x in ['GambitRCA K', 'GambitRCA M'] if x in MSEL]:
         M_ = cname.endswith('M'); cfg = MC['rcaeval'] if M_ else dict(K['configs']['single']['tracerca'], beta=0.0)
         t = pc(); x = d.drop_duplicates('span_id') if M_ else d
         if M_:

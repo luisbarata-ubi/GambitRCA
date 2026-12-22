@@ -1,0 +1,14 @@
+{
+  "command": "src/gambitrca/rcaeval_gambit.py test results/T_audit/same_traces/run 60",
+  "commit": "383e73f2d89c3e05280eee3c19a4e5737de924cd",
+  "seconds": 38.64785791600001,
+  "config": {
+    "loc": "static",
+    "acc": true,
+    "slide": false,
+    "excl": false,
+    "tau": 50.0,
+    "window": 5,
+    "gamma": 1.0
+  }
+}

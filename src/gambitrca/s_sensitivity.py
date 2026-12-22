@@ -11,7 +11,9 @@ Ablation variants (τ=50 ms, 5-tick window, offset 0; γ=β=0 unless stated):
           history = last H=20 complete normal windows, ready with ≥10 (original code); P_orig_min2: same with ≥2
   K (γ=1), K_g0 | M (excl, Δ anchored before the onset, γ=1, β=1), M_noexcl, M_nodepth (β=0), M_g0 (γ=0)
 Normal windows = complete and outside any incident of the series; an incomplete window resets the history (as in the original).
-Usage: s_sensitivity.py OUT [tracerca shapleyiq rcaeval]"""
+Stage T additions (--exps=alpha,alpha2,rq3; alpha2 = alpha sweep with the >= 2-window horizon; default --exps=main reproduces the experiments above): P_orig alpha sweep (alpha in {0, 0.25, 0.5, 0.75, 1})
+and the RQ3 isolation set (delta_orig, delta_orig + gamma=1, static, static + gamma=1, K with gamma=0, K).
+Usage: s_sensitivity.py OUT [tracerca shapleyiq rcaeval] [--exps=main|alpha,rq3]"""
 import json, sys, time
 from collections import deque, namedtuple
 from pathlib import Path
@@ -20,7 +22,9 @@ HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 import improvements as I
 from pipeline import rank_metrics
 from rcaeval_common import CONV
-OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True); DSS = sys.argv[2:] or ['tracerca', 'shapleyiq', 'rcaeval']
+ARGS = [a for a in sys.argv[2:] if not a.startswith('--exps=')]; EXPS = next((a[7:].split(',') for a in sys.argv[2:] if a.startswith('--exps=')), ['main'])
+OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True); DSS = ARGS or ['tracerca', 'shapleyiq', 'rcaeval']
+ALPHAS = [0.0, 0.25, 0.5, 0.75, 1.0]
 commit = I.git_commit(); F = json.loads((HERE / 'frozen/FROZEN_CONFIG_stage_I.json').read_text())
 TAUS = [0.0, 20.0, 50.0, 100.0, 200.0]; GAMMAS = [0.0, 0.5, 1.0, 2.0]; BETAS = [0.0, 0.5, 1.0, 2.0]
 WINS = {'tracerca': [1, 2, 3, 5, 7, 10, 20, 30], 'shapleyiq': [1, 2, 3, 5, 7, 10, 20, 30], 'rcaeval': [1, 2, 3, 5, 10]}
@@ -41,18 +45,22 @@ def raw(S, cases, w, tau, off, which, has_excl):
         R['static'] = (st, al, np.where(full[:, None], a, np.nan)); R['max'] = (st, al, np.where(full[:, None], mx, np.nan))
         R['count'] = (st, al, np.where(full[:, None], cnt, np.nan)); R['chpos'] = (st, al, np.maximum(d, 0)); R['delta_orig'] = (st, al, d)
         Z = np.full(a.shape, np.nan); P10 = np.full(a.shape, np.nan); P2 = np.full(a.shape, np.nan)
-        hz, ha = deque(maxlen=20), deque(maxlen=20)
+        hz, ha = deque(maxlen=20), deque(maxlen=20); PA = {al_: np.full(a.shape, np.nan) for al_ in ALPHAS}; PA2 = {al_: np.full(a.shape, np.nan) for al_ in ALPHAS}
         for j in np.argsort(st, kind='stable'):
             if not full[j]: hz.clear(); ha.clear(); continue
             if len(hz) >= 2:
                 h = np.vstack(hz); Z[j] = (mx[j] - h.mean(0)) / np.maximum(h.std(0), 1e-6)
             if hp[j] and len(ha) >= 2:
                 h = np.vstack(ha); b = np.median(h, 0); mad = np.median(np.abs(h - b), 0)
-                rp = 0.5 * unit(np.maximum(d[j], 0)) + 0.5 * unit(np.maximum((a[j] - b) / np.maximum(mad, 1e-6), 0))
+                cn, ln = unit(np.maximum(d[j], 0)), unit(np.maximum((a[j] - b) / np.maximum(mad, 1e-6), 0)); rp = 0.5 * cn + 0.5 * ln
                 P2[j] = rp
-                if len(ha) >= 10: P10[j] = rp
+                for al_ in ALPHAS: PA2[al_][j] = al_ * cn + (1 - al_) * ln
+                if len(ha) >= 10:
+                    P10[j] = rp
+                    for al_ in ALPHAS: PA[al_][j] = al_ * cn + (1 - al_) * ln
             if not al[j]: hz.append(mx[j].copy()); ha.append(a[j].copy())
         R['z'] = (st, al, Z); R['P_orig'] = (st, al, P10); R['P_orig_min2'] = (st, al, P2)
+        for al_ in ALPHAS: R[f'P_orig_a{al_:g}'] = (st, al, PA[al_]); R[f'P_orig_min2_a{al_:g}'] = (st, al, PA2[al_])
     _, al2, sc, _, _ = I.run_variant(S, cases, w, tau, ('static', True, False, False), None, 0, 0, True, off); R['K'] = (st, al2, sc)
     if has_excl:
         _, al2, sc, _, _ = I.run_variant(S, cases, w, tau, ('delta', True, False, True), None, 0, 0, True, off); R['M'] = (st, al2, sc)
@@ -87,6 +95,14 @@ def run_series(ds, S, cases_all, cases_eval, n, idxf, kidsK, dnK, kidsM, dnM, ha
             r = evalcase(st, al, sc, w, c, S.t0, n, idxf(c), kidsM if M_ else kidsK, g, b, dnM if M_ else dnK)
             rows.append(dict(dataset=ds, split=sp, case=c.case_id, exp=exp, variant=var, w=w, tau=tau, off=off, gamma=g, beta=b, **r))
     R = raw(S, cases_all, 5, 50.0, 0, 'abl', has_excl)
+    if 'alpha' in EXPS:   # Stage T: P_orig (Pv1) alpha sweep, H=20 normal windows, ready with >= 10, eps 1e-6, gamma 0
+        for al_ in ALPHAS: emit('alpha', R, f'P_orig_a{al_:g}', f'P_orig_a{al_:g}', 0, 0, 5, 50.0, 0)
+    if 'alpha2' in EXPS:  # same sweep, ranking once >= 2 normal windows are available (the P_orig_min2 horizon)
+        for al_ in ALPHAS: emit('alpha2', R, f'P_orig_min2_a{al_:g}', f'P_orig_min2_a{al_:g}', 0, 0, 5, 50.0, 0)
+    if 'rq3' in EXPS:     # Stage T: RQ3 isolation by phase
+        for var, src, g in [('delta_orig', 'delta_orig', 0), ('delta_orig_g1', 'delta_orig', 1), ('static', 'static', 0),
+                            ('static_g1', 'static', 1), ('K_g0', 'K', 0), ('K', 'K', 1)]: emit('rq3', R, var, src, g, 0, 5, 50.0, 0)
+    if 'main' not in EXPS: return
     for var, src, g, b in ABL: emit('abl', R, var, src, g, b, 5, 50.0, 0)
     for g in GAMMAS: emit('gb', R, 'K', 'K', g, 0, 5, 50.0, 0, ['calibration'])
     for g in GAMMAS:
@@ -149,11 +165,12 @@ if 'rcaeval' in DSS:
         S = I.Series(pd.concat(parts), ticks, c.case, players)
         for sel in ['all', 'all_excl']:
             for tau in TAUS:
-                if (sel, tau) not in S.data: S.data[(sel, tau)] = (np.zeros((S.T, len(players))), np.zeros((S.T, len(players))))  # nenhuma chamada > τ
+                if (sel, tau) not in S.data: S.data[(sel, tau)] = (np.zeros((S.T, len(players))), np.zeros((S.T, len(players))))  # no call above τ
         cc = Case(c.case, c.case, c.root, int(c.inject_s // UNIT), int(tick.max()) + 1, c.split)
         run_series('rcaeval', S, [cc], [(cc, c.split)], len(players), lambda x: [idx.get(x.root)], KD[False][0], np.zeros(len(players)), KD[True][0], KD[True][1], True)
         if k % 20 == 0: print('rcaeval', k, f'{time.perf_counter() - t0:.0f}s', flush=True)
     print('rcaeval ok', flush=True)
-P = pd.DataFrame(rows); P.to_csv(OUT / f'cases_{"_".join(DSS)}.csv', index=False)
-(OUT / f'meta_{"_".join(DSS)}.json').write_text(json.dumps(dict(command=' '.join(sys.argv), commit=commit, seconds=time.perf_counter() - t0, doc=__doc__), indent=2, ensure_ascii=False))
-print('fim', f'{time.perf_counter() - t0:.0f}s')
+TAG = '_'.join(DSS) + ('' if EXPS == ['main'] else '_' + '_'.join(EXPS))
+P = pd.DataFrame(rows); P.to_csv(OUT / f'cases_{TAG}.csv', index=False)
+(OUT / f'meta_{TAG}.json').write_text(json.dumps(dict(command=' '.join(sys.argv), commit=commit, seconds=time.perf_counter() - t0, doc=__doc__), indent=2, ensure_ascii=False))
+print('done', f'{time.perf_counter() - t0:.0f}s')
