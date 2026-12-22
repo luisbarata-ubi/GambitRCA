@@ -23,10 +23,10 @@ TS = pd.read_csv(R / 'L_rcaeval/test_summary.csv'); get[('rcaeval', 'K')] = TS[(
 B = pd.read_csv(R / 'L_rcaeval/baselines_test_summary.csv').set_index('method')
 get[('rcaeval', 'ShapleyIQ')] = B.loc['ShapleyIQ']; get[('rcaeval', 'MicroRank')] = B.loc['MicroRank']
 get[('rcaeval', 'TraceRCA')] = pd.read_csv(R / 'L_rcaeval/tracerca_test_summary.csv').iloc[0]
-NAMES = [('K', r'GambitRCA (pre-registered, K)'), ('M', r'GambitRCA (rule M)$^{\dagger}$'), ('ShapleyIQ', 'ShapleyIQ'), ('TraceRCA', 'TraceRCA'), ('MicroRank', 'MicroRank')]
+NAMES = [('K', r'GambitRCA-P'), ('M', r'GambitRCA-$\Delta^{\dagger}$'), ('ShapleyIQ', 'ShapleyIQ'), ('TraceRCA', 'TraceRCA'), ('MicroRank', 'MicroRank')]
 DS = [('tracerca', 'TraceRCA, held-out ($N=17$)'), ('shapleyiq', 'ShapleyIQ, held-out ($N=148$)'), ('rcaeval', 'RCAEval RE2/RE3, test ($N=180$)')]
 L = [r'\begin{table*}[t]', r'\centering',
-     r'\caption{Root-cause localization on the evaluation cases of each dataset, given the incident window. Values are means over cases with bootstrap 95\% confidence intervals (1000 resamples over cases, seed 20261208). A@$k$: probability that a root cause is among the top $k$ (ties counted in expectation; multi-root cases averaged per root); AvgR: mean rank of the root cause (lower is better; failures ranked $n+1$). Best value per dataset and metric in bold.}',
+     r'\caption{Root-cause localization on the evaluation cases of each dataset, given the incident window. Values are means over cases with bootstrap 95\% confidence intervals (1000 resamples over cases, seed 20261208). A@$k$: proportion of cases whose root cause is among the top $k$ (ties counted in expectation; multi-root cases averaged per root); AvgR: mean rank of the root cause (lower is better; failures ranked $n+1$). Best value per dataset and metric in bold.}',
      r'\label{tab:main}', r'\small', r'\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{llccc}', r'\toprule', r'Dataset & Method & A@1 & A@3 & AvgR \\', r'\midrule']
 for ds, dl in DS:
     best = {k: (max if k != 'AvgR' else min)(get[(ds, m)][k] for m, _ in NAMES) for k in ['A@1', 'A@3', 'AvgR']}
@@ -36,7 +36,7 @@ for ds, dl in DS:
             c = ci(r, k); cells.append(r'\textbf{' + c.split(' [')[0] + '} [' + c.split(' [')[1] if np.isclose(r[k], best[k]) else c)
         L.append(f"{dl if i == 0 else ''} & {ml} & " + ' & '.join(cells) + r' \\')
     L.append(r'\midrule' if ds != 'rcaeval' else r'\bottomrule')
-L += [r'\end{tabular}', r'\par\vspace{2pt}\footnotesize $^{\dagger}$Post-hoc analysis on cases already used: rule fixed by data availability (pre-fault reference, exclusive latency and depth weight where a real pre-fault period exists, i.e.\ TraceRCA and RCAEval; identical to K on ShapleyIQ, whose normal traffic is semi-synthetic).', r'\end{table*}']
+L += [r'\end{tabular}', r'\par\vspace{2pt}\footnotesize $^{\dagger}$GambitRCA-$\Delta$ was developed after the first RCAEval test of GambitRCA-P. It uses a pre-fault reference, exclusive latency and a depth weight where a real pre-fault period exists (TraceRCA and RCAEval), and is identical to GambitRCA-P on ShapleyIQ, whose normal traffic is semi-synthetic.', r'\end{table*}']
 write('tab_main.tex', L)
 # ---------- (b) RCAEval by system and fault
 T = pd.read_csv(R / 'L_rcaeval/test_summary.csv'); MM = pd.read_csv(R / 'M_depth/M_rcaeval_test_summary.csv')
@@ -47,8 +47,8 @@ def a1(group, level, meth):
 rows = [('system', 'OB', 'Online Boutique'), ('system', 'TT', 'Train Ticket'), ('suite', 'RE2', 'RE2 (resource/network)'), ('suite', 'RE3', 'RE3 (code-level)')]
 rows += [('fault', f, f) for f in ['cpu', 'mem', 'disk', 'delay', 'loss', 'socket']] + [('fault', f, f.upper()) for f in ['f1', 'f2', 'f3', 'f4', 'f5']]
 ms = ['K', 'M', 'ShapleyIQ', 'TraceRCA', 'MicroRank']
-L = [r'\begin{table}[t]', r'\centering', r'\caption{A@1 on the 180 RCAEval test cases by system, suite and fault type ($N$ = cases per group). K: pre-registered GambitRCA configuration; M: data-availability rule (post-hoc). F1--F5 are the RE3 code-level faults. Best per row in bold.}', r'\label{tab:rcaeval_breakdown}', r'\small', r'\setlength{\tabcolsep}{3.5pt}',
-     r'\begin{tabular}{lrccccc}', r'\toprule', r'Group & $N$ & K & M & ShapleyIQ & TraceRCA & MicroRank \\', r'\midrule']
+L = [r'\begin{table}[t]', r'\centering', r'\caption{A@1 on the 180 RCAEval test cases by system, suite and fault type ($N$ = cases per group). P: GambitRCA-P; $\Delta$: GambitRCA-$\Delta$. F1--F5 are the RE3 code-level faults. Best per row in bold.}', r'\label{tab:rcaeval_breakdown}', r'\small', r'\setlength{\tabcolsep}{3.5pt}',
+     r'\begin{tabular}{lrccccc}', r'\toprule', r'Group & $N$ & P & $\Delta$ & ShapleyIQ & TraceRCA & MicroRank \\', r'\midrule']
 prev = None
 for g, lv, lab in rows:
     if prev and g != prev: L.append(r'\midrule')
@@ -60,7 +60,7 @@ L += [r'\bottomrule', r'\end{tabular}', r'\end{table}']
 write('tab_rcaeval_breakdown.tex', L)
 # ---------- (c) window
 U = pd.read_csv(R / 'J_window_sweep/summary.csv'); S = pd.read_csv(R / 'J_window_sweep/selection.csv')
-L = [r'\begin{table}[t]', r'\centering', r'\caption{Sensitivity of GambitRCA to the window size (A@1, offset 0). Windows are in minutes (TraceRCA, 1-min ticks) and seconds (ShapleyIQ, 1-s ticks). \emph{Base}: $\Delta$ score of the original method; \emph{Frozen}: configuration frozen after calibration (Stage I). Cal.: calibration cases (16 / 143); Held.: held-out cases (17 / 148). The last columns give the window chosen on calibration and the Spearman correlation between the calibration and held-out window rankings.}', r'\label{tab:window}', r'\small', r'\setlength{\tabcolsep}{2.6pt}']
+L = [r'\begin{table}[t]', r'\centering', r'\caption{Sensitivity of GambitRCA to the window size (A@1, offset 0). Windows are in minutes (TraceRCA, 1-min ticks) and seconds (ShapleyIQ, 1-s ticks). \emph{Base}: GambitRCA-$\Delta$0, the change score of the submitted method; \emph{Frozen}: configuration frozen after calibration (Stage I). Cal.: calibration cases (16 / 143); Held.: held-out cases (17 / 148). The last columns give the window chosen on calibration and the Spearman correlation between the calibration and held-out window rankings.}', r'\label{tab:window}', r'\small', r'\setlength{\tabcolsep}{2.6pt}']
 W = [1, 2, 3, 5, 7, 10, 20, 30, 60]
 L += [r'\begin{tabular}{lll' + 'c' * len(W) + 'cc}', r'\toprule', r'Dataset & Variant & Split & ' + ' & '.join(str(w) for w in W) + r' & Chosen & $\rho$ \\', r'\midrule']
 for ds, dl in [('tracerca', 'TraceRCA'), ('shapleyiq', 'ShapleyIQ')]:
@@ -91,8 +91,8 @@ def ft(s):
     if s < 1e-3: return f'{s*1e6:.0f}\\,$\\mu$s'
     if s < 1: return f'{s*1e3:.1f}\\,ms'
     return f'{s:.2f}\\,s' if s < 100 else f'{s:.0f}\\,s'
-MN = {'GambitRCA K': 'GambitRCA (K)', 'GambitRCA M': 'GambitRCA (M)'}; DN = dict(DS)
-L = [r'\begin{table}[t]', r'\centering', r'\caption{Diagnosis time per case (median and 95th percentile over cases), total per dataset (median and [min, max] over 3 repetitions), throughput, and peak resident memory of the process. Times exclude loading the case data from disk; for GambitRCA they also exclude the per-service aggregation, which takes 0.10\,s (K) / 0.35\,s (M) per RCAEval case (${\approx}395$k spans). Mac mini M4 (10 cores, 24\,GB), Python 3.9.6, single-threaded, one process at a time.}', r'\label{tab:runtime}', r'\small', r'\setlength{\tabcolsep}{3pt}',
+MN = {'GambitRCA K': 'GambitRCA-P', 'GambitRCA M': r'GambitRCA-$\Delta$'}; DN = dict(DS)
+L = [r'\begin{table}[t]', r'\centering', r'\caption{Diagnosis time per case (median and 95th percentile over cases), total per dataset (median and [min, max] over 3 repetitions), throughput, and peak resident memory of the process. Times exclude loading the case data from disk; for GambitRCA they also exclude the per-service aggregation, which takes 0.10\,s (GambitRCA-P) / 0.35\,s (GambitRCA-$\Delta$) per RCAEval case (${\approx}395$k spans). Mac mini M4 (10 cores, 24\,GB), Python 3.9.6, single-threaded, one process at a time.}', r'\label{tab:runtime}', r'\small', r'\setlength{\tabcolsep}{3pt}',
      r'\begin{tabular}{llrrrrr}', r'\toprule', r'Dataset & Method & Median & p95 & Total [min, max] & Cases/s & Memory \\', r'\midrule']
 for d, g in Q.groupby('dataset', sort=False):
     for i, a in enumerate(g.itertuples()):

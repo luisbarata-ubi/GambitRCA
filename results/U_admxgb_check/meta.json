@@ -1,0 +1,9 @@
+{
+  "command": "python src/gambitrca/u_admxgb_check.py CALLS_CSV results/U_admxgb_check",
+  "script_git_blob": "616953b72266f3316e98ddd514f4a6ebff3f4b7b",
+  "inputs": [
+    "art3_rca_all_datase.csv",
+    "results/A_tracerca/all33_complete/case_metrics.csv",
+    "results/C_protocol/split_tracerca/split.csv"
+  ]
+}
