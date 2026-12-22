@@ -6,7 +6,7 @@ Repository: https://github.com/luisbarata-ubi/GambitRCA
 
 Archived version (Zenodo): https://doi.org/10.5281/zenodo.25097349
 
-Code, frozen configurations, pre-registered protocols and results of the paper on GambitRCA. GambitRCA is a root-cause localization method for microservices that uses only per-service aggregates per window: the number of slow calls (latency > τ) and the maximum latency.
+Code, frozen configurations, protocols and results of the paper on GambitRCA. GambitRCA is a root-cause localization method for microservices that uses only per-service aggregates per window: the number of slow calls (latency > τ) and the maximum latency.
 
 It is compared with ShapleyIQ, TraceRCA and MicroRank on three datasets:
 - TraceRCA: 33 incidents, 16 for calibration and 17 held out;
@@ -15,7 +15,7 @@ It is compared with ShapleyIQ, TraceRCA and MicroRank on three datasets:
 
 ## Layout
 - `src/gambitrca/`: code of the method, of the protocols and of the baseline runners.
-  - `frozen/`: frozen configurations (`FROZEN_CONFIG_*.json`) and pre-registered protocols (`PROTOCOL_*.md`), each committed before the results it applies to. Their text was translated to English later; the original versions, with their commit dates, are in the git history of the working repository.
+  - `frozen/`: frozen configurations (`FROZEN_CONFIG_*.json`) and frozen protocols (`PROTOCOL_*.md`), each committed before the results it applies to. Their text was translated to English later; the original versions, with their commit dates, are in the git history of the working repository.
 - `src/original/`: original GambitRCA code (earlier version of the paper). `src/repro/` reproduces that code.
 - `results/<stage>/`: reports (`REPORT_*.md`), CSV summaries, metadata of each run (`*meta*.json`, with the command and the commit), `.tex` tables and figures. Left out:
   - the data and the aggregated series, which are rebuilt with the commands below;
@@ -70,7 +70,7 @@ Each `results/<stage>/REPORT_*.md` describes the protocol and the numbers. Each 
 | Frozen improvements (I) | `src/gambitrca/stage_I_calibrate.sh`; `python src/gambitrca/improvements.py evaluate --frozen src/gambitrca/frozen/FROZEN_CONFIG_stage_I.json --output results/I_improvements/heldout` | `results/I_improvements/` |
 | Window size (J) | `python src/gambitrca/stage_J_window_sweep.py results/J_window_sweep` | `results/J_window_sweep/REPORT_J.md` |
 | Error analysis and corrections (K, K2) | `python src/gambitrca/k_graphs.py`; `python src/gambitrca/k_error_analysis.py`; `python src/gambitrca/k_loo.py results/K_error_analysis`; `python src/gambitrca/k_eval_heldout.py results/K_error_analysis/heldout` | `results/K_error_analysis/REPORT_K*.md` |
-| Final test on RCAEval (L, pre-registered in `frozen/PROTOCOL_L_RCAEval.md`) | `python src/gambitrca/rcaeval_gambit.py calibrate results/L_rcaeval`; `python src/gambitrca/rcaeval_gambit.py test results/L_rcaeval 60`; `python src/gambitrca/rcaeval_baselines.py results/L_rcaeval test`; `third_party/.venv-tracerca/bin/python src/gambitrca/rcaeval_tracerca.py results/L_rcaeval test`; `python src/gambitrca/rcaeval_report.py results/L_rcaeval` | `results/L_rcaeval/REPORT_L*.md` |
+| Final test on RCAEval (L, protocol frozen in `frozen/PROTOCOL_L_RCAEval.md`) | `python src/gambitrca/rcaeval_gambit.py calibrate results/L_rcaeval`; `python src/gambitrca/rcaeval_gambit.py test results/L_rcaeval 60`; `python src/gambitrca/rcaeval_baselines.py results/L_rcaeval test`; `third_party/.venv-tracerca/bin/python src/gambitrca/rcaeval_tracerca.py results/L_rcaeval test`; `python src/gambitrca/rcaeval_report.py results/L_rcaeval` | `results/L_rcaeval/REPORT_L*.md` |
 | Rule M: pre-fault reference, own latency and depth (post-hoc analysis) | `python src/gambitrca/m_depth.py results/M_depth calibration`; `python src/gambitrca/m_depth.py results/M_depth evaluation`; `python src/gambitrca/rcaeval_m_test.py results/M_depth` | `results/M_depth/REPORT_M.md` |
 | Case-by-case comparison with ShapleyIQ (N) | `python src/gambitrca/baselines_shapleyiq_dataset.py --which calibration --output results/N_vs_shapleyiq/shapleyiq_cal`; `python src/gambitrca/n_gamma.py results/N_vs_shapleyiq` | `results/N_vs_shapleyiq/REPORT_N.md` |
 | Runtimes and scalability (O) | `src/gambitrca/o_run_all.sh`; `third_party/.venv-tracerca/bin/python src/gambitrca/o_report.py results/O_runtime` | `results/O_runtime/REPORT_O.md`, `runtime_table.tex`, `scaling_loglog.pdf` |
